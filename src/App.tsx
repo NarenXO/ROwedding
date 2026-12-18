@@ -3,18 +3,19 @@ import { AppProviders } from '@/providers';
 import { GlobalLayout, MainLayout } from '@/layouts';
 import { LoadingScreen } from '@/components';
 
+const GateScreen = lazy(() => import('@/sections/GateScreen'));
 const HeroSection = lazy(() => import('@/sections/HeroSection'));
-const InvitationSection = lazy(() => import('@/sections/InvitationSection'));
-const CoupleStorySection = lazy(() => import('@/sections/CoupleStorySection'));
-const CountdownSection = lazy(() => import('@/sections/CountdownSection'));
-const EventsSection = lazy(() => import('@/sections/EventsSection'));
-const VenueSection = lazy(() => import('@/sections/VenueSection'));
+const OpenCardSection = lazy(() => import('@/sections/OpenCardSection'));
+const FamiliesSection = lazy(() => import('@/sections/FamiliesSection'));
+const WeddingSection = lazy(() => import('@/sections/WeddingSection'));
+const ReceptionSection = lazy(() => import('@/sections/ReceptionSection'));
+const GuestGuideSection = lazy(() => import('@/sections/GuestGuideSection'));
+const PlacesToExploreSection = lazy(() => import('@/sections/PlacesToExploreSection'));
 const GallerySection = lazy(() => import('@/sections/GallerySection'));
-const QRSection = lazy(() => import('@/sections/QRSection'));
-const FooterSection = lazy(() => import('@/sections/FooterSection'));
+const ThankYouSection = lazy(() => import('@/sections/ThankYouSection'));
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
 
-const SectionFallback = () => <div className="min-h-dvh w-full bg-bg-primary" aria-hidden="true" />;
+const SectionFallback = () => <div className="min-h-[50dvh] w-full bg-bg-primary" aria-hidden="true" />;
 
 const isRootPath = (): boolean => {
   if (typeof window === 'undefined') return true;
@@ -32,28 +33,31 @@ export function App() {
           {showHome ? (
             <>
               <Suspense fallback={<SectionFallback />}>
+                <GateScreen />
+              </Suspense>
+              <Suspense fallback={<SectionFallback />}>
                 <HeroSection />
               </Suspense>
               <Suspense fallback={<SectionFallback />}>
-                <InvitationSection />
+                <OpenCardSection />
               </Suspense>
               <Suspense fallback={<SectionFallback />}>
-                <CoupleStorySection />
+                <FamiliesSection />
               </Suspense>
               <Suspense fallback={<SectionFallback />}>
-                <CountdownSection />
+                <WeddingSection />
               </Suspense>
               <Suspense fallback={<SectionFallback />}>
-                <EventsSection />
+                <ReceptionSection />
               </Suspense>
               <Suspense fallback={<SectionFallback />}>
-                <VenueSection />
+                <GuestGuideSection />
+              </Suspense>
+              <Suspense fallback={<SectionFallback />}>
+                <PlacesToExploreSection />
               </Suspense>
               <Suspense fallback={<SectionFallback />}>
                 <GallerySection />
-              </Suspense>
-              <Suspense fallback={<SectionFallback />}>
-                <QRSection />
               </Suspense>
             </>
           ) : (
@@ -64,7 +68,7 @@ export function App() {
         </MainLayout>
         {showHome && (
           <Suspense fallback={<SectionFallback />}>
-            <FooterSection />
+            <ThankYouSection />
           </Suspense>
         )}
       </GlobalLayout>

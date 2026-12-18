@@ -1,185 +1,127 @@
-import { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
-import gsap from 'gsap';
-import { CINEMATIC_EASE, LuxuryButton } from '@/components';
+import { memo, useEffect, useState } from 'react';
+import { CinematicReveal } from '@/components';
+import { INVITATION_ASSETS } from '@/data/assets';
 import { SITE_CONTENT } from '@/data/content';
-import { useAnimationContext, useAudio, useSmoothScroll } from '@/providers';
 
-const smoothEaseOutQuart = (t: number): number => 1 - Math.pow(1 - t, 3.6);
+const TARGET_MS = new Date(SITE_CONTENT.countdown.targetIso).getTime();
+
+const getTimeRemaining = () => {
+  const diff = Math.max(0, TARGET_MS - Date.now());
+  const total = Math.floor(diff / 1000);
+  return {
+    days: Math.floor(total / 86400),
+    hours: Math.floor((total % 86400) / 3600),
+    minutes: Math.floor((total % 3600) / 60),
+    seconds: total % 60,
+  };
+};
+
+const CountdownBox = memo(function CountdownBox({
+  value,
+  label,
+}: {
+  value: number;
+  label: string;
+}) {
+  return (
+    <div className="flex flex-col items-center rounded-xl border border-accent-primary/35 bg-bg-elevated/90 px-3 py-2.5 shadow-[var(--shadow-soft)]">
+      <span className="font-display text-2xl leading-none font-medium text-maroon-primary tabular-nums">
+        {String(value).padStart(2, '0')}
+      </span>
+      <span className="mt-1.5 font-sans text-[9px] font-medium tracking-[0.2em] text-text-secondary uppercase">
+        {label}
+      </span>
+    </div>
+  );
+});
 
 export default function HeroSection() {
-  const { prefersReducedMotion } = useAnimationContext();
-  const { stop, start, scrollTo } = useSmoothScroll();
-  const { play } = useAudio();
-
-  const [hasOpened, setHasOpened] = useState(false);
-  const [isTransitioning, setIsTransitioning] = useState(false);
-
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const contentRef = useRef<HTMLDivElement | null>(null);
-  const hasLockedInitiallyRef = useRef(false);
+  const { couple, hero, countdown } = SITE_CONTENT;
+  const [remaining, setRemaining] = useState(getTimeRemaining);
 
   useEffect(() => {
-    if (!hasLockedInitiallyRef.current && !hasOpened) {
-      hasLockedInitiallyRef.current = true;
-      stop();
-    }
-  }, [hasOpened, stop]);
-
-  // Subtle scroll-linked upward drift & fade once unlocked
-  useEffect(() => {
-    if (!hasOpened || prefersReducedMotion) return;
-    const sectionEl = sectionRef.current;
-    const contentEl = contentRef.current;
-    if (!sectionEl || !contentEl) return;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        contentEl,
-        { y: 0, opacity: 1 },
-        {
-          y: -42,
-          opacity: 0.2,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: sectionEl,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 0.85,
-          },
-        },
-      );
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, [hasOpened, prefersReducedMotion]);
-
-  const handleOpenInvitation = () => {
-    if (isTransitioning || hasOpened) return;
-
-    setIsTransitioning(true);
-    setHasOpened(true);
-
-    // Start audio inside direct user gesture with 2s fade-in
-    void play(2000);
-
-    // Permanently unlock scrolling — never lock again
-    start();
-
-    if (prefersReducedMotion) {
-      scrollTo('#invitation', { immediate: true });
-      setIsTransitioning(false);
-      return;
-    }
-
-    scrollTo('#invitation', {
-      duration: 2.0,
-      easing: smoothEaseOutQuart,
-      onComplete: () => {
-        setIsTransitioning(false);
-      },
-    });
-  };
-
-  const d = (seconds: number) => (prefersReducedMotion ? 0 : seconds);
-  const dur = (seconds: number) => (prefersReducedMotion ? 0.01 : seconds);
-
-  const { couple, opening } = SITE_CONTENT;
+    const id = window.setInterval(() => {
+      if (document.visibilityState !== 'hidden') {
+        setRemaining(getTimeRemaining());
+      }
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, []);
 
   return (
     <section
-      ref={sectionRef}
       id="hero"
-      aria-label={opening.ariaLabel}
-      className="relative flex min-h-dvh w-full items-center justify-center overflow-hidden px-6 py-12 sm:px-10 sm:py-16"
+      aria-label="Wedding Hero"
+      className="relative flex min-h-dvh w-full justify-center px-4 py-12"
     >
-      {/* Minimal champagne-gold hairline frame */}
-      <motion.div
-        aria-hidden="true"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: dur(1.8), delay: d(0.4), ease: CINEMATIC_EASE }}
-        className="pointer-events-none absolute inset-4 border border-accent-primary/20 sm:inset-8 md:inset-10"
-      />
+      {/* Carved wooden temple arch frame */}
+      <div className="relative mx-auto flex w-full max-w-[478px] flex-col items-center rounded-t-[14rem] rounded-b-3xl border-2 border-accent-primary/45 bg-bg-elevated/95 px-6 pt-12 pb-10 text-center shadow-[var(--shadow-medium)]">
+        {/* Leaf garland slot on top */}
+        <CinematicReveal className="w-full">
+          <div className="mx-auto flex h-12 w-4/5 items-center justify-center rounded-full border border-dashed border-accent-primary/45 bg-bg-surface/60">
+            {INVITATION_ASSETS.leafGarland.src ? (
+              <img
+                src={INVITATION_ASSETS.leafGarland.src}
+                alt={INVITATION_ASSETS.leafGarland.alt}
+                className="h-full w-full rounded-full object-cover"
+              />
+            ) : (
+              <span className="font-sans text-[10px] tracking-[0.2em] text-text-muted uppercase">
+                {INVITATION_ASSETS.leafGarland.label}
+              </span>
+            )}
+          </div>
+        </CinematicReveal>
 
-      {/* Opening Content */}
-      <div
-        ref={contentRef}
-        className="relative z-10 mx-auto flex w-full max-w-[34rem] flex-col items-center text-center will-change-transform"
-      >
-        {/* Small elegant heading */}
-        <motion.p
-          initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: dur(1.1), delay: d(0.65), ease: CINEMATIC_EASE }}
-          className="font-sans text-[11px] font-light tracking-[0.26em] text-text-secondary uppercase sm:text-xs sm:tracking-[0.3em]"
-        >
-          {opening.heading}
-        </motion.p>
+        {/* Tiny italic quote */}
+        <CinematicReveal delay={0.08} className="mt-7">
+          <p className="font-display text-sm italic tracking-[0.04em] text-text-secondary">
+            &ldquo;{hero.quote}&rdquo;
+          </p>
+        </CinematicReveal>
 
-        {/* Tiny ornamental divider */}
-        <motion.div
-          aria-hidden="true"
-          initial={{ opacity: 0, scaleX: prefersReducedMotion ? 1 : 0 }}
-          animate={{ opacity: 1, scaleX: 1 }}
-          transition={{ duration: dur(1.0), delay: d(1.05), ease: CINEMATIC_EASE }}
-          className="my-7 h-px w-10 origin-center bg-accent-primary/40 sm:my-8"
-        />
+        {/* Rahul R / Weds / Oviya S */}
+        <CinematicReveal delay={0.14} className="mt-6 flex flex-col items-center">
+          <h2 className="font-display text-4xl leading-tight font-medium tracking-[0.04em] text-text-primary">
+            {couple.groomFull}
+          </h2>
+          <span className="my-2 font-script text-3xl text-maroon-primary">{hero.scriptWord}</span>
+          <p className="font-display text-4xl leading-tight font-medium tracking-[0.04em] text-text-primary">
+            {couple.brideFull}
+          </p>
+        </CinematicReveal>
 
-        {/* Large editorial names */}
-        <h1 className="flex flex-col items-center font-display font-normal text-text-primary">
-          <motion.span
-            initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: dur(1.2), delay: d(1.35), ease: CINEMATIC_EASE }}
-            className="text-[clamp(2.65rem,11vw,5.5rem)] leading-[1.02] tracking-[0.06em]"
+        {/* Live countdown in small boxes */}
+        <CinematicReveal delay={0.2} className="mt-8 w-full">
+          <div
+            role="timer"
+            aria-label={countdown.timerAriaLabel}
+            className="grid grid-cols-4 gap-2.5"
           >
-            {couple.groomShort}
-          </motion.span>
+            <CountdownBox value={remaining.days} label="Days" />
+            <CountdownBox value={remaining.hours} label="Hrs" />
+            <CountdownBox value={remaining.minutes} label="Min" />
+            <CountdownBox value={remaining.seconds} label="Sec" />
+          </div>
+        </CinematicReveal>
 
-          <motion.span
-            aria-hidden="true"
-            initial={{ opacity: 0, scale: prefersReducedMotion ? 1 : 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: dur(1.0), delay: d(1.95), ease: CINEMATIC_EASE }}
-            className="my-3 text-lg leading-none font-light text-accent-primary sm:my-4 sm:text-xl"
-          >
-            {couple.heartSymbol}
-          </motion.span>
-
-          <motion.span
-            initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: dur(1.2), delay: d(2.45), ease: CINEMATIC_EASE }}
-            className="text-[clamp(2.65rem,11vw,5.5rem)] leading-[1.02] tracking-[0.06em]"
-          >
-            {couple.brideShort}
-          </motion.span>
-        </h1>
-
-        {/* Small subtitle */}
-        <motion.p
-          initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: dur(1.1), delay: d(3.25), ease: CINEMATIC_EASE }}
-          className="mt-8 font-display text-base font-normal italic tracking-[0.08em] text-text-secondary sm:mt-10 sm:text-lg"
-        >
-          {opening.subtitle}
-        </motion.p>
-
-        {/* Open Invitation Button — revealed after text finishes appearing */}
-        <motion.div
-          initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: dur(1.1), delay: d(4.15), ease: CINEMATIC_EASE }}
-          className="mt-12 sm:mt-14"
-        >
-          <LuxuryButton
-            label={opening.ctaLabel}
-            onClick={handleOpenInvitation}
-            disabled={isTransitioning}
-          />
-        </motion.div>
+        {/* Mandapam illustration slot */}
+        <CinematicReveal delay={0.26} className="mt-9 w-full">
+          <div className="flex h-36 w-full items-center justify-center rounded-2xl border border-dashed border-accent-primary/45 bg-bg-surface/65">
+            {INVITATION_ASSETS.mandapam.src ? (
+              <img
+                src={INVITATION_ASSETS.mandapam.src}
+                alt={INVITATION_ASSETS.mandapam.alt}
+                loading="lazy"
+                className="h-full w-full rounded-2xl object-cover"
+              />
+            ) : (
+              <span className="font-sans text-[10px] tracking-[0.22em] text-text-muted uppercase">
+                {INVITATION_ASSETS.mandapam.label}
+              </span>
+            )}
+          </div>
+        </CinematicReveal>
       </div>
     </section>
   );

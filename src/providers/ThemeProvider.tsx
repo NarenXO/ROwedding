@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { designTokens } from '@/design-system';
 import type { DesignTokens } from '@/design-system';
 
-export type ThemeMode = 'dark';
+export type ThemeMode = 'light';
 
 interface ThemeContextValue {
   mode: ThemeMode;
@@ -19,13 +19,13 @@ export interface ThemeProviderProps {
 export function ThemeProvider({ children }: ThemeProviderProps) {
   useEffect(() => {
     const root = document.documentElement;
-    root.dataset.theme = 'dark';
-    root.style.colorScheme = 'dark';
+    root.dataset.theme = 'light';
+    root.style.colorScheme = 'light';
   }, []);
 
   const value = useMemo<ThemeContextValue>(
     () => ({
-      mode: 'dark',
+      mode: 'light',
       tokens: designTokens,
     }),
     [],

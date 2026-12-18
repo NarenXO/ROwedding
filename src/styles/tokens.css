@@ -1,96 +1,43 @@
 :root {
-  /* Native UI dark scheme */
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* Color Tokens — Luxury Dark Theme */
-  --color-bg-primary: #0e0e10;
-  --color-bg-elevated: #141417;
-  --color-bg-surface: #1a1a1f;
-  --color-bg-overlay: rgba(14, 14, 16, 0.88);
+  /* Color Tokens — Warm Ivory & Maroon South Indian Theme */
+  --color-bg-primary: #fbf6ea;
+  --color-bg-elevated: #fffdf7;
+  --color-bg-surface: #f3e9d2;
+  --color-bg-overlay: rgba(90, 15, 28, 0.92);
 
-  --color-text-primary: #f4efe6;
-  --color-text-secondary: #c8c0b4;
-  --color-text-muted: #8e877c;
-  --color-text-inverse: #0e0e10;
+  --color-text-primary: #3d161e;
+  --color-text-secondary: #6e5d55;
+  --color-text-muted: #8d7b72;
+  --color-text-inverse: #fbf6ea;
 
-  --color-accent-primary: #c9a96e;
-  --color-accent-hover: #d6ba8a;
-  --color-accent-muted: #9a7f4e;
-  --color-accent-subtle: rgba(201, 169, 110, 0.14);
+  --color-accent-primary: #c59b38;
+  --color-accent-hover: #a87e22;
+  --color-accent-muted: #d4b872;
+  --color-accent-subtle: rgba(197, 155, 56, 0.14);
 
-  --color-border-subtle: rgba(244, 239, 230, 0.08);
-  --color-border-default: rgba(244, 239, 230, 0.14);
-  --color-border-accent: rgba(201, 169, 110, 0.28);
+  --color-maroon-primary: #6e1f2e;
+  --color-maroon-deep: #5a0f1c;
+  --color-gold-warm: #e8c547;
+
+  --color-border-subtle: rgba(110, 31, 46, 0.1);
+  --color-border-default: rgba(197, 155, 56, 0.28);
+  --color-border-accent: rgba(197, 155, 56, 0.45);
 
   /* Typography Tokens */
   --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-script: 'Great Vibes', 'Cormorant Garamond', cursive;
   --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.125rem;
-  --text-xl: 1.25rem;
-  --text-2xl: 1.5rem;
-  --text-3xl: clamp(1.75rem, 3vw, 2.25rem);
-  --text-4xl: clamp(2.25rem, 4.5vw, 3.5rem);
-  --text-display: clamp(2.75rem, 6vw, 5.25rem);
-
-  --leading-tight: 1.05;
-  --leading-snug: 1.2;
-  --leading-normal: 1.5;
-  --leading-relaxed: 1.65;
-  --leading-loose: 1.85;
-
-  --tracking-tighter: -0.03em;
-  --tracking-tight: -0.015em;
-  --tracking-normal: 0em;
-  --tracking-wide: 0.06em;
-  --tracking-wider: 0.14em;
-  --tracking-widest: 0.24em;
-
-  /* Spacing Tokens */
-  --space-gutter: clamp(1.25rem, 4vw, 3.5rem);
-  --space-section-sm: clamp(4rem, 8vw, 6.5rem);
-  --space-section-md: clamp(6rem, 12vw, 10rem);
-  --space-section-lg: clamp(8rem, 16vw, 14rem);
-
-  /* Animation Tokens */
-  --duration-instant: 150ms;
-  --duration-fast: 300ms;
-  --duration-normal: 600ms;
-  --duration-slow: 900ms;
-  --duration-cinematic: 1200ms;
-  --duration-luxurious: 1600ms;
-
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-silk: cubic-bezier(0.4, 0, 0.2, 1);
-
-  /* Radius Tokens */
-  --radius-none: 0px;
-  --radius-xs: 2px;
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
-  --radius-2xl: 24px;
-  --radius-full: 9999px;
-
   /* Shadow Tokens */
   --shadow-none: none;
-  --shadow-soft: 0 8px 30px rgba(0, 0, 0, 0.28);
-  --shadow-medium: 0 16px 48px rgba(0, 0, 0, 0.4);
-  --shadow-elevated: 0 24px 64px rgba(0, 0, 0, 0.56);
-  --shadow-glow: 0 0 40px rgba(201, 169, 110, 0.12);
-  --shadow-inner: inset 0 1px 0 rgba(244, 239, 230, 0.06);
-
-  /* Container Widths */
-  --container-narrow: 42rem;
-  --container-content: 60rem;
-  --container-wide: 76rem;
-  --container-max: 90rem;
+  --shadow-soft: 0 8px 24px rgba(61, 22, 30, 0.08);
+  --shadow-medium: 0 14px 36px rgba(61, 22, 30, 0.12);
+  --shadow-elevated: 0 22px 48px rgba(61, 22, 30, 0.18);
+  --shadow-glow: 0 0 36px rgba(232, 197, 71, 0.22);
+  --shadow-inner: inset 0 1px 0 rgba(255, 255, 255, 0.7);
 
   /* Z-index Layers */
   --z-base: 0;
@@ -102,7 +49,6 @@
   --z-toast: 60;
   --z-preloader: 100;
 
-  /* Native browser UI integration */
-  accent-color: var(--color-accent-primary);
+  accent-color: var(--color-maroon-primary);
   scrollbar-color: var(--color-accent-muted) var(--color-bg-primary);
 }

@@ -17,11 +17,16 @@
   --color-accent-muted: var(--color-accent-muted);
   --color-accent-subtle: var(--color-accent-subtle);
 
+  --color-maroon-primary: var(--color-maroon-primary);
+  --color-maroon-deep: var(--color-maroon-deep);
+  --color-gold-warm: var(--color-gold-warm);
+
   --color-border-subtle: var(--color-border-subtle);
   --color-border-default: var(--color-border-default);
   --color-border-accent: var(--color-border-accent);
 
   --font-display: var(--font-display);
+  --font-script: var(--font-script);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
 
@@ -47,23 +52,22 @@
     min-height: 100dvh;
     padding-left: env(safe-area-inset-left);
     padding-right: env(safe-area-inset-right);
-    background-color: var(--color-bg-primary);
+    background: linear-gradient(180deg, #fbf6ea 0%, #f3e9d2 100%);
     color: var(--color-text-primary);
     overflow-x: clip;
   }
 
   ::selection {
     background-color: var(--color-accent-subtle);
-    color: var(--color-accent-hover);
+    color: var(--color-maroon-primary);
   }
 
   :where(a:any-link, button, [tabindex]):focus-visible {
-    outline: 2px solid var(--color-accent-primary);
+    outline: 2px solid var(--color-maroon-primary);
     outline-offset: 3px;
   }
 }
 
-/* Lenis smooth scroll base rules */
 html.lenis,
 html.lenis body {
   height: auto;
@@ -81,7 +85,6 @@ html.lenis body {
   overflow: clip;
 }
 
-/* Accessible visually hidden utility */
 .visually-hidden:where(:not(:focus-within, :active)) {
   position: absolute !important;
   clip-path: inset(50%) !important;

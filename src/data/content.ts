@@ -19,9 +19,106 @@ export const SITE_CONTENT = {
 
   opening: {
     ariaLabel: 'Opening Invitation',
-    heading: 'Together with their Families',
+    heading: 'With all our hearts',
+    eyebrow: 'You are invited',
+    dateRow: '17 – 21 February 2027 · Chennai',
     subtitle: 'Request the honour of your presence',
     ctaLabel: 'Open Invitation',
+  },
+
+  hero: {
+    quote: 'Two souls, one sacred journey, blessed by tradition.',
+    scriptWord: 'Weds',
+  },
+
+  openCard: {
+    scriptWord: 'Open',
+    tapHint: 'Tap to reveal',
+    heading: 'A moment made complete by you',
+    subheading: 'With Grateful Hearts',
+  },
+
+  families: {
+    eyebrow: 'Our Families',
+    groom: {
+      role: 'Son of',
+      // TODO: final parent names
+      parents: 'Mr. & Mrs. R. Family',
+      place: 'Chennai',
+    },
+    bride: {
+      role: 'Daughter of',
+      // TODO: final parent names
+      parents: 'Mr. & Mrs. S. Family',
+      place: 'Chennai',
+    },
+    connector: 'And',
+  },
+
+  weddingSection: {
+    eyebrow: 'The Wedding',
+    dateBadgeDay: '18',
+    dateBadgeMonth: 'FEB',
+    events: [
+      {
+        id: 'engagement',
+        time: '17 Feb · 5:00 PM',
+        title: 'Engagement',
+        icon: '❖',
+      },
+      {
+        id: 'muhurtham',
+        time: '18 Feb · 10:00 AM',
+        title: 'Muhurtham & Wedding',
+        icon: '♡',
+      },
+      {
+        id: 'feast',
+        time: '18 Feb · 12:00 PM',
+        title: 'Wedding Feast',
+        icon: '✦',
+      },
+    ] as const,
+  },
+
+  reception: {
+    eyebrow: 'The Reception',
+    title: 'Evening Celebration',
+    dateBadge: '21 February 2027',
+    // TODO: final reception venue and time
+    venueName: 'Venue & Time Coming Soon',
+    venueAddress: 'Chennai',
+    ctaLabel: 'Get Directions',
+  },
+
+  guestGuide: {
+    eyebrow: 'Guest Guide',
+    title: 'Travel to Chennai',
+    stationsTitle: 'Nearby Stations',
+    stations: [
+      { name: 'Ambattur Railway Station', distance: '10 mins from Sam Mahal' },
+      { name: 'Chennai Central (MAS)', distance: '35 mins via suburban / cab' },
+      { name: 'Chennai International Airport (MAA)', distance: '45 mins via bypass' },
+    ] as const,
+    trainsTitle: 'Train Options',
+    trains: [
+      'Suburban EMU from Chennai Central to Ambattur',
+      'Metro to Thirumangalam + 15 min cab',
+    ] as const,
+    helpLabel: 'Need help planning?',
+    whatsappLabel: 'Message on WhatsApp',
+    whatsappHref: 'https://wa.me/',
+  },
+
+  places: {
+    eyebrow: 'Places to Explore',
+    title: 'While in Chennai',
+  },
+
+  thankYou: {
+    title: 'Thank You',
+    signOff: 'With love, Rahul & Oviya',
+    credit: 'Crafted with warmth for our family & friends',
   },
 
   invitation: {
