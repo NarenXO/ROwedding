@@ -1,62 +1,34 @@
 import { Fragment, memo, useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
-import { CINEMATIC_EASE, CinematicReveal, CinematicSectionFlow, HairlineDivider } from '@/components';
+import { CinematicReveal } from '@/components';
+import { GOUACHE_ART } from '@/data/assets';
 import { SITE_CONTENT } from '@/data/content';
-import { useAnimationContext } from '@/providers';
 
-const TARGET_TIMESTAMP_MS = new Date(SITE_CONTENT.countdown.targetIso).getTime();
+const TARGET_MS = new Date(SITE_CONTENT.countdown.targetIso).getTime();
 
-interface TimeRemaining {
-  days: number;
-  hours: number;
-  minutes: number;
-  seconds: number;
-}
-
-const getTimeRemaining = (): TimeRemaining => {
-  const diff = Math.max(0, TARGET_TIMESTAMP_MS - Date.now());
-  const totalSeconds = Math.floor(diff / 1000);
-
-  const days = Math.floor(totalSeconds / 86400);
-  const hours = Math.floor((totalSeconds % 86400) / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  const seconds = totalSeconds % 60;
-
-  return { days, hours, minutes, seconds };
+const getTimeRemaining = () => {
+  const diff = Math.max(0, TARGET_MS - Date.now());
+  const total = Math.floor(diff / 1000);
+  return {
+    days: Math.floor(total / 86400),
+    hours: Math.floor((total % 86400) / 3600),
+    minutes: Math.floor((total % 3600) / 60),
+    seconds: total % 60,
+  };
 };
 
-const padUnit = (value: number): string => String(value).padStart(2, '0');
-
-interface CountdownUnitProps {
-  value: number;
-  label: string;
-  prefersReducedMotion: boolean;
-}
-
-const CountdownUnit = memo(function CountdownUnit({
+const CountdownStat = memo(function CountdownStat({
   value,
   label,
-  prefersReducedMotion,
-}: CountdownUnitProps) {
-  const formatted = padUnit(value);
-
+}: {
+  value: number;
+  label: string;
+}) {
   return (
-    <div className="flex min-w-[4.25rem] flex-col items-center sm:min-w-[5.5rem]">
-      <div className="relative flex h-14 items-center justify-center overflow-hidden sm:h-18">
-        <motion.span
-          key={formatted}
-          initial={prefersReducedMotion ? false : { opacity: 0.3, y: 5 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{
-            duration: prefersReducedMotion ? 0 : 0.45,
-            ease: CINEMATIC_EASE,
-          }}
-          className="font-display text-[clamp(2.5rem,8vw,3.75rem)] leading-none font-normal tracking-[0.04em] text-text-primary tabular-nums"
-        >
-          {formatted}
-        </motion.span>
-      </div>
-      <span className="mt-3 font-sans text-[10px] font-light tracking-[0.26em] text-text-muted uppercase sm:text-[11px]">
+    <div className="flex flex-col items-center px-3">
+      <span className="font-display text-[28px] leading-none font-normal text-[#EADCC0] tabular-nums">
+        {String(value).padStart(2, '0')}
+      </span>
+      <span className="mt-1.5 font-sans text-[11px] font-light tracking-[0.2em] text-[#CDBB9C] uppercase">
         {label}
       </span>
     </div>
@@ -64,120 +36,87 @@ const CountdownUnit = memo(function CountdownUnit({
 });
 
 export default function CountdownSection() {
-  const { countdown } = SITE_CONTENT;
-  const { prefersReducedMotion } = useAnimationContext();
-  const [remaining, setRemaining] = useState<TimeRemaining>(() => getTimeRemaining());
+  const { venue, countdown } = SITE_CONTENT;
+  const [remaining, setRemaining] = useState(getTimeRemaining);
 
   useEffect(() => {
-    let intervalId: number | null = null;
-
-    const startTimer = () => {
-      if (intervalId !== null) return;
-      setRemaining(getTimeRemaining());
-      intervalId = window.setInterval(() => {
+    const id = window.setInterval(() => {
+      if (document.visibilityState !== 'hidden') {
         setRemaining(getTimeRemaining());
-      }, 1000);
-    };
-
-    const stopTimer = () => {
-      if (intervalId !== null) {
-        window.clearInterval(intervalId);
-        intervalId = null;
       }
-    };
-
-    const handleVisibilityChange = () => {
-      if (document.visibilityState === 'hidden') {
-        stopTimer();
-      } else {
-        startTimer();
-      }
-    };
-
-    if (document.visibilityState !== 'hidden') {
-      startTimer();
-    }
-
-    document.addEventListener('visibilitychange', handleVisibilityChange);
-
-    return () => {
-      stopTimer();
-      document.removeEventListener('visibilitychange', handleVisibilityChange);
-    };
+    }, 1000);
+    return () => window.clearInterval(id);
   }, []);
 
-  const units = [
-    { label: countdown.units[0], value: remaining.days },
-    { label: countdown.units[1], value: remaining.hours },
-    { label: countdown.units[2], value: remaining.minutes },
-    { label: countdown.units[3], value: remaining.seconds },
-  ] as const;
+  const stats = [
+    { label: 'Days', value: remaining.days },
+    { label: 'Hrs', value: remaining.hours },
+    { label: 'Min', value: remaining.minutes },
+    { label: 'Sec', value: remaining.seconds },
+  ];
 
   return (
-    <CinematicSectionFlow
+    <section
       id="countdown"
-      ariaLabelledBy="countdown-heading"
-      parallaxOffset={16}
-      className="relative w-full px-6 py-20 sm:px-10 sm:py-28 md:py-36"
+      aria-label="Wedding Date and Countdown"
+      className="relative flex w-full justify-center overflow-hidden bg-[#8A2B2B] px-6 py-20"
+      style={{
+        backgroundImage: "url('/images/art/paper.webp')",
+        backgroundRepeat: 'repeat',
+        backgroundSize: '512px 512px',
+      }}
     >
-      <div className="mx-auto flex w-full max-w-[700px] flex-col items-center text-center">
-        {/* Top Hairline Divider */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[14vh] bg-gradient-to-b from-[#6E1F22] to-transparent"
+      />
+
+      <div className="relative z-10 mx-auto flex w-full max-w-[478px] flex-col items-center text-center">
         <CinematicReveal className="w-full">
-          <HairlineDivider variant="wide" />
+          <img
+            src={GOUACHE_ART.mandapam.webp}
+            alt={GOUACHE_ART.mandapam.alt}
+            loading="lazy"
+            className="mx-auto h-52 w-auto object-contain"
+          />
         </CinematicReveal>
 
-        {/* Heading */}
-        <CinematicReveal delay={0.08} className="mt-12 sm:mt-14">
-          <h2
-            id="countdown-heading"
-            className="font-sans text-[11px] font-light tracking-[0.28em] text-accent-primary uppercase sm:text-xs"
-          >
-            {countdown.heading}
-          </h2>
+        <CinematicReveal delay={0.08} className="mt-8">
+          <p className="font-display text-[28px] leading-tight font-normal text-[#EADCC0]">
+            {venue.weddingDate}
+          </p>
+          <p className="mt-2 font-sans text-[13px] tracking-[0.12em] text-[#CDBB9C]">
+            {venue.addressLines.join(', ')}
+          </p>
         </CinematicReveal>
 
-        {/* Countdown Timer */}
-        <CinematicReveal delay={0.14} className="mt-12 w-full sm:mt-14">
+        <CinematicReveal delay={0.14} className="mt-8">
           <div
             role="timer"
             aria-label={countdown.timerAriaLabel}
-            className="grid grid-cols-2 items-center justify-items-center gap-y-10 sm:flex sm:flex-row sm:justify-center sm:gap-y-0"
+            className="flex items-center justify-center"
           >
-            {units.map((unit, index) => (
-              <Fragment key={unit.label}>
-                <CountdownUnit
-                  value={unit.value}
-                  label={unit.label}
-                  prefersReducedMotion={prefersReducedMotion}
-                />
-                {index < units.length - 1 && (
-                  <div
-                    aria-hidden="true"
-                    className="hidden h-10 w-px bg-accent-primary/20 sm:mx-6 sm:block md:mx-8"
-                  />
+            {stats.map((stat, idx) => (
+              <Fragment key={stat.label}>
+                <CountdownStat value={stat.value} label={stat.label} />
+                {idx < stats.length - 1 && (
+                  <span aria-hidden="true" className="h-7 w-px bg-[#C9A24B]/60" />
                 )}
               </Fragment>
             ))}
           </div>
         </CinematicReveal>
 
-        {/* Bottom Hairline Divider */}
-        <CinematicReveal delay={0.2} className="mt-12 w-full sm:mt-14">
-          <HairlineDivider variant="medium" />
-        </CinematicReveal>
-
-        {/* Closing Quote */}
-        <CinematicReveal delay={0.26} className="mt-10 sm:mt-12">
-          <p className="font-display text-lg leading-[1.75] font-normal italic tracking-[0.04em] text-text-secondary sm:text-xl">
-            {countdown.quoteLines.map((line, index) => (
-              <Fragment key={line}>
-                {line}
-                {index < countdown.quoteLines.length - 1 && <br />}
-              </Fragment>
-            ))}
-          </p>
+        <CinematicReveal delay={0.2} className="mt-10">
+          <button
+            type="button"
+            onClick={() => window.open(venue.mapsUrl, '_blank', 'noopener,noreferrer')}
+            className="min-h-[44px] cursor-pointer rounded-full border border-[#EADCC0] bg-transparent px-8 py-3 font-sans text-[11px] font-medium tracking-[0.22em] text-[#EADCC0] uppercase transition-colors duration-300 hover:bg-[#EADCC0]/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C9A24B]"
+          >
+            {venue.actions.directions}
+          </button>
         </CinematicReveal>
       </div>
-    </CinematicSectionFlow>
+    </section>
   );
 }

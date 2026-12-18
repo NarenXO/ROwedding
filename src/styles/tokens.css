@@ -1,41 +1,31 @@
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
   /*
-   * Color Tokens — Sampled from reference/site & reference/envelope
-   * See docs/colour-audit.md for raw 10x10 median samples:
-   * - site_01..site_13: warm ivory/stone (#FBF4E4 / #EAE8E3), deep maroon (#4A121D),
-   *   Reception crimson (#280110 / #530B19), lavender pill (#A797AD), gold button (#D2BA4F)
-   * - env_01..env_08: burgundy body (#311316), pattern relief (#230D09),
-   *   rose-gold seal (#CB9674), warm burst (#EEBD99 / #FCD9D1)
+   * Color Tokens — Illustrated Paper Theme (Brick Red #8A2B2B + Cream #EADCC0 + Gold #C9A24B)
    */
-  --color-bg-primary: #fbf4e4;
-  --color-bg-elevated: #fffcf5;
-  --color-bg-surface: #f3e9d2;
-  --color-bg-overlay: rgba(40, 1, 16, 0.94);
+  --color-bg-primary: #8a2b2b;
+  --color-bg-elevated: #6e1f22;
+  --color-bg-surface: #782426;
+  --color-bg-overlay: rgba(110, 31, 34, 0.96);
 
-  --color-text-primary: #4a121d;
-  --color-text-secondary: #6d5a52;
-  --color-text-muted: #8b776e;
-  --color-text-inverse: #fbf4e4;
+  --color-text-primary: #eadcc0;
+  --color-text-secondary: #cdbb9c;
+  --color-text-muted: #b5a182;
+  --color-text-inverse: #6e1f22;
 
-  --color-accent-primary: #c59b38;
-  --color-accent-hover: #a87e22;
-  --color-accent-muted: #d4b872;
-  --color-accent-subtle: rgba(197, 155, 56, 0.14);
+  --color-accent-primary: #c9a24b;
+  --color-accent-hover: #d8b566;
+  --color-accent-muted: #9f7e34;
+  --color-accent-subtle: rgba(201, 162, 75, 0.14);
 
-  --color-maroon-primary: #7b1f18; /* Wedding GET DIRECTIONS button */
-  --color-maroon-deep: #530b19; /* site_07 dark glass tile */
-  --color-maroon-vignette: #280110; /* site_07 Reception crimson background */
-  --color-reception-pill: #a797ad; /* site_07 Reception lavender date pill */
-  --color-burgundy-envelope: #311316; /* env_01 burgundy envelope body */
-  --color-burgundy-field: #230d09; /* env_01 embossed dark relief */
-  --color-wax-rose: #cb9674; /* env_01 rose-gold / blush wax seal */
-  --color-gold-warm: #d2ba4f; /* site_07 Reception gold button */
+  --color-maroon-primary: #8a2b2b;
+  --color-maroon-deep: #6e1f22;
+  --color-gold-warm: #c9a24b;
 
-  --color-border-subtle: rgba(74, 18, 29, 0.1);
-  --color-border-default: rgba(197, 155, 56, 0.3);
-  --color-border-accent: rgba(197, 155, 56, 0.48);
+  --color-border-subtle: rgba(201, 162, 75, 0.22);
+  --color-border-default: rgba(201, 162, 75, 0.45);
+  --color-border-accent: rgba(201, 162, 75, 0.7);
 
   /* Typography Tokens */
   --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
@@ -43,13 +33,20 @@
   --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Shadow Tokens */
+  /* Type Scale: 11 / 13 / 16 / 28 / 44 */
+  --text-xs: 0.6875rem; /* 11px */
+  --text-sm: 0.8125rem; /* 13px */
+  --text-base: 1rem; /* 16px */
+  --text-2xl: 1.75rem; /* 28px */
+  --text-4xl: 2.75rem; /* 44px */
+
+  /* Shadow Tokens (flat editorial paper — no glow/3D) */
   --shadow-none: none;
-  --shadow-soft: 0 8px 24px rgba(40, 1, 16, 0.08);
-  --shadow-medium: 0 14px 36px rgba(40, 1, 16, 0.12);
-  --shadow-elevated: 0 22px 48px rgba(40, 1, 16, 0.2);
-  --shadow-glow: 0 0 36px rgba(238, 189, 153, 0.35);
-  --shadow-inner: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  --shadow-soft: 0 4px 16px rgba(45, 10, 12, 0.22);
+  --shadow-medium: 0 8px 24px rgba(45, 10, 12, 0.28);
+  --shadow-elevated: 0 12px 32px rgba(45, 10, 12, 0.35);
+  --shadow-glow: none;
+  --shadow-inner: none;
 
   /* Unified Z-index Scale: bg 0, art 1, content 2, ui 10 */
   --z-base: 0;
@@ -61,6 +58,6 @@
   --z-modal: 50;
   --z-preloader: 100;
 
-  accent-color: var(--color-maroon-primary);
+  accent-color: var(--color-accent-primary);
   scrollbar-color: var(--color-accent-muted) var(--color-bg-primary);
 }

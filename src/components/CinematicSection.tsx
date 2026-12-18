@@ -47,45 +47,41 @@ export function CinematicReveal({ children, delay = 0, className }: CinematicRev
 }
 
 /**
- * Scrubbed GSAP parallax hook for art & photo layers.
- * Automatically disabled when prefers-reduced-motion is enabled.
+ * Slides decorative art in from left/right edges on scroll (max 60px, opacity + translateX, scrub 1).
  */
-export function useScrubParallax(
+export function useSlideInArt(
   ref: RefObject<HTMLElement | null>,
-  options: { yPercent?: number; scaleFrom?: number; xPercent?: number } = {},
+  direction: 'left' | 'right',
+  distance = 56,
 ) {
   const { prefersReducedMotion } = useAnimationContext();
-  const { yPercent = 0, scaleFrom, xPercent = 0 } = options;
 
   useEffect(() => {
     const el = ref.current;
     if (!el || prefersReducedMotion) return;
 
+    const fromX = direction === 'left' ? -Math.min(60, distance) : Math.min(60, distance);
+
     const ctx = gsap.context(() => {
       gsap.fromTo(
         el,
+        { x: fromX, opacity: 0.35 },
         {
-          yPercent: -yPercent,
-          xPercent: -xPercent,
-          scale: scaleFrom ?? 1,
-        },
-        {
-          yPercent,
-          xPercent,
-          scale: 1,
+          x: 0,
+          opacity: 1,
           ease: 'none',
           scrollTrigger: {
             trigger: el,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: 1.2,
+            start: 'top 95%',
+            end: 'top 45%',
+            scrub: 1,
           },
         },
       );
     }, ref);
 
     return () => ctx.revert();
-  }, [prefersReducedMotion, ref, scaleFrom, xPercent, yPercent]);
+  }, [direction, distance, prefersReducedMotion, ref]);
 }
 
 interface CinematicSectionFlowProps {

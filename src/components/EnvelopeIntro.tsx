@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { INVITATION_ASSETS } from '@/data/assets';
+import { GOUACHE_ART } from '@/data/assets';
 import { useAnimationContext, useAudio, useSmoothScroll } from '@/providers';
 
 const SESSION_KEY = 'ro-wedding-envelope-opened';
@@ -54,7 +54,7 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
     if (!isVisible) return;
     stop();
 
-    [INVITATION_ASSETS.templeArchFrame.src, INVITATION_ASSETS.mandapam.src].forEach((src) => {
+    [GOUACHE_ART.coupleWindow.webp, GOUACHE_ART.monogram.webp].forEach((src) => {
       const img = new Image();
       img.src = src;
     });
@@ -163,8 +163,8 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
         1.4,
       )
       .to([burst, rays], { scale: 3, opacity: 0, duration: 1.1, ease: 'power2.in' }, 2.4)
-      // 2.4s: Light washes the screen to warm ivory
-      .to(field, { backgroundColor: '#FBF4E4', duration: 1.0, ease: 'power2.inOut' }, 2.4)
+      // 2.4s: Light washes the screen to brick-red paper
+      .to(field, { backgroundColor: '#8A2B2B', duration: 1.0, ease: 'power2.inOut' }, 2.4)
       .to(envelope, { opacity: 0, duration: 0.7, ease: 'power2.out' }, 2.4)
       // 3.0s -> 4.5s: Hero fades up from the light
       .to(overlay, { opacity: 0, duration: 1.5, ease: 'power2.out' }, 3.0);

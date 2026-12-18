@@ -1,149 +1,114 @@
-import { Fragment, useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { CinematicReveal, CinematicSectionFlow, HairlineDivider } from '@/components';
-import { SITE_CONTENT } from '@/data/content';
-import type { EventDetails } from '@/data/content';
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { CINEMATIC_EASE, CinematicReveal } from '@/components';
+import { GOUACHE_ART } from '@/data/assets';
 import { useAnimationContext } from '@/providers';
 
-interface JourneyEventStageProps {
-  event: EventDetails;
-}
-
-function JourneyEventStage({ event }: JourneyEventStageProps) {
-  const { prefersReducedMotion } = useAnimationContext();
-  const stageRef = useRef<HTMLDivElement | null>(null);
-  const contentRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    const stageEl = stageRef.current;
-    const contentEl = contentRef.current;
-    if (!stageEl || !contentEl || prefersReducedMotion) return;
-
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: stageEl,
-          start: 'top 92%',
-          end: 'bottom 8%',
-          scrub: 0.9,
-        },
-      });
-
-      tl.fromTo(
-        contentEl,
-        { opacity: 0, y: 28, scale: 0.985 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: 'power2.out' },
-      )
-        .to(contentEl, {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.36,
-          ease: 'none',
-        })
-        .to(contentEl, {
-          opacity: 0.12,
-          y: -28,
-          scale: 0.988,
-          duration: 0.32,
-          ease: 'power2.in',
-        });
-    }, stageRef);
-
-    const refreshId = window.requestAnimationFrame(() => {
-      ScrollTrigger.refresh();
-    });
-
-    return () => {
-      window.cancelAnimationFrame(refreshId);
-      ctx.revert();
-    };
-  }, [prefersReducedMotion]);
-
-  return (
-    <article
-      ref={stageRef}
-      aria-labelledby={`journey-event-${event.id}`}
-      className="relative flex min-h-[82dvh] w-full flex-col items-center justify-center py-16 sm:min-h-[86dvh] sm:py-24"
-    >
-      <div
-        ref={contentRef}
-        className="flex w-full flex-col items-center text-center will-change-transform"
-      >
-        {/* 1. Event Title — Hero */}
-        <h3
-          id={`journey-event-${event.id}`}
-          className="font-display text-[clamp(2.35rem,8vw,3.75rem)] leading-[1.1] font-normal tracking-[0.06em] text-text-primary"
-        >
-          {event.title}
-        </h3>
-
-        {/* 2. Date */}
-        <p className="mt-7 font-sans text-xs font-light tracking-[0.26em] text-accent-hover uppercase sm:mt-8 sm:text-[13px]">
-          {event.date}
-        </p>
-
-        {/* 3. Time */}
-        {event.time && (
-          <p className="mt-3 font-sans text-xs font-light tracking-[0.18em] text-text-secondary sm:text-[13px]">
-            {event.time}
-          </p>
-        )}
-
-        {/* 4. Venue */}
-        <div className="mt-7 flex flex-col items-center space-y-1.5 font-display text-lg leading-relaxed tracking-[0.05em] text-text-secondary sm:mt-8 sm:text-xl">
-          {event.venueLines.map((line) => (
-            <span key={line}>{line}</span>
-          ))}
-        </div>
-
-        {/* Small Elegant Hairline Divider & Flourish */}
-        {event.hasDividerAfter && <HairlineDivider variant="ornament" className="mt-16 sm:mt-20" />}
-      </div>
-    </article>
-  );
-}
+const EVENT_TABS = [
+  {
+    id: '17-feb',
+    tabLabel: '17 FEB',
+    title: 'Engagement',
+    time: '5:00 PM – 6:30 PM',
+    venue: 'Sam Mahal, Ambattur, Chennai',
+    art: GOUACHE_ART.leaves,
+  },
+  {
+    id: '18-feb',
+    tabLabel: '18 FEB',
+    title: 'Muhurtham',
+    time: '10:00 AM – 12:00 PM',
+    venue: 'Sam Mahal, Ambattur, Chennai',
+    art: GOUACHE_ART.mandapam,
+  },
+  {
+    id: '21-feb',
+    tabLabel: '21 FEB',
+    title: 'Reception',
+    time: 'Time and venue to be announced',
+    venue: 'Chennai',
+    art: GOUACHE_ART.lampKolam,
+  },
+] as const;
 
 export default function EventsSection() {
-  const { journey } = SITE_CONTENT;
+  const { prefersReducedMotion } = useAnimationContext();
+  const [activeTabId, setActiveTabId] = useState<string>(EVENT_TABS[0].id);
+
+  const activeEvent = EVENT_TABS.find((t) => t.id === activeTabId) ?? EVENT_TABS[0];
 
   return (
-    <CinematicSectionFlow
+    <section
       id="events"
-      ariaLabelledBy="wedding-journey-heading"
-      parallaxOffset={12}
-      className="relative w-full px-6 py-20 sm:px-10 sm:py-28 md:py-36"
+      aria-labelledby="events-heading"
+      className="relative flex w-full justify-center overflow-hidden bg-[#6E1F22] px-6 py-20"
     >
-      <div className="mx-auto flex w-full max-w-[760px] flex-col items-center text-center">
-        {/* Section Header */}
-        <CinematicReveal className="flex w-full flex-col items-center">
-          <HairlineDivider variant="wide" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[14vh] bg-gradient-to-b from-[#8A2B2B] to-transparent"
+      />
 
+      <div className="relative z-10 mx-auto flex w-full max-w-[478px] flex-col items-center text-center">
+        <CinematicReveal>
           <h2
-            id="wedding-journey-heading"
-            className="mt-12 font-display text-[clamp(2rem,6vw,3rem)] leading-[1.15] font-normal tracking-[0.06em] text-text-primary sm:mt-14"
+            id="events-heading"
+            className="font-sans text-[11px] font-medium tracking-[0.28em] text-[#C9A24B] uppercase"
           >
-            {journey.heading}
+            Schedule of Events
           </h2>
-
-          <p className="mt-6 font-display text-base leading-[1.8] font-normal italic tracking-[0.04em] text-text-secondary sm:mt-7 sm:text-lg">
-            {journey.subtitleLines.map((line, index) => (
-              <Fragment key={line}>
-                {line}
-                {index < journey.subtitleLines.length - 1 && <br />}
-              </Fragment>
-            ))}
-          </p>
         </CinematicReveal>
 
-        {/* Generous Whitespace Before First Event */}
-        <div className="mt-16 w-full sm:mt-24 md:mt-28">
-          {journey.events.map((event) => (
-            <JourneyEventStage key={event.id} event={event} />
-          ))}
+        {/* Pill Tabs */}
+        <div role="tablist" aria-label="Wedding event dates" className="mt-8 flex gap-3">
+          {EVENT_TABS.map((tab) => {
+            const isSelected = tab.id === activeTabId;
+            return (
+              <button
+                key={tab.id}
+                role="tab"
+                type="button"
+                aria-selected={isSelected}
+                onClick={() => setActiveTabId(tab.id)}
+                className={`min-h-[44px] cursor-pointer rounded-full border px-5 py-2 font-sans text-[11px] font-medium tracking-[0.2em] uppercase transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C9A24B] ${
+                  isSelected
+                    ? 'border-[#EADCC0] bg-[#EADCC0] text-[#6E1F22]'
+                    : 'border-[#C9A24B]/60 bg-transparent text-[#EADCC0] hover:border-[#EADCC0]'
+                }`}
+              >
+                {tab.tabLabel}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Cross-fading Illustration + Details */}
+        <div className="mt-10 w-full">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeEvent.id}
+              initial={prefersReducedMotion ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+              transition={{ duration: prefersReducedMotion ? 0 : 0.4, ease: CINEMATIC_EASE }}
+              className="flex flex-col items-center"
+            >
+              <img
+                src={activeEvent.art.webp}
+                alt={activeEvent.art.alt}
+                loading="lazy"
+                className="h-44 w-auto object-contain"
+              />
+              <h3 className="mt-6 font-display text-[28px] font-normal text-[#EADCC0]">
+                {activeEvent.title}
+              </h3>
+              <p className="mt-2 font-sans text-[13px] tracking-[0.14em] text-[#C9A24B] uppercase">
+                {activeEvent.time}
+              </p>
+              <p className="mt-2 font-sans text-[13px] text-[#CDBB9C]">{activeEvent.venue}</p>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
-    </CinematicSectionFlow>
+    </section>
   );
 }

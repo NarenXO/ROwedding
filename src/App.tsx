@@ -4,17 +4,16 @@ import { GlobalLayout, MainLayout } from '@/layouts';
 import { EnvelopeIntro, LoadingScreen } from '@/components';
 
 const HeroSection = lazy(() => import('@/sections/HeroSection'));
-const OpenCardSection = lazy(() => import('@/sections/OpenCardSection'));
-const FamiliesSection = lazy(() => import('@/sections/FamiliesSection'));
-const WeddingSection = lazy(() => import('@/sections/WeddingSection'));
-const ReceptionSection = lazy(() => import('@/sections/ReceptionSection'));
-const GuestGuideSection = lazy(() => import('@/sections/GuestGuideSection'));
-const PlacesToExploreSection = lazy(() => import('@/sections/PlacesToExploreSection'));
+const InvitationSection = lazy(() => import('@/sections/InvitationSection'));
+const CountdownSection = lazy(() => import('@/sections/CountdownSection'));
+const EventsSection = lazy(() => import('@/sections/EventsSection'));
 const GallerySection = lazy(() => import('@/sections/GallerySection'));
+const OutfitsSection = lazy(() => import('@/sections/OutfitsSection'));
+const VenueSection = lazy(() => import('@/sections/VenueSection'));
 const ThankYouSection = lazy(() => import('@/sections/ThankYouSection'));
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
 
-const SectionFallback = () => <div className="min-h-[50dvh] w-full bg-bg-primary" aria-hidden="true" />;
+const SectionFallback = () => <div className="min-h-[50dvh] w-full bg-[#8A2B2B]" aria-hidden="true" />;
 
 const isRootPath = (): boolean => {
   if (typeof window === 'undefined') return true;
@@ -36,25 +35,22 @@ export function App() {
                 <HeroSection />
               </Suspense>
               <Suspense fallback={<SectionFallback />}>
-                <OpenCardSection />
+                <InvitationSection />
               </Suspense>
               <Suspense fallback={<SectionFallback />}>
-                <FamiliesSection />
+                <CountdownSection />
               </Suspense>
               <Suspense fallback={<SectionFallback />}>
-                <WeddingSection />
-              </Suspense>
-              <Suspense fallback={<SectionFallback />}>
-                <ReceptionSection />
-              </Suspense>
-              <Suspense fallback={<SectionFallback />}>
-                <GuestGuideSection />
-              </Suspense>
-              <Suspense fallback={<SectionFallback />}>
-                <PlacesToExploreSection />
+                <EventsSection />
               </Suspense>
               <Suspense fallback={<SectionFallback />}>
                 <GallerySection />
+              </Suspense>
+              <Suspense fallback={<SectionFallback />}>
+                <OutfitsSection />
+              </Suspense>
+              <Suspense fallback={<SectionFallback />}>
+                <VenueSection />
               </Suspense>
             </>
           ) : (

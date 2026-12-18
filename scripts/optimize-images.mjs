@@ -134,7 +134,7 @@ async function generateCoupleCrops() {
     console.log(`Generated crop: ${crop.name}`);
   }
 
-  // Generate OG image (1200x630) using couple-close on warm ivory with names
+  // Generate OG image (1200x630) using couple-close on brick-red paper (#8A2B2B) with cream names
   const closeThumb = await sharp(SOURCE_COUPLE)
     .rotate()
     .extract(crops[1].region)
@@ -143,11 +143,11 @@ async function generateCoupleCrops() {
     .toBuffer();
 
   const ogOverlaySvg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-    <rect x="32" y="32" width="1136" height="566" fill="none" stroke="#C59B38" stroke-opacity="0.45" stroke-width="1.5" />
-    <text x="820" y="210" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" letter-spacing="7" fill="#6E1F2E">WEDDING INVITATION</text>
-    <line x1="760" y1="238" x2="880" y2="238" stroke="#C59B38" stroke-opacity="0.6" stroke-width="1" />
-    <text x="820" y="325" text-anchor="middle" font-family="Georgia, serif" font-size="62" fill="#3D161E" letter-spacing="2">Rahul R &amp; Oviya S</text>
-    <text x="820" y="395" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="26" fill="#6E5D55">18 February 2027 · Sam Mahal, Chennai</text>
+    <rect x="32" y="32" width="1136" height="566" fill="none" stroke="#C9A24B" stroke-opacity="0.6" stroke-width="1.5" />
+    <text x="820" y="210" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" letter-spacing="7" fill="#C9A24B">WEDDING CELEBRATIONS OF</text>
+    <line x1="760" y1="238" x2="880" y2="238" stroke="#C9A24B" stroke-opacity="0.7" stroke-width="1" />
+    <text x="820" y="325" text-anchor="middle" font-family="Georgia, serif" font-size="62" fill="#EADCC0" letter-spacing="2">Rahul R &amp; Oviya S</text>
+    <text x="820" y="395" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="26" fill="#CDBB9C">18 February 2027 · Sam Mahal, Chennai</text>
   </svg>`);
 
   await sharp({
@@ -155,7 +155,7 @@ async function generateCoupleCrops() {
       width: 1200,
       height: 630,
       channels: 3,
-      background: '#FBF6EA',
+      background: '#8A2B2B',
     },
   })
     .composite([
