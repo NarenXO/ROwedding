@@ -1,13 +1,9 @@
+import { Fragment } from 'react';
 import { CinematicReveal, CinematicSectionFlow, HairlineDivider } from '@/components';
+import { SITE_CONTENT } from '@/data/content';
+import type { EventDetails } from '@/data/content';
 
-interface EventItemProps {
-  title: string;
-  date: string;
-  time?: string;
-  venueLines: readonly string[];
-}
-
-function EventItem({ title, date, time, venueLines }: EventItemProps) {
+function EventItem({ title, date, time, venueLines }: EventDetails) {
   return (
     <CinematicReveal className="flex flex-col items-center text-center">
       <h3 className="font-display text-2xl font-normal tracking-[0.08em] text-accent-hover sm:text-[1.75rem]">
@@ -34,6 +30,8 @@ function EventItem({ title, date, time, venueLines }: EventItemProps) {
 }
 
 export default function InvitationSection() {
+  const { couple, invitation } = SITE_CONTENT;
+
   return (
     <CinematicSectionFlow
       id="invitation"
@@ -53,24 +51,25 @@ export default function InvitationSection() {
             id="invitation-heading"
             className="font-sans text-[11px] font-light tracking-[0.28em] text-accent-primary uppercase sm:text-xs"
           >
-            Wedding Invitation
+            {invitation.heading}
           </h2>
         </CinematicReveal>
 
         {/* Invitation Copy */}
         <CinematicReveal delay={0.12} className="mt-9 sm:mt-11">
           <p className="font-display text-lg font-normal italic tracking-[0.04em] text-text-secondary sm:text-xl">
-            Together with our families,
+            {invitation.familiesLine}
           </p>
         </CinematicReveal>
 
         <CinematicReveal delay={0.16} className="mt-6 sm:mt-8">
           <p className="font-display text-xl leading-[1.75] font-normal tracking-[0.03em] text-text-primary sm:text-2xl sm:leading-[1.8]">
-            we warmly invite you
-            <br />
-            to celebrate our wedding
-            <br />
-            and share in our joy.
+            {invitation.traditionalLines.map((line, index) => (
+              <Fragment key={line}>
+                {line}
+                {index < invitation.traditionalLines.length - 1 && <br />}
+              </Fragment>
+            ))}
           </p>
         </CinematicReveal>
 
@@ -80,20 +79,20 @@ export default function InvitationSection() {
             aria-hidden="true"
             className="block text-base font-light text-accent-primary sm:text-lg"
           >
-            ♡
+            {couple.heartSymbol}
           </span>
         </CinematicReveal>
 
         {/* Couple Names */}
         <CinematicReveal delay={0.12} className="flex flex-col items-center">
           <p className="font-display text-[clamp(2.125rem,6.5vw,3.125rem)] leading-[1.15] font-normal tracking-[0.06em] text-text-primary">
-            Rahul R
+            {couple.groomFull}
           </p>
           <span className="my-3 font-display text-sm italic tracking-[0.18em] text-text-muted sm:my-4 sm:text-base">
-            and
+            {couple.connector}
           </span>
           <p className="font-display text-[clamp(2.125rem,6.5vw,3.125rem)] leading-[1.15] font-normal tracking-[0.06em] text-text-primary">
-            Oviya S
+            {couple.brideFull}
           </p>
         </CinematicReveal>
 
@@ -105,38 +104,21 @@ export default function InvitationSection() {
         {/* Wedding Events Block */}
         <CinematicReveal className="mt-20 sm:mt-24">
           <h2 className="font-sans text-[11px] font-light tracking-[0.28em] text-accent-primary uppercase sm:text-xs">
-            Wedding Events
+            {invitation.eventsHeading}
           </h2>
         </CinematicReveal>
 
         <div className="mt-12 flex w-full flex-col items-center space-y-12 sm:mt-14 sm:space-y-14">
-          <EventItem
-            title="Engagement"
-            date="17 February 2027"
-            time="5:00 PM – 6:30 PM"
-            venueLines={['Sam Mahal', 'Ambattur', 'Chennai']}
-          />
-
-          <CinematicReveal className="w-full">
-            <HairlineDivider variant="short" />
-          </CinematicReveal>
-
-          <EventItem
-            title="Wedding"
-            date="18 February 2027"
-            time="10:00 AM – 12:00 PM"
-            venueLines={['Sam Mahal', 'Ambattur', 'Chennai']}
-          />
-
-          <CinematicReveal className="w-full">
-            <HairlineDivider variant="short" />
-          </CinematicReveal>
-
-          <EventItem
-            title="Reception"
-            date="21 February 2027"
-            venueLines={['Venue & Time', 'Coming Soon']}
-          />
+          {invitation.events.map((event, index) => (
+            <Fragment key={event.id}>
+              <EventItem {...event} />
+              {index < invitation.events.length - 1 && (
+                <CinematicReveal className="w-full">
+                  <HairlineDivider variant="short" />
+                </CinematicReveal>
+              )}
+            </Fragment>
+          ))}
         </div>
       </div>
     </CinematicSectionFlow>

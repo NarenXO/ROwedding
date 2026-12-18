@@ -2,10 +2,11 @@ import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { AudioManager } from '@/audio';
 import type { AudioState } from '@/audio';
+import { SITE_CONTENT } from '@/data/content';
 
 interface AudioContextValue extends AudioState {
-  play: () => Promise<void>;
-  pause: () => void;
+  play: (fadeInMs?: number) => Promise<void>;
+  pause: (fadeOutMs?: number) => void;
   mute: (muted?: boolean) => void;
   unmute: () => void;
   toggleMute: () => void;
@@ -26,10 +27,10 @@ export interface AudioProviderProps {
 
 export function AudioProvider({
   children,
-  initialSrc = null,
-  initialVolume = 0.6,
+  initialSrc = SITE_CONTENT.audio.src,
+  initialVolume = SITE_CONTENT.audio.defaultVolume,
   initialMuted = false,
-  initialLoop = true,
+  initialLoop = SITE_CONTENT.audio.loop,
 }: AudioProviderProps) {
   const manager = useMemo(
     () =>
@@ -55,8 +56,8 @@ export function AudioProvider({
   const value = useMemo<AudioContextValue>(
     () => ({
       ...state,
-      play: () => manager.play(),
-      pause: () => manager.pause(),
+      play: (fadeInMs?: number) => manager.play(fadeInMs),
+      pause: (fadeOutMs?: number) => manager.pause(fadeOutMs),
       mute: (muted = true) => manager.mute(muted),
       unmute: () => manager.unmute(),
       toggleMute: () => manager.toggleMute(),

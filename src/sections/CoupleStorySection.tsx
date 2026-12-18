@@ -1,37 +1,16 @@
+import { Fragment } from 'react';
 import {
   CinematicReveal,
   CinematicSectionFlow,
   HairlineDivider,
   LuxuryImage,
 } from '@/components';
-import type { LuxuryImageProps } from '@/components';
-
-interface StoryPhoto extends LuxuryImageProps {
-  id: string;
-}
-
-const STORY_PHOTOS: readonly StoryPhoto[] = [
-  {
-    id: '01',
-    alt: 'Rahul and Oviya — Portrait 01',
-    fallbackLabel: 'Photo Placeholder 01',
-    priority: false,
-  },
-  {
-    id: '02',
-    alt: 'Rahul and Oviya — Portrait 02',
-    fallbackLabel: 'Photo Placeholder 02',
-    priority: false,
-  },
-  {
-    id: '03',
-    alt: 'Rahul and Oviya — Portrait 03',
-    fallbackLabel: 'Photo Placeholder 03',
-    priority: false,
-  },
-];
+import { SITE_CONTENT } from '@/data/content';
+import { STORY_PHOTOS, STORY_QUOTE } from '@/data/story';
 
 export default function CoupleStorySection() {
+  const { couple } = SITE_CONTENT;
+
   return (
     <CinematicSectionFlow
       id="couple-story"
@@ -46,7 +25,7 @@ export default function CoupleStorySection() {
             aria-hidden="true"
             className="block text-base font-light text-accent-primary sm:text-lg"
           >
-            ♡
+            {couple.heartSymbol}
           </span>
         </CinematicReveal>
 
@@ -54,13 +33,13 @@ export default function CoupleStorySection() {
         <CinematicReveal delay={0.08} className="mt-8 flex flex-col items-center sm:mt-10">
           <h2 className="flex flex-col items-center font-display font-normal text-text-primary">
             <span className="text-[clamp(2.125rem,6.5vw,3.125rem)] leading-[1.15] tracking-[0.06em]">
-              Rahul R
+              {couple.groomFull}
             </span>
             <span className="my-2.5 text-sm italic tracking-[0.18em] text-text-muted sm:my-3 sm:text-base">
-              and
+              {couple.connector}
             </span>
             <span className="text-[clamp(2.125rem,6.5vw,3.125rem)] leading-[1.15] tracking-[0.06em]">
-              Oviya S
+              {couple.brideFull}
             </span>
           </h2>
         </CinematicReveal>
@@ -68,8 +47,18 @@ export default function CoupleStorySection() {
         {/* Editorial Quote */}
         <CinematicReveal delay={0.14} className="mt-10 max-w-[30rem] sm:mt-12">
           <blockquote className="font-display text-lg leading-[1.8] font-normal italic tracking-[0.03em] text-text-secondary sm:text-xl sm:leading-[1.85]">
-            &ldquo;Every beautiful journey begins with a single moment.
-            <br className="hidden sm:inline" /> We invite you to celebrate ours.&rdquo;
+            &ldquo;
+            {STORY_QUOTE.lines.map((line, index) => (
+              <Fragment key={line}>
+                {line}
+                {index < STORY_QUOTE.lines.length - 1 && (
+                  <>
+                    <br className="hidden sm:inline" />{' '}
+                  </>
+                )}
+              </Fragment>
+            ))}
+            &rdquo;
           </blockquote>
         </CinematicReveal>
 
@@ -92,6 +81,12 @@ export default function CoupleStorySection() {
             >
               <LuxuryImage
                 src={photo.src}
+                srcSet={photo.srcSet}
+                webpSrcSet={photo.webpSrcSet}
+                avifSrcSet={photo.avifSrcSet}
+                sizes={photo.sizes}
+                width={photo.width}
+                height={photo.height}
                 alt={photo.alt}
                 caption={photo.caption}
                 priority={photo.priority}

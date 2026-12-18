@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { AmbientBackground } from '@/components';
+import { AmbientBackground, AudioToggle } from '@/components';
 
 export interface GlobalLayoutProps {
   children: ReactNode;
@@ -20,6 +20,7 @@ export function GlobalLayout({ children, loadingScreen }: GlobalLayoutProps) {
       <div className="relative" style={{ zIndex: 'var(--z-content)' }}>
         {children}
       </div>
+      <AudioToggle />
     </div>
   );
 }

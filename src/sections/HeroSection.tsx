@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { CINEMATIC_EASE, LuxuryButton } from '@/components';
+import { SITE_CONTENT } from '@/data/content';
 import { useAnimationContext, useAudio, useSmoothScroll } from '@/providers';
 
 const smoothEaseOutQuart = (t: number): number => 1 - Math.pow(1 - t, 3.6);
@@ -59,8 +60,8 @@ export default function HeroSection() {
     setIsTransitioning(true);
     setHasOpened(true);
 
-    // Start audio inside direct user gesture
-    void play();
+    // Start audio inside direct user gesture with 2s fade-in
+    void play(2000);
 
     // Permanently unlock scrolling — never lock again
     start();
@@ -83,11 +84,13 @@ export default function HeroSection() {
   const d = (seconds: number) => (prefersReducedMotion ? 0 : seconds);
   const dur = (seconds: number) => (prefersReducedMotion ? 0.01 : seconds);
 
+  const { couple, opening } = SITE_CONTENT;
+
   return (
     <section
       ref={sectionRef}
       id="hero"
-      aria-label="Opening Invitation"
+      aria-label={opening.ariaLabel}
       className="relative flex min-h-dvh w-full items-center justify-center overflow-hidden px-6 py-12 sm:px-10 sm:py-16"
     >
       {/* Minimal champagne-gold hairline frame */}
@@ -111,7 +114,7 @@ export default function HeroSection() {
           transition={{ duration: dur(1.1), delay: d(0.65), ease: CINEMATIC_EASE }}
           className="font-sans text-[11px] font-light tracking-[0.26em] text-text-secondary uppercase sm:text-xs sm:tracking-[0.3em]"
         >
-          Together with their Families
+          {opening.heading}
         </motion.p>
 
         {/* Tiny ornamental divider */}
@@ -131,7 +134,7 @@ export default function HeroSection() {
             transition={{ duration: dur(1.2), delay: d(1.35), ease: CINEMATIC_EASE }}
             className="text-[clamp(3rem,12vw,5.5rem)] leading-[1.02] tracking-[0.06em]"
           >
-            Rahul
+            {couple.groomShort}
           </motion.span>
 
           <motion.span
@@ -141,7 +144,7 @@ export default function HeroSection() {
             transition={{ duration: dur(1.0), delay: d(1.95), ease: CINEMATIC_EASE }}
             className="my-3 text-lg leading-none font-light text-accent-primary sm:my-4 sm:text-xl"
           >
-            ♡
+            {couple.heartSymbol}
           </motion.span>
 
           <motion.span
@@ -150,7 +153,7 @@ export default function HeroSection() {
             transition={{ duration: dur(1.2), delay: d(2.45), ease: CINEMATIC_EASE }}
             className="text-[clamp(3rem,12vw,5.5rem)] leading-[1.02] tracking-[0.06em]"
           >
-            Oviya
+            {couple.brideShort}
           </motion.span>
         </h1>
 
@@ -161,7 +164,7 @@ export default function HeroSection() {
           transition={{ duration: dur(1.1), delay: d(3.25), ease: CINEMATIC_EASE }}
           className="mt-8 font-display text-base font-normal italic tracking-[0.08em] text-text-secondary sm:mt-10 sm:text-lg"
         >
-          Request the honour of your presence
+          {opening.subtitle}
         </motion.p>
 
         {/* Open Invitation Button — revealed after text finishes appearing */}
@@ -172,7 +175,7 @@ export default function HeroSection() {
           className="mt-12 sm:mt-14"
         >
           <LuxuryButton
-            label="Open Invitation"
+            label={opening.ctaLabel}
             onClick={handleOpenInvitation}
             disabled={isTransitioning}
           />

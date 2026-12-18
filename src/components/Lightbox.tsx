@@ -183,6 +183,12 @@ export default function Lightbox({
           >
             <LuxuryImage
               src={currentItem.src}
+              srcSet={currentItem.srcSet}
+              webpSrcSet={currentItem.webpSrcSet}
+              avifSrcSet={currentItem.avifSrcSet}
+              sizes="80vw"
+              width={currentItem.width}
+              height={currentItem.height}
               alt={currentItem.alt}
               caption={currentItem.caption}
               fallbackLabel={currentItem.fallbackLabel}

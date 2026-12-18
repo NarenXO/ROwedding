@@ -1,10 +1,10 @@
 import { Fragment, memo, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { CINEMATIC_EASE, CinematicReveal, CinematicSectionFlow, HairlineDivider } from '@/components';
+import { SITE_CONTENT } from '@/data/content';
 import { useAnimationContext } from '@/providers';
 
-/** 18 February 2027, 10:00 AM Asia/Kolkata (UTC+05:30) */
-const TARGET_TIMESTAMP_MS = new Date('2027-02-18T10:00:00+05:30').getTime();
+const TARGET_TIMESTAMP_MS = new Date(SITE_CONTENT.countdown.targetIso).getTime();
 
 interface TimeRemaining {
   days: number;
@@ -64,6 +64,7 @@ const CountdownUnit = memo(function CountdownUnit({
 });
 
 export default function CountdownSection() {
+  const { countdown } = SITE_CONTENT;
   const { prefersReducedMotion } = useAnimationContext();
   const [remaining, setRemaining] = useState<TimeRemaining>(() => getTimeRemaining());
 
@@ -106,10 +107,10 @@ export default function CountdownSection() {
   }, []);
 
   const units = [
-    { label: 'Days', value: remaining.days },
-    { label: 'Hours', value: remaining.hours },
-    { label: 'Minutes', value: remaining.minutes },
-    { label: 'Seconds', value: remaining.seconds },
+    { label: countdown.units[0], value: remaining.days },
+    { label: countdown.units[1], value: remaining.hours },
+    { label: countdown.units[2], value: remaining.minutes },
+    { label: countdown.units[3], value: remaining.seconds },
   ] as const;
 
   return (
@@ -131,7 +132,7 @@ export default function CountdownSection() {
             id="countdown-heading"
             className="font-sans text-[11px] font-light tracking-[0.28em] text-accent-primary uppercase sm:text-xs"
           >
-            The Celebration Begins In
+            {countdown.heading}
           </h2>
         </CinematicReveal>
 
@@ -139,7 +140,7 @@ export default function CountdownSection() {
         <CinematicReveal delay={0.14} className="mt-12 w-full sm:mt-14">
           <div
             role="timer"
-            aria-label="Countdown to 18 February 2027, 10:00 AM IST"
+            aria-label={countdown.timerAriaLabel}
             className="grid grid-cols-2 items-center justify-items-center gap-y-10 sm:flex sm:flex-row sm:justify-center sm:gap-y-0"
           >
             {units.map((unit, index) => (
@@ -168,9 +169,12 @@ export default function CountdownSection() {
         {/* Closing Quote */}
         <CinematicReveal delay={0.26} className="mt-10 sm:mt-12">
           <p className="font-display text-lg leading-[1.75] font-normal italic tracking-[0.04em] text-text-secondary sm:text-xl">
-            Every moment brings us
-            <br />
-            closer to forever.
+            {countdown.quoteLines.map((line, index) => (
+              <Fragment key={line}>
+                {line}
+                {index < countdown.quoteLines.length - 1 && <br />}
+              </Fragment>
+            ))}
           </p>
         </CinematicReveal>
       </div>

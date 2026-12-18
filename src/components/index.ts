@@ -1,4 +1,5 @@
 export { AmbientBackground } from './AmbientBackground';
+export { AudioToggle } from './AudioToggle';
 export {
   CINEMATIC_EASE,
   CINEMATIC_VIEWPORT,

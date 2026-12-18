@@ -1,46 +1,13 @@
-import { useEffect, useRef } from 'react';
+import { Fragment, useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { CinematicReveal, CinematicSectionFlow, HairlineDivider } from '@/components';
+import { SITE_CONTENT } from '@/data/content';
+import type { EventDetails } from '@/data/content';
 import { useAnimationContext } from '@/providers';
 
-interface JourneyEventData {
-  id: string;
-  title: string;
-  date: string;
-  time?: string;
-  venueLines: readonly string[];
-  hasDividerAfter?: boolean;
-}
-
-const JOURNEY_EVENTS: readonly JourneyEventData[] = [
-  {
-    id: 'engagement',
-    title: 'Engagement',
-    date: '17 February 2027',
-    time: '5:00 PM – 6:30 PM',
-    venueLines: ['Sam Mahal', 'Ambattur', 'Chennai'],
-    hasDividerAfter: true,
-  },
-  {
-    id: 'wedding',
-    title: 'Wedding',
-    date: '18 February 2027',
-    time: '10:00 AM – 12:00 PM',
-    venueLines: ['Sam Mahal', 'Ambattur', 'Chennai'],
-    hasDividerAfter: true,
-  },
-  {
-    id: 'reception',
-    title: 'Reception',
-    date: '21 February 2027',
-    venueLines: ['Time & Venue', 'Coming Soon'],
-    hasDividerAfter: false,
-  },
-];
-
 interface JourneyEventStageProps {
-  event: JourneyEventData;
+  event: EventDetails;
 }
 
 function JourneyEventStage({ event }: JourneyEventStageProps) {
@@ -139,6 +106,8 @@ function JourneyEventStage({ event }: JourneyEventStageProps) {
 }
 
 export default function EventsSection() {
+  const { journey } = SITE_CONTENT;
+
   return (
     <CinematicSectionFlow
       id="events"
@@ -155,19 +124,22 @@ export default function EventsSection() {
             id="wedding-journey-heading"
             className="mt-12 font-display text-[clamp(2rem,6vw,3rem)] leading-[1.15] font-normal tracking-[0.06em] text-text-primary sm:mt-14"
           >
-            Our Wedding Journey
+            {journey.heading}
           </h2>
 
           <p className="mt-6 font-display text-base leading-[1.8] font-normal italic tracking-[0.04em] text-text-secondary sm:mt-7 sm:text-lg">
-            Three beautiful moments.
-            <br />
-            One unforgettable celebration.
+            {journey.subtitleLines.map((line, index) => (
+              <Fragment key={line}>
+                {line}
+                {index < journey.subtitleLines.length - 1 && <br />}
+              </Fragment>
+            ))}
           </p>
         </CinematicReveal>
 
         {/* Generous Whitespace Before First Event */}
         <div className="mt-16 w-full sm:mt-24 md:mt-28">
-          {JOURNEY_EVENTS.map((event) => (
+          {journey.events.map((event) => (
             <JourneyEventStage key={event.id} event={event} />
           ))}
         </div>

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useMemo, useRef, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import {
   CinematicReveal,
@@ -6,13 +6,30 @@ import {
   HairlineDivider,
   LuxuryImage,
 } from '@/components';
-import { GALLERY_ITEMS } from '@/data/gallery';
+import { SITE_CONTENT } from '@/data/content';
+import { GALLERY_CATEGORIES, GALLERY_ITEMS } from '@/data/gallery';
+import type { GalleryCategory } from '@/data/gallery';
 
 const Lightbox = lazy(() => import('@/components/Lightbox'));
 
 export default function GallerySection() {
+  const { gallery } = SITE_CONTENT;
+  const [activeCategory, setActiveCategory] = useState<GalleryCategory>('all');
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const triggerButtonRef = useRef<HTMLButtonElement | null>(null);
+
+  const visibleItems = useMemo(
+    () =>
+      activeCategory === 'all'
+        ? GALLERY_ITEMS
+        : GALLERY_ITEMS.filter((item) => item.category === activeCategory),
+    [activeCategory],
+  );
+
+  const handleSelectCategory = useCallback((category: GalleryCategory) => {
+    setActiveCategory(category);
+    setActiveIndex(null);
+  }, []);
 
   const handleOpen = useCallback((index: number, button: HTMLButtonElement) => {
     triggerButtonRef.current = button;
@@ -43,13 +60,40 @@ export default function GallerySection() {
               id="gallery-section-heading"
               className="font-sans text-[11px] font-light tracking-[0.28em] text-accent-primary uppercase sm:text-xs"
             >
-              Gallery
+              {gallery.heading}
             </h2>
           </CinematicReveal>
 
+          {/* Elegant Filter Row (text links with hairline underline) */}
+          <CinematicReveal delay={0.1} className="mt-8 sm:mt-10">
+            <nav
+              aria-label="Gallery categories"
+              className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 sm:gap-x-8"
+            >
+              {GALLERY_CATEGORIES.map((category) => {
+                const isActive = activeCategory === category.id;
+                return (
+                  <button
+                    key={category.id}
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={() => handleSelectCategory(category.id)}
+                    className={`min-h-[44px] cursor-pointer border-b pb-1 font-sans text-[11px] font-light tracking-[0.24em] uppercase transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-primary ${
+                      isActive
+                        ? 'border-accent-primary text-text-primary'
+                        : 'border-transparent text-text-muted hover:text-text-secondary'
+                    }`}
+                  >
+                    {category.label}
+                  </button>
+                );
+              })}
+            </nav>
+          </CinematicReveal>
+
           {/* Editorial Masonry */}
-          <div className="mt-14 w-full columns-1 gap-8 sm:mt-16 sm:columns-2 sm:gap-9 lg:columns-3 lg:gap-10">
-            {GALLERY_ITEMS.map((item, index) => (
+          <div className="mt-12 w-full columns-1 gap-8 sm:mt-14 sm:columns-2 sm:gap-9 lg:columns-3 lg:gap-10">
+            {visibleItems.map((item, index) => (
               <CinematicReveal
                 key={item.id}
                 delay={0.06 * (index % 3)}
@@ -63,6 +107,12 @@ export default function GallerySection() {
                 >
                   <LuxuryImage
                     src={item.src}
+                    srcSet={item.srcSet}
+                    webpSrcSet={item.webpSrcSet}
+                    avifSrcSet={item.avifSrcSet}
+                    sizes={item.sizes}
+                    width={item.width}
+                    height={item.height}
                     alt={item.alt}
                     caption={item.caption}
                     fallbackLabel={item.fallbackLabel}
@@ -80,7 +130,7 @@ export default function GallerySection() {
         <AnimatePresence>
           {activeIndex !== null && (
             <Lightbox
-              items={GALLERY_ITEMS}
+              items={visibleItems}
               currentIndex={activeIndex}
               onClose={handleClose}
               onChangeIndex={setActiveIndex}

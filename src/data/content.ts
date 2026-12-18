@@ -1,0 +1,145 @@
+export interface EventDetails {
+  id: string;
+  title: string;
+  date: string;
+  time?: string;
+  venueLines: readonly string[];
+  hasDividerAfter?: boolean;
+}
+
+export const SITE_CONTENT = {
+  couple: {
+    groomShort: 'Rahul',
+    brideShort: 'Oviya',
+    groomFull: 'Rahul R',
+    brideFull: 'Oviya S',
+    heartSymbol: '♡',
+    connector: 'and',
+  },
+
+  opening: {
+    ariaLabel: 'Opening Invitation',
+    heading: 'Together with their Families',
+    subtitle: 'Request the honour of your presence',
+    ctaLabel: 'Open Invitation',
+  },
+
+  invitation: {
+    heading: 'Wedding Invitation',
+    // TODO: final wording
+    familiesLine: 'Together with our families,',
+    // TODO: final wording
+    traditionalLines: [
+      'we warmly invite you',
+      'to celebrate our wedding',
+      'and share in our joy.',
+    ],
+    eventsHeading: 'Wedding Events',
+    events: [
+      {
+        id: 'engagement',
+        title: 'Engagement',
+        date: '17 February 2027',
+        time: '5:00 PM – 6:30 PM',
+        venueLines: ['Sam Mahal', 'Ambattur', 'Chennai'],
+      },
+      {
+        id: 'wedding',
+        title: 'Wedding',
+        date: '18 February 2027',
+        time: '10:00 AM – 12:00 PM',
+        venueLines: ['Sam Mahal', 'Ambattur', 'Chennai'],
+      },
+      {
+        id: 'reception',
+        title: 'Reception',
+        date: '21 February 2027',
+        // TODO: final reception venue and time
+        venueLines: ['Venue & Time', 'Coming Soon'],
+      },
+    ] satisfies readonly EventDetails[],
+  },
+
+  countdown: {
+    heading: 'The Celebration Begins In',
+    targetIso: '2027-02-18T10:00:00+05:30',
+    timerAriaLabel: 'Countdown to 18 February 2027, 10:00 AM IST',
+    units: ['Days', 'Hours', 'Minutes', 'Seconds'] as const,
+    quoteLines: ['Every moment brings us', 'closer to forever.'] as const,
+  },
+
+  journey: {
+    heading: 'Our Wedding Journey',
+    subtitleLines: ['Three beautiful moments.', 'One unforgettable celebration.'] as const,
+    events: [
+      {
+        id: 'engagement',
+        title: 'Engagement',
+        date: '17 February 2027',
+        time: '5:00 PM – 6:30 PM',
+        venueLines: ['Sam Mahal', 'Ambattur', 'Chennai'],
+        hasDividerAfter: true,
+      },
+      {
+        id: 'wedding',
+        title: 'Wedding',
+        date: '18 February 2027',
+        time: '10:00 AM – 12:00 PM',
+        venueLines: ['Sam Mahal', 'Ambattur', 'Chennai'],
+        hasDividerAfter: true,
+      },
+      {
+        id: 'reception',
+        title: 'Reception',
+        date: '21 February 2027',
+        // TODO: final reception venue and time
+        venueLines: ['Time & Venue', 'Coming Soon'],
+        hasDividerAfter: false,
+      },
+    ] satisfies readonly EventDetails[],
+  },
+
+  venue: {
+    heading: 'Join Us',
+    subtitle: 'We look forward to celebrating with you.',
+    venueLabel: 'Venue',
+    addressLines: ['Sam Mahal', 'Ambattur', 'Chennai'] as const,
+    weddingLabel: 'Wedding',
+    weddingDate: '18 February 2027',
+    weddingTime: '10:00 AM – 12:00 PM',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Sam+Mahal,+Ambattur,+Chennai',
+    embedUrl: 'https://www.google.com/maps?q=Sam+Mahal+Ambattur+Chennai&output=embed',
+    mapTitle: 'Google Map showing Sam Mahal, Ambattur, Chennai',
+    calendarEvent: {
+      text: 'Rahul R & Oviya S — Wedding',
+      dates: '20270218T043000Z/20270218T063000Z',
+      location: 'Sam Mahal, Ambattur, Chennai',
+      details: 'Together with our families, we warmly invite you to celebrate our wedding.',
+    },
+    share: {
+      title: 'Rahul R & Oviya S — Wedding Invitation',
+      text: 'Join us in celebrating the wedding of Rahul R & Oviya S on 18 February 2027 at Sam Mahal, Ambattur, Chennai.',
+      copiedFeedback: 'Invitation link copied to clipboard.',
+      manualFeedback: 'Copy this page link from your browser address bar to share.',
+    },
+    actions: {
+      directions: 'Get Directions',
+      calendar: 'Add to Calendar',
+      share: 'Share Invitation',
+    },
+    qrAriaLabel: 'QR code to open Sam Mahal, Ambattur, Chennai on Google Maps',
+    qrTitle: 'Scan for Google Maps directions to Sam Mahal, Ambattur, Chennai',
+    qrCaption: 'Scan for Directions',
+  },
+
+  gallery: {
+    heading: 'Gallery',
+  },
+
+  audio: {
+    // TODO: place invitation.mp3 in public/audio/ and set src to '/audio/invitation.mp3'
+    src: null as string | null,
+    defaultVolume: 0.6,
+    loop: true,
+  },
+} as const;
