@@ -63,7 +63,7 @@ export function LuxuryImage({
       fetchPriority={priority ? 'high' : 'auto'}
       onLoad={() => setIsLoaded(true)}
       onError={() => setHasError(true)}
-      className="h-full w-full object-cover"
+      className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] lg:group-hover:scale-[1.02] motion-reduce:transition-none"
       style={{
         opacity: isLoaded ? 1 : 0,
         filter: isLoaded || prefersReducedMotion ? 'blur(0px)' : 'blur(6px)',
@@ -75,7 +75,7 @@ export function LuxuryImage({
   );
 
   return (
-    <figure className={`w-full ${className}`}>
+    <figure className={`group w-full ${className}`}>
       <div
         style={{ aspectRatio: resolvedAspectRatio }}
         className="relative w-full overflow-hidden rounded-xl border border-accent-primary/25 bg-bg-elevated p-2.5 shadow-[var(--shadow-medium)] sm:p-3"

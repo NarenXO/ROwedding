@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { CINEMATIC_EASE } from '@/components/CinematicSection';
 import { LuxuryImage } from '@/components/LuxuryImage';
 import type { GalleryItem } from '@/data/gallery';
-import { useAnimationContext, useSmoothScroll } from '@/providers';
+import { useAnimationContext, useAudio, useSmoothScroll } from '@/providers';
 
 export interface LightboxProps {
   items: readonly GalleryItem[];
@@ -27,6 +27,7 @@ export default function Lightbox({
 }: LightboxProps) {
   const { prefersReducedMotion } = useAnimationContext();
   const { stop, start } = useSmoothScroll();
+  const { duck, unduck } = useAudio();
 
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -44,17 +45,19 @@ export default function Lightbox({
     onChangeIndex((currentIndex + 1) % total);
   }, [currentIndex, onChangeIndex, total]);
 
-  // Lock Lenis smooth scroll while open and return focus on close
+  // Lock Lenis smooth scroll & duck audio while open, return focus on close
   useEffect(() => {
     stop();
+    duck(0.35, 450);
     const previouslyFocused = returnFocusTo ?? (document.activeElement as HTMLElement | null);
     closeButtonRef.current?.focus();
 
     return () => {
       start();
+      unduck(600);
       previouslyFocused?.focus();
     };
-  }, [returnFocusTo, start, stop]);
+  }, [duck, returnFocusTo, start, stop, unduck]);
 
   // Preload previous and next images when src is available
   useEffect(() => {
@@ -175,9 +178,9 @@ export default function Lightbox({
         <AnimatePresence mode="wait">
           <motion.div
             key={currentItem.id}
-            initial={prefersReducedMotion ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.98 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.98 }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.45, ease: CINEMATIC_EASE }}
             className="w-full max-w-[min(82vw,28rem)] sm:max-w-[min(70vw,32rem)]"
           >

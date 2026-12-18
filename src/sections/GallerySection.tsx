@@ -1,6 +1,7 @@
 import { lazy, Suspense, useCallback, useMemo, useRef, useState } from 'react';
-import { AnimatePresence } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
+  CINEMATIC_EASE,
   CinematicReveal,
   CinematicSectionFlow,
   HairlineDivider,
@@ -9,11 +10,13 @@ import {
 import { SITE_CONTENT } from '@/data/content';
 import { GALLERY_CATEGORIES, GALLERY_ITEMS } from '@/data/gallery';
 import type { GalleryCategory } from '@/data/gallery';
+import { useAnimationContext } from '@/providers';
 
 const Lightbox = lazy(() => import('@/components/Lightbox'));
 
 export default function GallerySection() {
   const { gallery } = SITE_CONTENT;
+  const { prefersReducedMotion } = useAnimationContext();
   const [activeCategory, setActiveCategory] = useState<GalleryCategory>('all');
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const triggerButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -91,37 +94,46 @@ export default function GallerySection() {
             </nav>
           </CinematicReveal>
 
-          {/* Editorial Masonry */}
-          <div className="mt-12 w-full columns-1 gap-8 sm:mt-14 sm:columns-2 sm:gap-9 lg:columns-3 lg:gap-10">
-            {visibleItems.map((item, index) => (
-              <CinematicReveal
-                key={item.id}
-                delay={0.06 * (index % 3)}
-                className="mb-8 break-inside-avoid sm:mb-9 lg:mb-10"
-              >
-                <button
-                  type="button"
-                  onClick={(event) => handleOpen(index, event.currentTarget)}
-                  aria-label={`Open ${item.alt} in gallery viewer`}
-                  className="block w-full cursor-pointer rounded-xl text-left transition-opacity duration-300 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-primary"
+          {/* Editorial Masonry with soft cross-fade on filter change */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeCategory}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
+              transition={{ duration: prefersReducedMotion ? 0 : 0.4, ease: CINEMATIC_EASE }}
+              className="mt-12 w-full columns-1 gap-8 sm:mt-14 sm:columns-2 sm:gap-9 lg:columns-3 lg:gap-10"
+            >
+              {visibleItems.map((item, index) => (
+                <CinematicReveal
+                  key={item.id}
+                  delay={0.06 * (index % 3)}
+                  className="mb-8 break-inside-avoid sm:mb-9 lg:mb-10"
                 >
-                  <LuxuryImage
-                    src={item.src}
-                    srcSet={item.srcSet}
-                    webpSrcSet={item.webpSrcSet}
-                    avifSrcSet={item.avifSrcSet}
-                    sizes={item.sizes}
-                    width={item.width}
-                    height={item.height}
-                    alt={item.alt}
-                    caption={item.caption}
-                    fallbackLabel={item.fallbackLabel}
-                    aspectRatio={`${item.width} / ${item.height}`}
-                  />
-                </button>
-              </CinematicReveal>
-            ))}
-          </div>
+                  <button
+                    type="button"
+                    onClick={(event) => handleOpen(index, event.currentTarget)}
+                    aria-label={`Open ${item.alt} in gallery viewer`}
+                    className="block w-full cursor-pointer rounded-xl text-left transition-opacity duration-300 hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-primary"
+                  >
+                    <LuxuryImage
+                      src={item.src}
+                      srcSet={item.srcSet}
+                      webpSrcSet={item.webpSrcSet}
+                      avifSrcSet={item.avifSrcSet}
+                      sizes={item.sizes}
+                      width={item.width}
+                      height={item.height}
+                      alt={item.alt}
+                      caption={item.caption}
+                      fallbackLabel={item.fallbackLabel}
+                      aspectRatio={`${item.width} / ${item.height}`}
+                    />
+                  </button>
+                </CinematicReveal>
+              ))}
+            </motion.div>
+          </AnimatePresence>
         </div>
       </CinematicSectionFlow>
 

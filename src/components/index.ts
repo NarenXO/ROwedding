@@ -14,5 +14,6 @@ export { LuxuryButton } from './LuxuryButton';
 export type { LuxuryButtonProps } from './LuxuryButton';
 export { LuxuryImage } from './LuxuryImage';
 export type { LuxuryImageProps } from './LuxuryImage';
+export { ScrollProgressHairline } from './ScrollProgressHairline';
 export { SectionPlaceholder } from './SectionPlaceholder';
 export type { SectionPlaceholderProps } from './SectionPlaceholder';

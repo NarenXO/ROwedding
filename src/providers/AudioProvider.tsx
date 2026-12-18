@@ -13,6 +13,8 @@ interface AudioContextValue extends AudioState {
   setVolume: (volume: number) => void;
   setLoop: (loop: boolean) => void;
   setSource: (src: string | null) => void;
+  duck: (factor?: number, durationMs?: number) => void;
+  unduck: (durationMs?: number) => void;
 }
 
 const AudioContext = createContext<AudioContextValue | null>(null);
@@ -64,6 +66,8 @@ export function AudioProvider({
       setVolume: (volume: number) => manager.setVolume(volume),
       setLoop: (loop: boolean) => manager.setLoop(loop),
       setSource: (src: string | null) => manager.setSource(src),
+      duck: (factor?: number, durationMs?: number) => manager.duck(factor, durationMs),
+      unduck: (durationMs?: number) => manager.unduck(durationMs),
     }),
     [manager, state],
   );

@@ -267,6 +267,17 @@ export class AudioManager {
     this.updateState({ loop });
   }
 
+  public duck(factor = 0.35, durationMs = 450): void {
+    if (!this.audio || !this.state.isPlaying) return;
+    const duckedVolume = clampVolume(this.targetVolume * factor);
+    this.animateVolume(this.audio.volume, duckedVolume, durationMs);
+  }
+
+  public unduck(durationMs = 600): void {
+    if (!this.audio || !this.state.isPlaying) return;
+    this.animateVolume(this.audio.volume, this.targetVolume, durationMs);
+  }
+
   public destroy(): void {
     if (typeof window !== 'undefined') {
       document.removeEventListener('visibilitychange', this.handleVisibilityChange);
