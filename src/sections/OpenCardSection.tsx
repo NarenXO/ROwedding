@@ -16,9 +16,9 @@ export default function OpenCardSection() {
     <section
       id="open-card"
       aria-label="Open Couple Card"
-      className="relative -mt-[12vh] flex min-h-[88dvh] w-full justify-center"
+      className="relative flex min-h-[88dvh] w-full justify-center overflow-hidden bg-[#FBF4E4]"
     >
-      <div className="relative mx-auto flex w-full max-w-[478px] flex-col items-center justify-between overflow-hidden bg-transparent py-14">
+      <div className="relative mx-auto flex w-full max-w-[478px] flex-col items-center justify-between overflow-hidden bg-[#FBF4E4] py-14">
         {/* Full-bleed couple-full photo + warm maroon 18% tint + vignette */}
         <img
           ref={photoRef}

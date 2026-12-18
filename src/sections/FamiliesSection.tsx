@@ -12,9 +12,13 @@ export default function FamiliesSection() {
     <section
       id="families"
       aria-labelledby="families-heading"
-      className="relative -mt-[12vh] flex w-full justify-center"
+      className="relative flex w-full justify-center overflow-hidden bg-[#F5E8CE]"
     >
-      <div className="relative mx-auto flex w-full max-w-[478px] flex-col items-center overflow-hidden bg-transparent px-8 pt-16 pb-6 text-center">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[14vh] bg-gradient-to-b from-[#FBF4E4] to-transparent"
+      />
+      <div className="relative mx-auto flex w-full max-w-[478px] flex-col items-center overflow-hidden px-8 pt-16 pb-8 text-center">
         {/* Thin gold garland strips on both sides */}
         <div
           aria-hidden="true"

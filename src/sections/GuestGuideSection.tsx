@@ -12,9 +12,13 @@ export default function GuestGuideSection() {
     <section
       id="guest-guide"
       aria-labelledby="guest-guide-heading"
-      className="relative -mt-[12vh] flex w-full justify-center"
+      className="relative flex w-full justify-center overflow-hidden bg-[#FBF4E4]"
     >
-      <div className="mx-auto flex w-full max-w-[478px] flex-col items-center overflow-hidden bg-transparent pb-14 text-center">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[14vh] bg-gradient-to-b from-[#5C101E] to-transparent"
+      />
+      <div className="mx-auto flex w-full max-w-[478px] flex-col items-center overflow-hidden pb-14 text-center">
         {/* couple-stairs hero image */}
         <div className="relative w-full">
           <img

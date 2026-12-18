@@ -32,9 +32,13 @@ export default function WeddingSection() {
     <section
       id="wedding"
       aria-labelledby="wedding-heading"
-      className="relative flex w-full justify-center px-4 py-12"
+      className="relative flex w-full justify-center overflow-hidden bg-[#FBF4E4] px-4 py-14"
     >
-      <div className="mx-auto flex w-full max-w-[478px] flex-col items-center rounded-3xl border border-accent-primary/30 bg-bg-elevated/90 px-6 py-12 text-center shadow-[var(--shadow-soft)] backdrop-blur-xs">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[14vh] bg-gradient-to-b from-[#F5E8CE] to-transparent"
+      />
+      <div className="relative z-10 mx-auto flex w-full max-w-[478px] flex-col items-center rounded-3xl border border-accent-primary/30 bg-bg-elevated/95 px-6 py-12 text-center shadow-[var(--shadow-soft)]">
         <CinematicReveal>
           <h2
             id="wedding-heading"

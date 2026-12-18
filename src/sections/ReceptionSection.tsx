@@ -12,9 +12,17 @@ export default function ReceptionSection() {
     <section
       id="reception"
       aria-labelledby="reception-heading"
-      className="relative flex w-full justify-center"
+      className="relative flex w-full justify-center overflow-hidden bg-[#5C101E]"
+      style={{
+        backgroundImage:
+          'radial-gradient(90% 80% at 50% 50%, #5C101E 45%, #3A0811 100%)',
+      }}
     >
-      <div className="relative mx-auto flex w-full max-w-[478px] flex-col items-center overflow-hidden bg-transparent px-6 pb-14 text-center text-bg-primary">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[14vh] bg-gradient-to-b from-[#FBF4E4] to-transparent"
+      />
+      <div className="relative mx-auto flex w-full max-w-[478px] flex-col items-center overflow-hidden px-6 pb-16 text-center text-bg-primary">
         {/* Curtains & hanging lanterns overlapping title */}
         <div className="relative -mx-6 w-[calc(100%+3rem)]">
           <img

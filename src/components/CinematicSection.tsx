@@ -1,8 +1,7 @@
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import type { ReactNode, RefObject } from 'react';
 import { motion } from 'framer-motion';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useAnimationContext } from '@/providers';
 
 /**
@@ -104,56 +103,15 @@ export function CinematicSectionFlow({
   ariaLabelledBy,
   className,
   children,
-  parallaxOffset = 14,
 }: CinematicSectionFlowProps) {
-  const { prefersReducedMotion } = useAnimationContext();
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const innerRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    const sectionEl = sectionRef.current;
-    const innerEl = innerRef.current;
-    if (!sectionEl || !innerEl || prefersReducedMotion) return;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        innerEl,
-        { y: parallaxOffset, opacity: 0.88 },
-        {
-          y: -parallaxOffset * 0.5,
-          opacity: 1,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: sectionEl,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: 1.2,
-          },
-        },
-      );
-    }, sectionRef);
-
-    const refreshId = window.requestAnimationFrame(() => {
-      ScrollTrigger.refresh();
-    });
-
-    return () => {
-      window.cancelAnimationFrame(refreshId);
-      ctx.revert();
-    };
-  }, [parallaxOffset, prefersReducedMotion]);
-
   return (
     <section
-      ref={sectionRef}
       id={id}
       aria-label={ariaLabel}
       aria-labelledby={ariaLabelledBy}
-      className={className}
+      className={`relative overflow-hidden ${className ?? ''}`}
     >
-      <div ref={innerRef} className="will-change-transform">
-        {children}
-      </div>
+      {children}
     </section>
   );
 }

@@ -64,9 +64,9 @@ export default function HeroSection() {
     <section
       id="hero"
       aria-label="Wedding Hero"
-      className="relative flex min-h-dvh w-full justify-center"
+      className="relative flex min-h-dvh w-full justify-center overflow-hidden bg-[#FBF4E4]"
     >
-      <div className="relative mx-auto flex w-full max-w-[478px] flex-col items-center overflow-hidden bg-transparent text-center">
+      <div className="relative mx-auto flex w-full max-w-[478px] flex-col items-center overflow-hidden bg-[#FBF4E4] text-center">
         {/* Wood arch fills full width edge to edge with leaf garland across top */}
         <div className="relative w-full">
           <img

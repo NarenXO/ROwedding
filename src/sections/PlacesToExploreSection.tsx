@@ -19,9 +19,13 @@ export default function PlacesToExploreSection() {
     <section
       id="moments"
       aria-labelledby="moments-heading"
-      className="relative flex w-full justify-center"
+      className="relative flex w-full justify-center overflow-hidden bg-[#F5E8CE]"
     >
-      <div className="mx-auto flex w-full max-w-[478px] flex-col items-center bg-transparent px-6 py-12 text-center">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[14vh] bg-gradient-to-b from-[#FBF4E4] to-transparent"
+      />
+      <div className="relative z-10 mx-auto flex w-full max-w-[478px] flex-col items-center px-6 py-14 text-center">
         <CinematicReveal>
           <h2
             id="moments-heading"

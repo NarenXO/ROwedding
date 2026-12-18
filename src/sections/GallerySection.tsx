@@ -31,7 +31,7 @@ export default function GallerySection() {
         id="gallery"
         ariaLabelledBy="gallery-section-heading"
         parallaxOffset={12}
-        className="relative flex w-full justify-center px-4 py-12"
+        className="relative flex w-full justify-center overflow-hidden bg-[#FBF4E4] px-4 py-14"
       >
         <div className="mx-auto flex w-full max-w-[478px] flex-col items-center">
           <CinematicReveal className="w-full">

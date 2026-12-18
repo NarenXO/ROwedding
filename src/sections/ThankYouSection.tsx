@@ -8,9 +8,13 @@ export default function ThankYouSection() {
     <footer
       id="thank-you"
       aria-label="Thank You"
-      className="relative flex w-full justify-center px-4 pt-12 pb-20"
+      className="relative flex w-full justify-center overflow-hidden bg-[#F5E8CE] px-4 pt-14 pb-20"
     >
-      <div className="mx-auto flex w-full max-w-[478px] flex-col items-center text-center">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[14vh] bg-gradient-to-b from-[#FBF4E4] to-transparent"
+      />
+      <div className="relative z-10 mx-auto flex w-full max-w-[478px] flex-col items-center text-center">
         <CinematicReveal>
           <span aria-hidden="true" className="text-xl text-accent-primary">
             {couple.heartSymbol}
