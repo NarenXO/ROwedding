@@ -25,16 +25,19 @@ export const INVITATION_ASSETS: {
   places: readonly PlaceAssetSlot[];
 } = {
   templeArchFrame: {
+    src: '/images/illustrations/arch.webp',
     alt: 'Carved wooden temple arch frame',
     label: 'Temple Arch Frame',
   },
 
   leafGarland: {
+    src: '/images/illustrations/arch.webp',
     alt: 'Fresh mango leaf and floral garland',
     label: 'Leaf Garland',
   },
 
   mandapam: {
+    src: '/images/illustrations/mandapam.webp',
     alt: 'Traditional South Indian wedding mandapam illustration',
     label: 'Mandapam Illustration',
   },
@@ -45,11 +48,13 @@ export const INVITATION_ASSETS: {
   },
 
   rangoli: {
+    src: '/images/illustrations/rangoli.webp',
     alt: 'Traditional rangoli floor illustration',
     label: 'Rangoli Illustration',
   },
 
   receptionCurtains: {
+    src: '/images/illustrations/reception.webp',
     alt: 'Maroon theatre curtains, hanging lanterns, and marigold garlands',
     label: 'Curtain & Lantern Backdrop',
   },
