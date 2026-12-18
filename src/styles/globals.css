@@ -29,6 +29,11 @@
   --font-script: var(--font-script);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
+
+  --shadow-soft: var(--shadow-soft);
+  --shadow-medium: var(--shadow-medium);
+  --shadow-elevated: var(--shadow-elevated);
+  --shadow-glow: var(--shadow-glow);
 }
 
 @layer base {
@@ -47,18 +52,18 @@
     min-height: 100dvh;
     padding-left: env(safe-area-inset-left);
     padding-right: env(safe-area-inset-right);
-    background-color: #8a2b2b;
+    background-color: transparent;
     color: var(--color-text-primary);
     overflow-x: clip;
   }
 
   ::selection {
     background-color: var(--color-accent-subtle);
-    color: var(--color-text-primary);
+    color: var(--color-maroon-primary);
   }
 
   :where(a:any-link, button, [tabindex]):focus-visible {
-    outline: 2px solid var(--color-accent-primary);
+    outline: 2px solid var(--color-maroon-primary);
     outline-offset: 3px;
   }
 }

@@ -1,73 +1,145 @@
-import { useRef } from 'react';
-import { CinematicReveal, useSlideInArt } from '@/components';
-import { GOUACHE_ART } from '@/data/assets';
+import { Fragment, memo, useEffect, useRef, useState } from 'react';
+import { CinematicReveal, useScrubParallax } from '@/components';
+import { INVITATION_ASSETS } from '@/data/assets';
+import { SITE_CONTENT } from '@/data/content';
+
+const TARGET_MS = new Date(SITE_CONTENT.countdown.targetIso).getTime();
+
+const getTimeRemaining = () => {
+  const diff = Math.max(0, TARGET_MS - Date.now());
+  const total = Math.floor(diff / 1000);
+  return {
+    days: Math.floor(total / 86400),
+    hours: Math.floor((total % 86400) / 3600),
+    minutes: Math.floor((total % 3600) / 60),
+    seconds: total % 60,
+  };
+};
+
+const CountdownStat = memo(function CountdownStat({
+  value,
+  label,
+}: {
+  value: number;
+  label: string;
+}) {
+  return (
+    <div className="flex flex-col items-center px-2">
+      <span className="font-display text-2xl leading-none font-medium text-text-primary tabular-nums">
+        {String(value).padStart(2, '0')}
+      </span>
+      <span className="mt-1 font-sans text-[9px] font-medium tracking-[0.2em] text-text-muted uppercase">
+        {label}
+      </span>
+    </div>
+  );
+});
 
 export default function HeroSection() {
-  const palmsRef = useRef<HTMLImageElement | null>(null);
-  const gopuramRef = useRef<HTMLImageElement | null>(null);
+  const { couple, hero, countdown } = SITE_CONTENT;
+  const [remaining, setRemaining] = useState(getTimeRemaining);
+  const archRef = useRef<HTMLImageElement | null>(null);
+  const mandapamRef = useRef<HTMLImageElement | null>(null);
 
-  useSlideInArt(palmsRef, 'left', 56);
-  useSlideInArt(gopuramRef, 'right', 56);
+  useScrubParallax(archRef, { yPercent: 4 });
+  useScrubParallax(mandapamRef, { yPercent: -8 });
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      if (document.visibilityState !== 'hidden') {
+        setRemaining(getTimeRemaining());
+      }
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  const stats = [
+    { label: 'Days', value: remaining.days },
+    { label: 'Hrs', value: remaining.hours },
+    { label: 'Min', value: remaining.minutes },
+    { label: 'Sec', value: remaining.seconds },
+  ];
 
   return (
     <section
       id="hero"
       aria-label="Wedding Hero"
-      className="relative flex min-h-dvh w-full justify-center overflow-hidden bg-[#8A2B2B]"
-      style={{
-        backgroundImage: "url('/images/art/paper.webp')",
-        backgroundRepeat: 'repeat',
-        backgroundSize: '512px 512px',
-      }}
+      className="relative flex min-h-dvh w-full justify-center overflow-hidden bg-[#FBF4E4]"
     >
-      <div className="relative mx-auto flex w-full max-w-[478px] flex-col justify-between overflow-hidden px-6 py-12">
-        {/* Flourishes at 12% opacity */}
-        <img
-          src={GOUACHE_ART.flourish1.webp}
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute top-16 right-4 w-40 opacity-12"
-        />
-        <img
-          src={GOUACHE_ART.flourish2.webp}
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-24 left-4 w-40 opacity-12"
-        />
-
-        {/* couple-window top-left */}
-        <CinematicReveal className="relative z-10 w-52 self-start sm:w-56">
+      <div className="relative mx-auto flex w-full max-w-[478px] flex-col items-center overflow-hidden bg-[#FBF4E4] text-center">
+        {/* Wood arch fills full width edge to edge with leaf garland across top */}
+        <div className="relative w-full">
           <img
-            src={GOUACHE_ART.coupleWindow.webp}
-            alt={GOUACHE_ART.coupleWindow.alt}
-            className="h-auto w-full object-contain"
+            ref={archRef}
+            src={INVITATION_ASSETS.templeArchFrame.src}
+            alt={INVITATION_ASSETS.templeArchFrame.alt}
+            className="h-56 w-full object-cover object-top will-change-transform"
           />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-bg-primary to-transparent"
+          />
+        </div>
+
+        {/* 3-line tiny italic quote */}
+        <CinematicReveal className="px-6 pt-2">
+          <p className="font-display text-sm leading-relaxed italic tracking-[0.03em] text-text-secondary">
+            {hero.quoteLines.map((line, i) => (
+              <Fragment key={line}>
+                {line}
+                {i < hero.quoteLines.length - 1 && <br />}
+              </Fragment>
+            ))}
+          </p>
         </CinematicReveal>
 
-        {/* monogram centre */}
-        <CinematicReveal delay={0.1} className="relative z-10 my-8 flex justify-center">
-          <img
-            src={GOUACHE_ART.monogram.webp}
-            alt={GOUACHE_ART.monogram.alt}
-            className="h-24 w-auto object-contain sm:h-28"
-          />
+        {/* Rahul R / script Weds in gold / Oviya S */}
+        <CinematicReveal delay={0.08} className="mt-6 flex flex-col items-center px-6">
+          <h2 className="font-display text-[2.65rem] leading-[1.02] font-medium tracking-[0.04em] text-text-primary">
+            {couple.groomFull}
+          </h2>
+          <span className="my-1.5 font-script text-3xl text-accent-primary">
+            {hero.scriptWord}
+          </span>
+          <p className="font-display text-[2.65rem] leading-[1.02] font-medium tracking-[0.04em] text-text-primary">
+            {couple.brideFull}
+          </p>
         </CinematicReveal>
 
-        {/* palms (left) & gopuram (right) slide in from edges on scroll */}
-        <div className="relative z-10 flex items-end justify-between gap-4 pt-4">
+        {/* 4 tiny numbers with micro labels & thin gold separators, no boxes */}
+        <CinematicReveal delay={0.14} className="mt-7 px-6">
+          <div
+            role="timer"
+            aria-label={countdown.timerAriaLabel}
+            className="flex items-center justify-center"
+          >
+            {stats.map((stat, idx) => (
+              <Fragment key={stat.label}>
+                <CountdownStat value={stat.value} label={stat.label} />
+                {idx < stats.length - 1 && (
+                  <span aria-hidden="true" className="h-6 w-px bg-accent-primary/40" />
+                )}
+              </Fragment>
+            ))}
+          </div>
+        </CinematicReveal>
+
+        {/* Mandapam anchored bottom, steps fade into next screen */}
+        <div className="relative mt-8 w-full flex-1">
           <img
-            ref={palmsRef}
-            src={GOUACHE_ART.palms.webp}
-            alt={GOUACHE_ART.palms.alt}
+            ref={mandapamRef}
+            src={INVITATION_ASSETS.mandapam.src}
+            alt={INVITATION_ASSETS.mandapam.alt}
             loading="lazy"
-            className="h-44 w-auto object-contain will-change-transform sm:h-48"
+            className="h-64 w-full object-cover object-bottom will-change-transform"
           />
-          <img
-            ref={gopuramRef}
-            src={GOUACHE_ART.gopuram.webp}
-            alt={GOUACHE_ART.gopuram.alt}
-            loading="lazy"
-            className="h-48 w-auto object-contain will-change-transform sm:h-52"
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-bg-primary to-transparent"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-bg-primary to-transparent"
           />
         </div>
       </div>

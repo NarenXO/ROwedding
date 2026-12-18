@@ -5,7 +5,7 @@ export {
   CINEMATIC_VIEWPORT,
   CinematicReveal,
   CinematicSectionFlow,
-  useSlideInArt,
+  useScrubParallax,
 } from './CinematicSection';
 export { EnvelopeIntro } from './EnvelopeIntro';
 export type { EnvelopeIntroProps } from './EnvelopeIntro';
