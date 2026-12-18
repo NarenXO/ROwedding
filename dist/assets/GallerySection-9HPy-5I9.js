@@ -1,1 +1,0 @@
-import{j as r}from"./motion-BICl7hIx.js";import"./index-BcnzCPB2.js";import{S as t}from"./SectionPlaceholder-C9z6rIv8.js";import"./react-vendor-g86EYvXh.js";import"./gsap-DdEiTQuA.js";import"./lenis-DJ-2-xBh.js";function p(){return r.jsx(t,{id:"gallery",title:"Gallery"})}export{p as default};
