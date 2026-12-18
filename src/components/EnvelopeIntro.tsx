@@ -1,9 +1,20 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { INVITATION_ASSETS } from '@/data/assets';
 import { useAnimationContext, useAudio, useSmoothScroll } from '@/providers';
 
 const SESSION_KEY = 'ro-wedding-envelope-opened';
+
+const LAYER_URLS = [
+  '/images/envelope/back.png',
+  '/images/envelope/liner.png',
+  '/images/envelope/flap.png',
+  '/images/envelope/left.png',
+  '/images/envelope/right.png',
+  '/images/envelope/bottom.png',
+  '/images/envelope/seal.png',
+  '/images/envelope/card.png',
+  '/images/illustrations/hero-temple.webp',
+] as const;
 
 const hasOpenedInSession = (): boolean => {
   if (typeof window === 'undefined') return false;
@@ -35,18 +46,19 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
   const [isVisible, setIsVisible] = useState(() => !hasOpenedInSession());
   const [isAnimating, setIsAnimating] = useState(false);
   const [showSkip, setShowSkip] = useState(false);
+  const [layerError, setLayerError] = useState(false);
 
   const overlayRef = useRef<HTMLDivElement | null>(null);
   const fieldRef = useRef<HTMLDivElement | null>(null);
   const envelopeRef = useRef<HTMLDivElement | null>(null);
-  const patternGoldRef = useRef<HTMLDivElement | null>(null);
-  const topFlapRef = useRef<HTMLDivElement | null>(null);
-  const leftPanelRef = useRef<HTMLDivElement | null>(null);
-  const rightPanelRef = useRef<HTMLDivElement | null>(null);
-  const bottomPanelRef = useRef<HTMLDivElement | null>(null);
-  const sealRef = useRef<HTMLDivElement | null>(null);
-  const burstRef = useRef<HTMLDivElement | null>(null);
-  const raysRef = useRef<HTMLDivElement | null>(null);
+  const flapRef = useRef<HTMLDivElement | null>(null);
+  const linerRef = useRef<HTMLImageElement | null>(null);
+  const leftRef = useRef<HTMLImageElement | null>(null);
+  const rightRef = useRef<HTMLImageElement | null>(null);
+  const bottomRef = useRef<HTMLImageElement | null>(null);
+  const sealRef = useRef<HTMLImageElement | null>(null);
+  const cardRef = useRef<HTMLImageElement | null>(null);
+  const warmLightRef = useRef<HTMLDivElement | null>(null);
   const hintRef = useRef<HTMLParagraphElement | null>(null);
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
 
@@ -54,7 +66,7 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
     if (!isVisible) return;
     stop();
 
-    [INVITATION_ASSETS.templeArchFrame.src, INVITATION_ASSETS.mandapam.src].forEach((src) => {
+    LAYER_URLS.forEach((src) => {
       const img = new Image();
       img.src = src;
     });
@@ -99,29 +111,30 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
     const overlay = overlayRef.current;
     const field = fieldRef.current;
     const envelope = envelopeRef.current;
-    const patternGold = patternGoldRef.current;
-    const topFlap = topFlapRef.current;
-    const leftPanel = leftPanelRef.current;
-    const rightPanel = rightPanelRef.current;
-    const bottomPanel = bottomPanelRef.current;
+    const flap = flapRef.current;
+    const liner = linerRef.current;
+    const left = leftRef.current;
+    const right = rightRef.current;
+    const bottom = bottomRef.current;
     const seal = sealRef.current;
-    const burst = burstRef.current;
-    const rays = raysRef.current;
+    const card = cardRef.current;
+    const warmLight = warmLightRef.current;
     const hint = hintRef.current;
 
     if (
       prefersReducedMotion ||
+      layerError ||
       !overlay ||
       !field ||
       !envelope ||
-      !patternGold ||
-      !topFlap ||
-      !leftPanel ||
-      !rightPanel ||
-      !bottomPanel ||
+      !flap ||
+      !liner ||
+      !left ||
+      !right ||
+      !bottom ||
       !seal ||
-      !burst ||
-      !rays
+      !card ||
+      !warmLight
     ) {
       if (overlay) {
         gsap.to(overlay, {
@@ -139,36 +152,41 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
     const tl = gsap.timeline({ onComplete: finishIntro });
     timelineRef.current = tl;
 
-    // 0.0s: Seal glows, lifts 4px, fades to 0 (0.8s)
-    tl.to(hint, { opacity: 0, duration: 0.4, ease: 'power2.out' }, 0)
-      .to(seal, { y: -4, opacity: 0, duration: 0.8, ease: 'power2.out' }, 0)
-      // 0.4s: Gold light traces the embossed floral pattern (1.0s)
+    // 0.0s: Seal lifts 6px and fades
+    tl.to(hint, { opacity: 0, duration: 0.35, ease: 'power2.out' }, 0)
+      .to(seal, { y: -6, opacity: 0, duration: 0.6, ease: 'power2.out' }, 0)
+      // 0.6s: Flap rotates open (rotateX, 1.2s), liner revealed
+      .to(flap, { rotateX: 180, duration: 1.2, ease: 'power2.inOut' }, 0.6)
+      .to(liner, { opacity: 1, duration: 0.6, ease: 'power2.out' }, 0.9)
+      // 1.2s: Side & bottom panels slide out 26% and fade, staggered
+      .to(left, { xPercent: -26, opacity: 0, duration: 0.9, ease: 'power2.inOut' }, 1.2)
+      .to(right, { xPercent: 26, opacity: 0, duration: 0.9, ease: 'power2.inOut' }, 1.3)
+      .to(bottom, { yPercent: 26, opacity: 0, duration: 0.9, ease: 'power2.inOut' }, 1.4)
+      // 1.4s: Soft warm CSS radial light behind card (0 -> 0.6)
+      .to(warmLight, { opacity: 0.6, duration: 1.0, ease: 'power2.out' }, 1.4)
+      // 1.6s: Card rises from inside
       .fromTo(
-        patternGold,
-        { opacity: 0.25 },
-        { opacity: 0.95, duration: 1.0, ease: 'power2.inOut' },
-        0.4,
+        card,
+        { yPercent: 8, opacity: 0.85 },
+        { yPercent: -10, opacity: 1, duration: 0.9, ease: 'power3.out' },
+        1.6,
       )
-      // 0.9s: Top flap rotates up (rotateX, 1.3s)
-      .to(topFlap, { rotateX: 180, duration: 1.3, ease: 'power2.inOut' }, 0.9)
-      // 1.2s: Side & bottom panels slide outward 22% and fade
-      .to(leftPanel, { xPercent: -22, opacity: 0, duration: 1.0, ease: 'power2.inOut' }, 1.2)
-      .to(rightPanel, { xPercent: 22, opacity: 0, duration: 1.0, ease: 'power2.inOut' }, 1.2)
-      .to(bottomPanel, { yPercent: 22, opacity: 0, duration: 1.0, ease: 'power2.inOut' }, 1.2)
-      // 1.4s: Warm orange-gold radial glow + lens rays burst from centre (scale 0.2 -> 3)
-      .fromTo(
-        [burst, rays],
-        { scale: 0.2, opacity: 0 },
-        { scale: 1.8, opacity: 1, duration: 1.0, ease: 'power2.out' },
-        1.4,
+      // 2.4s: Card scales up to fill viewport; envelope fades, drifts down 8vh
+      .to(
+        card,
+        {
+          scale: 1.35,
+          yPercent: 0,
+          duration: 1.0,
+          ease: 'power2.inOut',
+        },
+        2.4,
       )
-      .to([burst, rays], { scale: 3, opacity: 0, duration: 1.1, ease: 'power2.in' }, 2.4)
-      // 2.4s: Light washes the screen to warm ivory
-      .to(field, { backgroundColor: '#FBF4E4', duration: 1.0, ease: 'power2.inOut' }, 2.4)
-      .to(envelope, { opacity: 0, duration: 0.7, ease: 'power2.out' }, 2.4)
-      // 3.0s -> 4.5s: Hero fades up from the light
-      .to(overlay, { opacity: 0, duration: 1.5, ease: 'power2.out' }, 3.0);
-  }, [finishIntro, isAnimating, play, prefersReducedMotion]);
+      .to(envelope, { y: '8vh', opacity: 0, duration: 0.9, ease: 'power2.in' }, 2.4)
+      .to(field, { backgroundColor: '#FBF4E4', duration: 0.9, ease: 'power2.inOut' }, 2.4)
+      // 3.2s -> 4.5s: Cross-fade into Hero already mounted beneath
+      .to(overlay, { opacity: 0, duration: 1.3, ease: 'power2.out' }, 3.2);
+  }, [finishIntro, isAnimating, layerError, play, prefersReducedMotion]);
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (event.key === 'Enter' || event.key === ' ') {
@@ -185,129 +203,108 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
       className="fixed inset-0 flex flex-col items-center justify-center overflow-hidden select-none"
       style={{ zIndex: 'var(--z-modal)' }}
     >
-      {/* Deep burgundy-brown field + top warm light + vignette */}
+      {/* Deep burgundy field */}
       <div
         ref={fieldRef}
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[#230D09]"
       />
+
+      {/* Soft warm CSS radial light behind card */}
       <div
+        ref={warmLightRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute inset-0 opacity-0"
         style={{
           background:
-            'radial-gradient(75% 55% at 50% 15%, rgba(252, 217, 209, 0.14) 0%, transparent 65%), radial-gradient(90% 90% at 50% 50%, transparent 45%, rgba(16, 2, 5, 0.7) 100%)',
+            'radial-gradient(60% 50% at 50% 48%, rgba(251, 244, 228, 0.85) 0%, rgba(232, 197, 71, 0.35) 48%, transparent 78%)',
         }}
       />
 
-      {/* Warm orange-gold radial glow + lens rays */}
-      <div
-        ref={burstRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute h-80 w-80 rounded-full opacity-0 will-change-transform"
-        style={{
-          zIndex: 35,
-          background:
-            'radial-gradient(circle, rgba(252, 217, 209, 0.96) 0%, rgba(238, 189, 153, 0.75) 36%, rgba(210, 186, 79, 0.25) 62%, transparent 78%)',
-        }}
-      />
-      <div
-        ref={raysRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute h-96 w-96 rounded-full opacity-0 will-change-transform"
-        style={{
-          zIndex: 34,
-          background:
-            'repeating-conic-gradient(from 0deg, rgba(252, 217, 209, 0.28) 0deg 8deg, transparent 8deg 24deg)',
-          maskImage: 'radial-gradient(circle, black 20%, transparent 70%)',
-          WebkitMaskImage: 'radial-gradient(circle, black 20%, transparent 70%)',
-        }}
-      />
-
-      {/* Tall Portrait Burgundy Envelope (~92% width, max 420px) */}
-      <div
-        ref={envelopeRef}
-        role="button"
-        tabIndex={0}
-        aria-label="Open invitation"
-        onClick={handleOpen}
-        onKeyDown={handleKeyDown}
-        className="relative z-20 aspect-[3/4] w-[92%] max-w-[420px] cursor-pointer overflow-hidden rounded-lg border border-[#C59B38]/45 bg-[#311316] shadow-[0_24px_60px_rgba(0,0,0,0.65)] focus-visible:outline-2 focus-visible:outline-offset-6 focus-visible:outline-[#E8C547]"
-        style={{ perspective: '1200px' }}
-      >
-        {/* Lighter gold-lined inner liner */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-2 rounded border border-[#C59B38]/35 bg-[#F5E8CE]/18"
-        />
-
-        {/* Embossed floral relief pattern overlay (left & right symmetric roses/leaves/vines) */}
-        <div
-          ref={patternGoldRef}
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-55 will-change-[opacity]"
-          style={{
-            backgroundImage: "url('/images/envelope/pattern.webp')",
-          }}
-        />
-
-        {/* Left X-fold panel */}
-        <div
-          ref={leftPanelRef}
-          aria-hidden="true"
-          className="absolute inset-0 z-10 border-r border-[#C59B38]/45 bg-[#311316]/80 will-change-transform"
-          style={{ clipPath: 'polygon(0 0, 50% 50%, 0 100%)' }}
-        />
-
-        {/* Right X-fold panel */}
-        <div
-          ref={rightPanelRef}
-          aria-hidden="true"
-          className="absolute inset-0 z-10 border-l border-[#C59B38]/45 bg-[#311316]/80 will-change-transform"
-          style={{ clipPath: 'polygon(100% 0, 50% 50%, 100% 100%)' }}
-        />
-
-        {/* Bottom X-fold panel */}
-        <div
-          ref={bottomPanelRef}
-          aria-hidden="true"
-          className="absolute inset-0 z-20 border-t border-[#C59B38]/50 bg-[#3A161A]/85 will-change-transform"
-          style={{ clipPath: 'polygon(0 100%, 50% 50%, 100% 100%)' }}
-        />
-
-        {/* Top X-fold flap (rotates up on rotateX) */}
-        <div
-          ref={topFlapRef}
-          aria-hidden="true"
-          className="absolute inset-x-0 top-0 z-30 h-1/2 origin-top will-change-transform"
-          style={{ transformStyle: 'preserve-3d' }}
+      {layerError ? (
+        <button
+          type="button"
+          onClick={handleOpen}
+          className="relative z-20 min-h-[44px] cursor-pointer rounded-full border border-[#E8C547] px-8 py-3 font-sans text-xs tracking-[0.22em] text-[#FBF4E4] uppercase"
         >
-          <div
-            className="h-full w-full border-b border-[#C59B38]/60 bg-[#41171C]"
-            style={{ clipPath: 'polygon(0 0, 100% 0, 50% 100%)' }}
+          Tap to open invitation
+        </button>
+      ) : (
+        <div
+          role="button"
+          tabIndex={0}
+          aria-label="Open invitation"
+          onClick={handleOpen}
+          onKeyDown={handleKeyDown}
+          className="relative z-20 aspect-[9/16] w-[88%] max-w-[390px] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-6 focus-visible:outline-[#E8C547]"
+          style={{ perspective: '1200px' }}
+        >
+          {/* Card rising from inside */}
+          <img
+            ref={cardRef}
+            src="/images/envelope/card.png"
+            alt=""
+            onError={() => setLayerError(true)}
+            className="pointer-events-none absolute inset-0 z-20 h-full w-full object-contain will-change-transform"
           />
-        </div>
 
-        {/* Rose-gold / blush wax seal with scalloped rim & R & O monogram */}
-        <div
-          ref={sealRef}
-          aria-hidden="true"
-          className="absolute top-1/2 left-1/2 z-40 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#FCD9D1]/70 shadow-[0_8px_22px_rgba(0,0,0,0.5)] will-change-transform"
-          style={{
-            background:
-              'radial-gradient(circle at 35% 30%, #FCD9D1 0%, #CB9674 52%, #9B674A 100%)',
-          }}
-        >
-          <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#4A121D]/25">
-            <span className="font-script text-lg text-[#4A121D]">R&amp;O</span>
+          {/* Layered Envelope */}
+          <div ref={envelopeRef} className="relative z-30 h-full w-full will-change-transform">
+            <img
+              src="/images/envelope/back.png"
+              alt=""
+              onError={() => setLayerError(true)}
+              className="pointer-events-none absolute inset-0 h-full w-full object-contain"
+            />
+            <img
+              ref={linerRef}
+              src="/images/envelope/liner.png"
+              alt=""
+              className="pointer-events-none absolute inset-0 h-full w-full object-contain opacity-0"
+            />
+            <img
+              ref={leftRef}
+              src="/images/envelope/left.png"
+              alt=""
+              className="pointer-events-none absolute inset-0 z-10 h-full w-full object-contain will-change-transform"
+            />
+            <img
+              ref={rightRef}
+              src="/images/envelope/right.png"
+              alt=""
+              className="pointer-events-none absolute inset-0 z-10 h-full w-full object-contain will-change-transform"
+            />
+            <img
+              ref={bottomRef}
+              src="/images/envelope/bottom.png"
+              alt=""
+              className="pointer-events-none absolute inset-0 z-20 h-full w-full object-contain will-change-transform"
+            />
+            <div
+              ref={flapRef}
+              className="pointer-events-none absolute inset-0 z-30 origin-top will-change-transform"
+              style={{ transformStyle: 'preserve-3d' }}
+            >
+              <img
+                src="/images/envelope/flap.png"
+                alt=""
+                className="h-full w-full object-contain"
+              />
+            </div>
+            <img
+              ref={sealRef}
+              src="/images/envelope/seal.png"
+              alt=""
+              className="pointer-events-none absolute inset-0 z-40 h-full w-full object-contain will-change-transform"
+            />
           </div>
         </div>
-      </div>
+      )}
 
       {/* Tap to open hint */}
       <p
         ref={hintRef}
-        className="relative z-20 mt-6 animate-pulse font-sans text-[10px] font-light tracking-[0.28em] text-[#FBF4E4]/80 uppercase motion-reduce:animate-none"
+        className="relative z-20 mt-4 animate-pulse font-sans text-[10px] font-light tracking-[0.28em] text-[#FBF4E4]/80 uppercase motion-reduce:animate-none"
       >
         Tap to open
       </p>
