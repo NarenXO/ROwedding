@@ -1,0 +1,1 @@
+import{j as o}from"./motion-BICl7hIx.js";import"./index-BcnzCPB2.js";import{S as t}from"./SectionPlaceholder-C9z6rIv8.js";import"./react-vendor-g86EYvXh.js";import"./gsap-DdEiTQuA.js";import"./lenis-DJ-2-xBh.js";function a(){return o.jsx(t,{id:"footer",title:"Footer",as:"footer"})}export{a as default};

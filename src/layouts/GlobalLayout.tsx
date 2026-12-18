@@ -1,0 +1,25 @@
+import type { ReactNode } from 'react';
+import { AmbientBackground } from '@/components';
+
+export interface GlobalLayoutProps {
+  children: ReactNode;
+  loadingScreen?: ReactNode;
+}
+
+export function GlobalLayout({ children, loadingScreen }: GlobalLayoutProps) {
+  return (
+    <div className="relative min-h-dvh w-full bg-bg-primary text-text-primary antialiased">
+      <AmbientBackground />
+      <a
+        href="#main-content"
+        className="visually-hidden fixed top-4 left-4 z-50 rounded-sm bg-bg-elevated px-4 py-2 text-xs tracking-widest text-accent-primary uppercase shadow-medium"
+      >
+        Skip to main content
+      </a>
+      {loadingScreen}
+      <div className="relative" style={{ zIndex: 'var(--z-content)' }}>
+        {children}
+      </div>
+    </div>
+  );
+}
