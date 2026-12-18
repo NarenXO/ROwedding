@@ -1,7 +1,9 @@
 import { Fragment, memo, useEffect, useRef, useState } from 'react';
-import { CinematicReveal, useScrubParallax } from '@/components';
-import { INVITATION_ASSETS } from '@/data/assets';
+import { motion } from 'framer-motion';
+import { CINEMATIC_EASE, CinematicReveal, useScrubParallax } from '@/components';
+import { GOUACHE_ART, INVITATION_ASSETS } from '@/data/assets';
 import { SITE_CONTENT } from '@/data/content';
+import { useAnimationContext } from '@/providers';
 
 const TARGET_MS = new Date(SITE_CONTENT.countdown.targetIso).getTime();
 
@@ -36,6 +38,7 @@ const CountdownStat = memo(function CountdownStat({
 });
 
 export default function HeroSection() {
+  const { prefersReducedMotion } = useAnimationContext();
   const { couple, hero, countdown } = SITE_CONTENT;
   const [remaining, setRemaining] = useState(getTimeRemaining);
   const archRef = useRef<HTMLImageElement | null>(null);
@@ -124,14 +127,27 @@ export default function HeroSection() {
           </div>
         </CinematicReveal>
 
+        {/* Subtle palm accent at left edge */}
+        <motion.img
+          src={GOUACHE_ART.palms.webp}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          initial={prefersReducedMotion ? false : { opacity: 0, x: -32 }}
+          whileInView={{ opacity: 0.24, x: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 1.0, ease: CINEMATIC_EASE }}
+          className="pointer-events-none absolute bottom-10 -left-4 h-44 w-auto object-contain"
+        />
+
         {/* Mandapam anchored bottom, steps fade into next screen */}
         <div className="relative mt-8 w-full flex-1">
           <img
             ref={mandapamRef}
-            src={INVITATION_ASSETS.mandapam.src}
-            alt={INVITATION_ASSETS.mandapam.alt}
+            src={GOUACHE_ART.mandapam.webp}
+            alt={GOUACHE_ART.mandapam.alt}
             loading="lazy"
-            className="h-64 w-full object-cover object-bottom will-change-transform"
+            className="h-64 w-full object-contain object-bottom will-change-transform"
           />
           <div
             aria-hidden="true"

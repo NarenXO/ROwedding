@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { CinematicReveal, useScrubParallax } from '@/components';
-import { INVITATION_ASSETS } from '@/data/assets';
+import { GOUACHE_ART, INVITATION_ASSETS } from '@/data/assets';
 import { SITE_CONTENT } from '@/data/content';
 
 export default function GuestGuideSection() {
@@ -18,7 +18,15 @@ export default function GuestGuideSection() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[14vh] bg-gradient-to-b from-[#5C101E] to-transparent"
       />
-      <div className="mx-auto flex w-full max-w-[478px] flex-col items-center overflow-hidden pb-14 text-center">
+      <div className="relative mx-auto flex w-full max-w-[478px] flex-col items-center overflow-hidden pb-14 text-center">
+        {/* Small corner banana leaf & jasmine accent */}
+        <img
+          src={GOUACHE_ART.leaves.webp}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          className="pointer-events-none absolute right-2 bottom-2 z-10 h-24 w-auto object-contain opacity-45"
+        />
         {/* couple-stairs hero image */}
         <div className="relative w-full">
           <img

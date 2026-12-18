@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { CinematicReveal, useScrubParallax } from '@/components';
-import { INVITATION_ASSETS } from '@/data/assets';
+import { GOUACHE_ART, INVITATION_ASSETS } from '@/data/assets';
 import { SITE_CONTENT } from '@/data/content';
 
 export default function ReceptionSection() {
@@ -38,8 +38,15 @@ export default function ReceptionSection() {
           />
         </div>
 
-        {/* White serif title overlapping lantern art */}
+        {/* White serif title overlapping lantern art with subtle 12% gopuram behind */}
         <CinematicReveal className="relative z-10 -mt-10">
+          <img
+            src={GOUACHE_ART.gopuram.webp}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            className="pointer-events-none absolute -top-10 left-1/2 -z-10 h-36 w-auto -translate-x-1/2 object-contain opacity-12"
+          />
           <p className="font-sans text-[10px] font-medium tracking-[0.28em] text-gold-warm uppercase">
             {reception.eyebrow}
           </p>

@@ -16,11 +16,14 @@ export function HairlineDivider({ variant = 'medium', className = '' }: Hairline
     return (
       <div
         aria-hidden="true"
-        className={`flex items-center justify-center gap-3 ${className}`}
+        className={`flex items-center justify-center ${className}`}
       >
-        <span className="h-px w-8 bg-accent-primary/25 sm:w-12" />
-        <span className="text-[10px] font-light text-accent-primary/60">◇</span>
-        <span className="h-px w-8 bg-accent-primary/25 sm:w-12" />
+        <img
+          src="/images/art/flourish-1.webp"
+          alt=""
+          loading="lazy"
+          className="h-5 w-auto object-contain opacity-85"
+        />
       </div>
     );
   }

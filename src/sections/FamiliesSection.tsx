@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { CinematicReveal, HairlineDivider, useScrubParallax } from '@/components';
-import { INVITATION_ASSETS } from '@/data/assets';
+import { GOUACHE_ART } from '@/data/assets';
 import { SITE_CONTENT } from '@/data/content';
 
 export default function FamiliesSection() {
@@ -84,14 +84,14 @@ export default function FamiliesSection() {
           <p className="mt-0.5 font-sans text-[11px] text-text-muted">{families.bride.place}</p>
         </CinematicReveal>
 
-        {/* Rangoli across the bottom */}
+        {/* Brass lamp + kolam across the bottom */}
         <div className="relative mt-8 w-full">
           <img
             ref={rangoliRef}
-            src={INVITATION_ASSETS.rangoli.src}
-            alt={INVITATION_ASSETS.rangoli.alt}
+            src={GOUACHE_ART.lampKolam.webp}
+            alt={GOUACHE_ART.lampKolam.alt}
             loading="lazy"
-            className="mx-auto h-36 w-full object-cover object-center will-change-transform"
+            className="mx-auto h-40 w-auto object-contain will-change-transform"
           />
           <div
             aria-hidden="true"

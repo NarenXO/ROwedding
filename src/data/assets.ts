@@ -143,3 +143,28 @@ export const INVITATION_ASSETS = {
     },
   ] satisfies readonly MomentAssetSlot[],
 } as const;
+
+const art = (name: string, alt: string) => ({
+  src: `/images/art/${name}.png`,
+  webp: `/images/art/${name}.webp`,
+  avif: `/images/art/${name}.avif`,
+  alt,
+});
+
+export const GOUACHE_ART = {
+  coupleWindow: art(
+    'couple-window',
+    'South Indian bride and groom seated in an arched sandstone temple window',
+  ),
+  gopuram: art('gopuram', 'Tiered South Indian temple gopuram facade'),
+  mandapam: art('mandapam', 'Pillared South Indian wedding mandapam with banana trees'),
+  palms: art('palms', 'South Indian coconut and areca palm cluster'),
+  leaves: art('leaves', 'Banana leaf and hanging jasmine flower strands'),
+  lampKolam: art('lamp-kolam', 'Brass kuthuvilakku oil lamp standing over a kolam strip'),
+  arches: art('arches', 'Sandstone arched window with brick-red interior'),
+  groomOutfit: art('groom-outfit', 'South Indian groom cream silk veshti and gold angavastram'),
+  brideOutfit: art('bride-outfit', 'South Indian bride terracotta and antique gold kanjivaram saree'),
+  flourish1: art('flourish-1', 'Decorative antique gold vine flourish'),
+  flourish2: art('flourish-2', 'Decorative antique gold wave flourish'),
+  monogram: art('monogram-ro', 'Cream script monogram R & O'),
+} as const;
