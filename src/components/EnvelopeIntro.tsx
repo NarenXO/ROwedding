@@ -46,6 +46,7 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
   const bottomPanelRef = useRef<HTMLDivElement | null>(null);
   const sealRef = useRef<HTMLDivElement | null>(null);
   const burstRef = useRef<HTMLDivElement | null>(null);
+  const raysRef = useRef<HTMLDivElement | null>(null);
   const hintRef = useRef<HTMLParagraphElement | null>(null);
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
 
@@ -105,6 +106,7 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
     const bottomPanel = bottomPanelRef.current;
     const seal = sealRef.current;
     const burst = burstRef.current;
+    const rays = raysRef.current;
     const hint = hintRef.current;
 
     if (
@@ -118,7 +120,8 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
       !rightPanel ||
       !bottomPanel ||
       !seal ||
-      !burst
+      !burst ||
+      !rays
     ) {
       if (overlay) {
         gsap.to(overlay, {
@@ -138,66 +141,33 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
 
     // 0.0s: Seal glows, lifts 4px, fades to 0 (0.8s)
     tl.to(hint, { opacity: 0, duration: 0.4, ease: 'power2.out' }, 0)
-      .to(
-        seal,
-        {
-          y: -4,
-          opacity: 0,
-          duration: 0.8,
-          ease: 'power2.out',
-        },
-        0,
-      )
-      // 0.4s: Gold light traces the pattern (1.0s)
+      .to(seal, { y: -4, opacity: 0, duration: 0.8, ease: 'power2.out' }, 0)
+      // 0.4s: Gold light traces the embossed floral pattern (1.0s)
       .fromTo(
         patternGold,
-        { opacity: 0.15 },
-        { opacity: 0.85, duration: 1.0, ease: 'power2.inOut' },
+        { opacity: 0.25 },
+        { opacity: 0.95, duration: 1.0, ease: 'power2.inOut' },
         0.4,
       )
       // 0.9s: Top flap rotates up (rotateX, 1.3s)
-      .to(
-        topFlap,
-        {
-          rotateX: 180,
-          duration: 1.3,
-          ease: 'power2.inOut',
-        },
-        0.9,
-      )
+      .to(topFlap, { rotateX: 180, duration: 1.3, ease: 'power2.inOut' }, 0.9)
       // 1.2s: Side & bottom panels slide outward 22% and fade
       .to(leftPanel, { xPercent: -22, opacity: 0, duration: 1.0, ease: 'power2.inOut' }, 1.2)
       .to(rightPanel, { xPercent: 22, opacity: 0, duration: 1.0, ease: 'power2.inOut' }, 1.2)
       .to(bottomPanel, { yPercent: 22, opacity: 0, duration: 1.0, ease: 'power2.inOut' }, 1.2)
-      // 1.4s: Warm golden light bursts from centre (scale 0.2 -> 3, opacity 0 -> 1 -> 0)
+      // 1.4s: Warm orange-gold radial glow + lens rays burst from centre (scale 0.2 -> 3)
       .fromTo(
-        burst,
+        [burst, rays],
         { scale: 0.2, opacity: 0 },
         { scale: 1.8, opacity: 1, duration: 1.0, ease: 'power2.out' },
         1.4,
       )
-      .to(burst, { scale: 3, opacity: 0, duration: 1.1, ease: 'power2.in' }, 2.4)
+      .to([burst, rays], { scale: 3, opacity: 0, duration: 1.1, ease: 'power2.in' }, 2.4)
       // 2.4s: Light washes the screen to warm ivory
-      .to(
-        field,
-        {
-          backgroundColor: '#FBF4E4',
-          duration: 1.0,
-          ease: 'power2.inOut',
-        },
-        2.4,
-      )
+      .to(field, { backgroundColor: '#FBF4E4', duration: 1.0, ease: 'power2.inOut' }, 2.4)
       .to(envelope, { opacity: 0, duration: 0.7, ease: 'power2.out' }, 2.4)
       // 3.0s -> 4.5s: Hero fades up from the light
-      .to(
-        overlay,
-        {
-          opacity: 0,
-          duration: 1.5,
-          ease: 'power2.out',
-        },
-        3.0,
-      );
+      .to(overlay, { opacity: 0, duration: 1.5, ease: 'power2.out' }, 3.0);
   }, [finishIntro, isAnimating, play, prefersReducedMotion]);
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
@@ -219,26 +189,38 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
       <div
         ref={fieldRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[#2A080F]"
+        className="pointer-events-none absolute inset-0 bg-[#230D09]"
       />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(75% 55% at 50% 15%, rgba(232, 197, 71, 0.16) 0%, transparent 65%), radial-gradient(90% 90% at 50% 50%, transparent 45%, rgba(16, 2, 5, 0.65) 100%)',
+            'radial-gradient(75% 55% at 50% 15%, rgba(252, 217, 209, 0.14) 0%, transparent 65%), radial-gradient(90% 90% at 50% 50%, transparent 45%, rgba(16, 2, 5, 0.7) 100%)',
         }}
       />
 
-      {/* Warm golden centre light burst */}
+      {/* Warm orange-gold radial glow + lens rays */}
       <div
         ref={burstRef}
         aria-hidden="true"
-        className="pointer-events-none absolute h-72 w-72 rounded-full opacity-0 will-change-transform"
+        className="pointer-events-none absolute h-80 w-80 rounded-full opacity-0 will-change-transform"
         style={{
           zIndex: 35,
           background:
-            'radial-gradient(circle, rgba(251, 244, 228, 0.95) 0%, rgba(232, 197, 71, 0.65) 38%, transparent 72%)',
+            'radial-gradient(circle, rgba(252, 217, 209, 0.96) 0%, rgba(238, 189, 153, 0.75) 36%, rgba(210, 186, 79, 0.25) 62%, transparent 78%)',
+        }}
+      />
+      <div
+        ref={raysRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute h-96 w-96 rounded-full opacity-0 will-change-transform"
+        style={{
+          zIndex: 34,
+          background:
+            'repeating-conic-gradient(from 0deg, rgba(252, 217, 209, 0.28) 0deg 8deg, transparent 8deg 24deg)',
+          maskImage: 'radial-gradient(circle, black 20%, transparent 70%)',
+          WebkitMaskImage: 'radial-gradient(circle, black 20%, transparent 70%)',
         }}
       />
 
@@ -250,24 +232,22 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
         aria-label="Open invitation"
         onClick={handleOpen}
         onKeyDown={handleKeyDown}
-        className="relative z-20 aspect-[3/4] w-[92%] max-w-[420px] cursor-pointer overflow-hidden rounded-lg border border-[#C59B38]/45 bg-[#3B0D16] shadow-[0_24px_60px_rgba(0,0,0,0.6)] focus-visible:outline-2 focus-visible:outline-offset-6 focus-visible:outline-[#E8C547]"
+        className="relative z-20 aspect-[3/4] w-[92%] max-w-[420px] cursor-pointer overflow-hidden rounded-lg border border-[#C59B38]/45 bg-[#311316] shadow-[0_24px_60px_rgba(0,0,0,0.65)] focus-visible:outline-2 focus-visible:outline-offset-6 focus-visible:outline-[#E8C547]"
         style={{ perspective: '1200px' }}
       >
         {/* Lighter gold-lined inner liner */}
         <div
           aria-hidden="true"
-          className="absolute inset-2 rounded border border-[#C59B38]/35 bg-[#F5E8CE]/15"
+          className="absolute inset-2 rounded border border-[#C59B38]/35 bg-[#F5E8CE]/18"
         />
 
-        {/* Embossed floral relief pattern overlay */}
+        {/* Embossed floral relief pattern overlay (left & right symmetric roses/leaves/vines) */}
         <div
           ref={patternGoldRef}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-25 mix-blend-screen"
+          className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-55 will-change-[opacity]"
           style={{
             backgroundImage: "url('/images/envelope/pattern.webp')",
-            backgroundSize: '200px 200px',
-            backgroundRepeat: 'repeat',
           }}
         />
 
@@ -275,7 +255,7 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
         <div
           ref={leftPanelRef}
           aria-hidden="true"
-          className="absolute inset-0 z-10 border-r border-[#C59B38]/40 bg-[#3B0D16]/95 will-change-transform"
+          className="absolute inset-0 z-10 border-r border-[#C59B38]/45 bg-[#311316]/80 will-change-transform"
           style={{ clipPath: 'polygon(0 0, 50% 50%, 0 100%)' }}
         />
 
@@ -283,7 +263,7 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
         <div
           ref={rightPanelRef}
           aria-hidden="true"
-          className="absolute inset-0 z-10 border-l border-[#C59B38]/40 bg-[#3B0D16]/95 will-change-transform"
+          className="absolute inset-0 z-10 border-l border-[#C59B38]/45 bg-[#311316]/80 will-change-transform"
           style={{ clipPath: 'polygon(100% 0, 50% 50%, 100% 100%)' }}
         />
 
@@ -291,7 +271,7 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
         <div
           ref={bottomPanelRef}
           aria-hidden="true"
-          className="absolute inset-0 z-20 border-t border-[#C59B38]/45 bg-[#42101A]/95 will-change-transform"
+          className="absolute inset-0 z-20 border-t border-[#C59B38]/50 bg-[#3A161A]/85 will-change-transform"
           style={{ clipPath: 'polygon(0 100%, 50% 50%, 100% 100%)' }}
         />
 
@@ -303,20 +283,24 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
           style={{ transformStyle: 'preserve-3d' }}
         >
           <div
-            className="h-full w-full border-b border-[#C59B38]/55 bg-[#4A121D]"
+            className="h-full w-full border-b border-[#C59B38]/60 bg-[#41171C]"
             style={{ clipPath: 'polygon(0 0, 100% 0, 50% 100%)' }}
           />
         </div>
 
-        {/* Rose-gold / blush wax seal at centre */}
+        {/* Rose-gold / blush wax seal with scalloped rim & R & O monogram */}
         <div
           ref={sealRef}
           aria-hidden="true"
-          className="absolute top-1/2 left-1/2 z-40 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#F2CEC9]/70 bg-gradient-to-br from-[#E2B2AC] via-[#D8A39D] to-[#B77B75] shadow-[0_8px_22px_rgba(0,0,0,0.45)] will-change-transform"
+          className="absolute top-1/2 left-1/2 z-40 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#FCD9D1]/70 shadow-[0_8px_22px_rgba(0,0,0,0.5)] will-change-transform"
+          style={{
+            background:
+              'radial-gradient(circle at 35% 30%, #FCD9D1 0%, #CB9674 52%, #9B674A 100%)',
+          }}
         >
-          <span className="font-display text-xs font-semibold tracking-[0.08em] text-[#4A121D]">
-            R &amp; O
-          </span>
+          <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#4A121D]/25">
+            <span className="font-script text-lg text-[#4A121D]">R&amp;O</span>
+          </div>
         </div>
       </div>
 

@@ -2,31 +2,36 @@
   color-scheme: light;
 
   /*
-   * Color Tokens — South Indian Reference Palette
-   * (Reference frames: Warm Cream/Peach-Gold, Deep Maroon, Rich Crimson Reception, Burgundy Envelope)
+   * Color Tokens — Sampled from reference/site & reference/envelope
+   * See docs/colour-audit.md for raw 10x10 median samples:
+   * - site_01..site_13: warm ivory/stone (#FBF4E4 / #EAE8E3), deep maroon (#4A121D),
+   *   Reception crimson (#280110 / #530B19), lavender pill (#A797AD), gold button (#D2BA4F)
+   * - env_01..env_08: burgundy body (#311316), pattern relief (#230D09),
+   *   rose-gold seal (#CB9674), warm burst (#EEBD99 / #FCD9D1)
    */
-  --color-bg-primary: #fbf4e4; /* Families & Guide warm cream */
-  --color-bg-elevated: #fffcf5; /* Frosted/ivory cards */
-  --color-bg-surface: #f5e8ce; /* Faint peach-gold wash */
-  --color-bg-overlay: rgba(92, 16, 30, 0.94);
+  --color-bg-primary: #fbf4e4;
+  --color-bg-elevated: #fffcf5;
+  --color-bg-surface: #f3e9d2;
+  --color-bg-overlay: rgba(40, 1, 16, 0.94);
 
-  --color-text-primary: #4a121d; /* Deep maroon headings */
-  --color-text-secondary: #6d5a52; /* Warm taupe body */
+  --color-text-primary: #4a121d;
+  --color-text-secondary: #6d5a52;
   --color-text-muted: #8b776e;
   --color-text-inverse: #fbf4e4;
 
-  --color-accent-primary: #c59b38; /* Antique gold hairlines */
+  --color-accent-primary: #c59b38;
   --color-accent-hover: #a87e22;
   --color-accent-muted: #d4b872;
   --color-accent-subtle: rgba(197, 155, 56, 0.14);
 
-  --color-maroon-primary: #6e1f2e;
-  --color-maroon-deep: #5c101e; /* Reception rich crimson/maroon */
-  --color-maroon-vignette: #3a0811; /* Reception darker vignette */
-  --color-burgundy-envelope: #3b0d16; /* Envelope leather/paper */
-  --color-burgundy-field: #2a080f; /* Envelope outer field */
-  --color-wax-rose: #d8a39d; /* Rose-gold / blush wax seal */
-  --color-gold-warm: #e8c547; /* Reception warm yellow-gold button */
+  --color-maroon-primary: #7b1f18; /* Wedding GET DIRECTIONS button */
+  --color-maroon-deep: #530b19; /* site_07 dark glass tile */
+  --color-maroon-vignette: #280110; /* site_07 Reception crimson background */
+  --color-reception-pill: #a797ad; /* site_07 Reception lavender date pill */
+  --color-burgundy-envelope: #311316; /* env_01 burgundy envelope body */
+  --color-burgundy-field: #230d09; /* env_01 embossed dark relief */
+  --color-wax-rose: #cb9674; /* env_01 rose-gold / blush wax seal */
+  --color-gold-warm: #d2ba4f; /* site_07 Reception gold button */
 
   --color-border-subtle: rgba(74, 18, 29, 0.1);
   --color-border-default: rgba(197, 155, 56, 0.3);
@@ -40,10 +45,10 @@
 
   /* Shadow Tokens */
   --shadow-none: none;
-  --shadow-soft: 0 8px 24px rgba(58, 8, 17, 0.08);
-  --shadow-medium: 0 14px 36px rgba(58, 8, 17, 0.12);
-  --shadow-elevated: 0 22px 48px rgba(58, 8, 17, 0.2);
-  --shadow-glow: 0 0 36px rgba(232, 197, 71, 0.24);
+  --shadow-soft: 0 8px 24px rgba(40, 1, 16, 0.08);
+  --shadow-medium: 0 14px 36px rgba(40, 1, 16, 0.12);
+  --shadow-elevated: 0 22px 48px rgba(40, 1, 16, 0.2);
+  --shadow-glow: 0 0 36px rgba(238, 189, 153, 0.35);
   --shadow-inner: inset 0 1px 0 rgba(255, 255, 255, 0.75);
 
   /* Unified Z-index Scale: bg 0, art 1, content 2, ui 10 */

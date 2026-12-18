@@ -12,10 +12,10 @@ export default function ReceptionSection() {
     <section
       id="reception"
       aria-labelledby="reception-heading"
-      className="relative flex w-full justify-center overflow-hidden bg-[#5C101E]"
+      className="relative flex w-full justify-center overflow-hidden bg-[#280110]"
       style={{
         backgroundImage:
-          'radial-gradient(90% 80% at 50% 50%, #5C101E 45%, #3A0811 100%)',
+          'radial-gradient(90% 80% at 50% 50%, #530B19 42%, #280110 100%)',
       }}
     >
       <div
@@ -53,16 +53,16 @@ export default function ReceptionSection() {
 
         {/* Lavender date pill */}
         <CinematicReveal delay={0.08} className="mt-5">
-          <span className="inline-block rounded-full bg-[#E9D5E8] px-5 py-1.5 font-sans text-[11px] font-semibold tracking-[0.18em] text-maroon-deep uppercase">
+          <span className="inline-block rounded-full bg-[#A797AD] px-5 py-1.5 font-sans text-[11px] font-semibold tracking-[0.18em] text-[#280110] uppercase">
             {reception.dateBadge}
           </span>
         </CinematicReveal>
 
         {/* Dark glass tile */}
         <CinematicReveal delay={0.12} className="mt-6 w-full">
-          <div className="rounded-2xl border border-white/15 bg-black/25 px-5 py-4 backdrop-blur-xs">
+          <div className="rounded-2xl border border-white/15 bg-[#530B19]/75 px-5 py-4 backdrop-blur-xs">
             <p className="font-display text-xl text-white">{reception.title}</p>
-            <p className="mt-1 font-sans text-xs tracking-[0.16em] text-gold-warm uppercase">
+            <p className="mt-1 font-sans text-xs tracking-[0.16em] text-[#D2BA4F] uppercase">
               {reception.timeOnwards}
             </p>
           </div>
@@ -82,7 +82,7 @@ export default function ReceptionSection() {
           <button
             type="button"
             onClick={() => window.open(venue.mapsUrl, '_blank', 'noopener,noreferrer')}
-            className="min-h-[46px] w-full cursor-pointer rounded-full bg-gold-warm px-8 py-3 font-sans text-xs font-semibold tracking-[0.2em] text-maroon-deep uppercase shadow-[var(--shadow-glow)] transition-transform duration-300 hover:scale-[1.01] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-warm"
+            className="min-h-[46px] w-full cursor-pointer rounded-full bg-[#D2BA4F] px-8 py-3 font-sans text-xs font-semibold tracking-[0.2em] text-[#280110] uppercase shadow-[var(--shadow-glow)] transition-transform duration-300 hover:scale-[1.01] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D2BA4F]"
           >
             {reception.ctaLabel} →
           </button>
