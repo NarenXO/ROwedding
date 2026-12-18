@@ -1,9 +1,8 @@
 import { lazy, Suspense } from 'react';
 import { AppProviders } from '@/providers';
 import { GlobalLayout, MainLayout } from '@/layouts';
-import { LoadingScreen } from '@/components';
+import { EnvelopeIntro, LoadingScreen } from '@/components';
 
-const GateScreen = lazy(() => import('@/sections/GateScreen'));
 const HeroSection = lazy(() => import('@/sections/HeroSection'));
 const OpenCardSection = lazy(() => import('@/sections/OpenCardSection'));
 const FamiliesSection = lazy(() => import('@/sections/FamiliesSection'));
@@ -29,12 +28,10 @@ export function App() {
   return (
     <AppProviders>
       <GlobalLayout loadingScreen={showHome ? <LoadingScreen /> : undefined}>
+        {showHome && <EnvelopeIntro />}
         <MainLayout>
           {showHome ? (
             <>
-              <Suspense fallback={<SectionFallback />}>
-                <GateScreen />
-              </Suspense>
               <Suspense fallback={<SectionFallback />}>
                 <HeroSection />
               </Suspense>

@@ -7,6 +7,8 @@ export {
   CinematicSectionFlow,
   useScrubParallax,
 } from './CinematicSection';
+export { EnvelopeIntro } from './EnvelopeIntro';
+export type { EnvelopeIntroProps } from './EnvelopeIntro';
 export { HairlineDivider } from './HairlineDivider';
 export type { HairlineDividerProps, HairlineDividerVariant } from './HairlineDivider';
 export { LoadingScreen } from './LoadingScreen';
