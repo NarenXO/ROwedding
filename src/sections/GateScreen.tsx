@@ -74,7 +74,7 @@ export default function GateScreen() {
           initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: dur(0.9), delay: d(0.3), ease: CINEMATIC_EASE }}
-          className="font-display text-lg italic tracking-[0.06em] text-gold-warm/90"
+          className="font-sans text-[10px] font-medium tracking-[0.28em] text-gold-warm/90 uppercase"
         >
           {opening.heading}
         </motion.p>
@@ -95,7 +95,7 @@ export default function GateScreen() {
           initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: dur(0.9), delay: d(0.7), ease: CINEMATIC_EASE }}
-          className="font-sans text-[11px] font-medium tracking-[0.28em] text-bg-primary/90 uppercase"
+          className="font-display text-2xl italic tracking-[0.04em] text-bg-primary/95"
         >
           {opening.eyebrow}
         </motion.p>

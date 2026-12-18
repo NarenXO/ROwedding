@@ -1,4 +1,4 @@
-import { memo, useEffect, useState } from 'react';
+import { Fragment, memo, useEffect, useState } from 'react';
 import { CinematicReveal } from '@/components';
 import { INVITATION_ASSETS } from '@/data/assets';
 import { SITE_CONTENT } from '@/data/content';
@@ -16,7 +16,7 @@ const getTimeRemaining = () => {
   };
 };
 
-const CountdownBox = memo(function CountdownBox({
+const CountdownStat = memo(function CountdownStat({
   value,
   label,
 }: {
@@ -24,11 +24,11 @@ const CountdownBox = memo(function CountdownBox({
   label: string;
 }) {
   return (
-    <div className="flex flex-col items-center rounded-xl border border-accent-primary/35 bg-bg-elevated/90 px-3 py-2.5 shadow-[var(--shadow-soft)]">
-      <span className="font-display text-2xl leading-none font-medium text-maroon-primary tabular-nums">
+    <div className="flex flex-col items-center px-2">
+      <span className="font-display text-2xl leading-none font-medium text-text-primary tabular-nums">
         {String(value).padStart(2, '0')}
       </span>
-      <span className="mt-1.5 font-sans text-[9px] font-medium tracking-[0.2em] text-text-secondary uppercase">
+      <span className="mt-1 font-sans text-[9px] font-medium tracking-[0.2em] text-text-muted uppercase">
         {label}
       </span>
     </div>
@@ -48,80 +48,93 @@ export default function HeroSection() {
     return () => window.clearInterval(id);
   }, []);
 
+  const stats = [
+    { label: 'Days', value: remaining.days },
+    { label: 'Hrs', value: remaining.hours },
+    { label: 'Min', value: remaining.minutes },
+    { label: 'Sec', value: remaining.seconds },
+  ];
+
   return (
     <section
       id="hero"
       aria-label="Wedding Hero"
-      className="relative flex min-h-dvh w-full justify-center px-4 py-12"
+      className="relative flex min-h-dvh w-full justify-center"
     >
-      {/* Carved wooden temple arch frame */}
-      <div className="relative mx-auto flex w-full max-w-[478px] flex-col items-center rounded-t-[14rem] rounded-b-3xl border-2 border-accent-primary/45 bg-bg-elevated/95 px-6 pt-12 pb-10 text-center shadow-[var(--shadow-medium)]">
-        {/* Leaf garland slot on top */}
-        <CinematicReveal className="w-full">
-          <div className="mx-auto flex h-12 w-4/5 items-center justify-center rounded-full border border-dashed border-accent-primary/45 bg-bg-surface/60">
-            {INVITATION_ASSETS.leafGarland.src ? (
-              <img
-                src={INVITATION_ASSETS.leafGarland.src}
-                alt={INVITATION_ASSETS.leafGarland.alt}
-                className="h-full w-full rounded-full object-cover"
-              />
-            ) : (
-              <span className="font-sans text-[10px] tracking-[0.2em] text-text-muted uppercase">
-                {INVITATION_ASSETS.leafGarland.label}
-              </span>
-            )}
-          </div>
-        </CinematicReveal>
+      <div className="relative mx-auto flex w-full max-w-[478px] flex-col items-center overflow-hidden bg-bg-primary text-center">
+        {/* Wood arch fills full width edge to edge with leaf garland across top */}
+        <div className="relative w-full">
+          <img
+            src={INVITATION_ASSETS.templeArchFrame.src}
+            alt={INVITATION_ASSETS.templeArchFrame.alt}
+            className="h-56 w-full object-cover object-top"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-bg-primary to-transparent"
+          />
+        </div>
 
-        {/* Tiny italic quote */}
-        <CinematicReveal delay={0.08} className="mt-7">
-          <p className="font-display text-sm italic tracking-[0.04em] text-text-secondary">
-            &ldquo;{hero.quote}&rdquo;
+        {/* 3-line tiny italic quote */}
+        <CinematicReveal className="px-6 pt-2">
+          <p className="font-display text-sm leading-relaxed italic tracking-[0.03em] text-text-secondary">
+            {hero.quoteLines.map((line, i) => (
+              <Fragment key={line}>
+                {line}
+                {i < hero.quoteLines.length - 1 && <br />}
+              </Fragment>
+            ))}
           </p>
         </CinematicReveal>
 
-        {/* Rahul R / Weds / Oviya S */}
-        <CinematicReveal delay={0.14} className="mt-6 flex flex-col items-center">
-          <h2 className="font-display text-4xl leading-tight font-medium tracking-[0.04em] text-text-primary">
+        {/* Rahul R / script Weds in gold / Oviya S */}
+        <CinematicReveal delay={0.08} className="mt-6 flex flex-col items-center px-6">
+          <h2 className="font-display text-[2.65rem] leading-[1.02] font-medium tracking-[0.04em] text-text-primary">
             {couple.groomFull}
           </h2>
-          <span className="my-2 font-script text-3xl text-maroon-primary">{hero.scriptWord}</span>
-          <p className="font-display text-4xl leading-tight font-medium tracking-[0.04em] text-text-primary">
+          <span className="my-1.5 font-script text-3xl text-accent-primary">
+            {hero.scriptWord}
+          </span>
+          <p className="font-display text-[2.65rem] leading-[1.02] font-medium tracking-[0.04em] text-text-primary">
             {couple.brideFull}
           </p>
         </CinematicReveal>
 
-        {/* Live countdown in small boxes */}
-        <CinematicReveal delay={0.2} className="mt-8 w-full">
+        {/* 4 tiny numbers with micro labels & thin gold separators, no boxes */}
+        <CinematicReveal delay={0.14} className="mt-7 px-6">
           <div
             role="timer"
             aria-label={countdown.timerAriaLabel}
-            className="grid grid-cols-4 gap-2.5"
+            className="flex items-center justify-center"
           >
-            <CountdownBox value={remaining.days} label="Days" />
-            <CountdownBox value={remaining.hours} label="Hrs" />
-            <CountdownBox value={remaining.minutes} label="Min" />
-            <CountdownBox value={remaining.seconds} label="Sec" />
+            {stats.map((stat, idx) => (
+              <Fragment key={stat.label}>
+                <CountdownStat value={stat.value} label={stat.label} />
+                {idx < stats.length - 1 && (
+                  <span aria-hidden="true" className="h-6 w-px bg-accent-primary/40" />
+                )}
+              </Fragment>
+            ))}
           </div>
         </CinematicReveal>
 
-        {/* Mandapam illustration slot */}
-        <CinematicReveal delay={0.26} className="mt-9 w-full">
-          <div className="flex h-36 w-full items-center justify-center rounded-2xl border border-dashed border-accent-primary/45 bg-bg-surface/65">
-            {INVITATION_ASSETS.mandapam.src ? (
-              <img
-                src={INVITATION_ASSETS.mandapam.src}
-                alt={INVITATION_ASSETS.mandapam.alt}
-                loading="lazy"
-                className="h-full w-full rounded-2xl object-cover"
-              />
-            ) : (
-              <span className="font-sans text-[10px] tracking-[0.22em] text-text-muted uppercase">
-                {INVITATION_ASSETS.mandapam.label}
-              </span>
-            )}
-          </div>
-        </CinematicReveal>
+        {/* Mandapam anchored bottom, steps fade into next screen */}
+        <div className="relative mt-8 w-full flex-1">
+          <img
+            src={INVITATION_ASSETS.mandapam.src}
+            alt={INVITATION_ASSETS.mandapam.alt}
+            loading="lazy"
+            className="h-64 w-full object-cover object-bottom"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-bg-primary to-transparent"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-bg-primary to-transparent"
+          />
+        </div>
       </div>
     </section>
   );

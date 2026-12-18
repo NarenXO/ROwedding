@@ -1,4 +1,5 @@
 import { CinematicReveal } from '@/components';
+import { INVITATION_ASSETS } from '@/data/assets';
 import { SITE_CONTENT } from '@/data/content';
 
 export default function GuestGuideSection() {
@@ -8,75 +9,99 @@ export default function GuestGuideSection() {
     <section
       id="guest-guide"
       aria-labelledby="guest-guide-heading"
-      className="relative flex w-full justify-center px-4 py-12"
+      className="relative flex w-full justify-center"
     >
-      <div className="mx-auto flex w-full max-w-[478px] flex-col items-center rounded-3xl border border-accent-primary/30 bg-bg-elevated px-6 py-12 text-center shadow-[var(--shadow-soft)]">
-        <CinematicReveal>
-          <p className="font-sans text-[11px] font-medium tracking-[0.28em] text-accent-hover uppercase">
-            {guestGuide.eyebrow}
-          </p>
-          <h2
-            id="guest-guide-heading"
-            className="mt-2 font-display text-3xl font-medium text-text-primary"
-          >
-            {guestGuide.title}
-          </h2>
-        </CinematicReveal>
+      <div className="mx-auto flex w-full max-w-[478px] flex-col items-center overflow-hidden bg-bg-primary pb-14 text-center">
+        {/* couple-stairs hero image */}
+        <div className="relative w-full">
+          <img
+            src={INVITATION_ASSETS.coupleStairs.src}
+            alt={INVITATION_ASSETS.coupleStairs.alt}
+            loading="lazy"
+            className="h-56 w-full object-cover"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-bg-primary to-transparent"
+          />
+        </div>
 
-        {/* Nearby Stations Card */}
-        <CinematicReveal delay={0.08} className="mt-7 w-full">
-          <div className="rounded-2xl border border-accent-primary/25 bg-bg-primary/80 p-5 text-left">
-            <h3 className="font-sans text-[10px] font-semibold tracking-[0.24em] text-maroon-primary uppercase">
-              {guestGuide.stationsTitle}
+        <div className="w-full px-6">
+          <CinematicReveal className="-mt-6">
+            <h2
+              id="guest-guide-heading"
+              className="font-display text-3xl font-medium text-text-primary"
+            >
+              {guestGuide.title}
+            </h2>
+            <p className="mt-1.5 font-sans text-xs text-text-secondary">{guestGuide.subtitle}</p>
+          </CinematicReveal>
+
+          <CinematicReveal delay={0.08} className="mt-8 text-left">
+            <p className="font-sans text-[9px] font-semibold tracking-[0.28em] text-accent-hover uppercase">
+              {guestGuide.eyebrow}
+            </p>
+            <h3 className="mt-1 font-display text-2xl font-medium text-text-primary">
+              {guestGuide.travelTitle}
             </h3>
-            <ul className="mt-4 space-y-3">
+          </CinematicReveal>
+
+          {/* 3-column nearby stations card */}
+          <CinematicReveal delay={0.12} className="mt-5 w-full">
+            <div className="grid grid-cols-3 gap-2 rounded-2xl border border-accent-primary/25 bg-bg-elevated p-4 text-center shadow-[var(--shadow-soft)]">
               {guestGuide.stations.map((station) => (
-                <li key={station.name} className="border-b border-border-subtle pb-2.5 last:border-b-0 last:pb-0">
-                  <p className="font-display text-lg font-medium text-text-primary">
+                <div key={station.name} className="px-1">
+                  <p className="font-display text-base font-medium text-text-primary">
                     {station.name}
                   </p>
-                  <p className="font-sans text-xs text-text-secondary">{station.distance}</p>
-                </li>
+                  <p className="mt-1 font-sans text-[10px] text-text-muted">{station.distance}</p>
+                </div>
               ))}
-            </ul>
-          </div>
-        </CinematicReveal>
-
-        {/* Train Options */}
-        <CinematicReveal delay={0.14} className="mt-5 w-full">
-          <div className="rounded-2xl border border-accent-primary/25 bg-bg-primary/80 p-5 text-left">
-            <h3 className="font-sans text-[10px] font-semibold tracking-[0.24em] text-maroon-primary uppercase">
-              {guestGuide.trainsTitle}
-            </h3>
-            <ul className="mt-3 space-y-2 font-sans text-xs leading-relaxed text-text-secondary">
-              {guestGuide.trains.map((option) => (
-                <li key={option}>• {option}</li>
-              ))}
-            </ul>
-          </div>
-        </CinematicReveal>
-
-        {/* Need help planning? WhatsApp row */}
-        <CinematicReveal delay={0.18} className="mt-6 w-full">
-          <a
-            href={guestGuide.whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex min-h-[48px] w-full items-center justify-between rounded-2xl border border-accent-primary/35 bg-bg-surface/70 px-5 py-3 text-left transition-colors duration-300 hover:bg-bg-surface focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-maroon-primary"
-          >
-            <div>
-              <p className="font-sans text-[10px] font-medium tracking-[0.2em] text-text-muted uppercase">
-                {guestGuide.helpLabel}
-              </p>
-              <p className="font-display text-lg font-medium text-maroon-primary">
-                {guestGuide.whatsappLabel}
-              </p>
             </div>
-            <span aria-hidden="true" className="font-sans text-sm text-maroon-primary">
-              ↗
-            </span>
-          </a>
-        </CinematicReveal>
+          </CinematicReveal>
+
+          {/* Train options list: FROM label left, route right with arrow */}
+          <CinematicReveal delay={0.16} className="mt-4 w-full">
+            <div className="divide-y divide-border-subtle rounded-2xl border border-accent-primary/25 bg-bg-elevated px-4 py-2 text-left shadow-[var(--shadow-soft)]">
+              {guestGuide.trains.map((item) => (
+                <div key={item.from} className="flex items-center justify-between py-3">
+                  <span className="font-sans text-[9px] font-semibold tracking-[0.22em] text-accent-hover uppercase">
+                    FROM {item.from}
+                  </span>
+                  <span className="font-sans text-xs text-text-secondary">{item.route}</span>
+                </div>
+              ))}
+            </div>
+          </CinematicReveal>
+
+          {/* Need help planning? maroon icon circle + line */}
+          <CinematicReveal delay={0.2} className="mt-6 w-full">
+            <a
+              href={guestGuide.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex min-h-[48px] w-full items-center gap-3.5 rounded-2xl border border-accent-primary/30 bg-bg-elevated px-4 py-3 text-left shadow-[var(--shadow-soft)] transition-colors duration-300 hover:bg-bg-surface focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-maroon-primary"
+            >
+              <span
+                aria-hidden="true"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-maroon-primary text-xs text-bg-primary"
+              >
+                💬
+              </span>
+              <div className="flex-1">
+                <p className="font-sans text-[10px] font-medium tracking-[0.18em] text-text-muted uppercase">
+                  {guestGuide.helpLabel}
+                </p>
+                <p className="font-display text-base font-medium text-maroon-primary">
+                  {guestGuide.whatsappLabel}
+                </p>
+              </div>
+              <span aria-hidden="true" className="text-sm text-maroon-primary">
+                →
+              </span>
+            </a>
+          </CinematicReveal>
+        </div>
       </div>
     </section>
   );

@@ -14,60 +14,68 @@ export default function OpenCardSection() {
     <section
       id="open-card"
       aria-label="Open Couple Card"
-      className="relative flex min-h-[88dvh] w-full justify-center px-4 py-12"
+      className="relative flex min-h-[88dvh] w-full justify-center"
     >
-      <div className="relative mx-auto flex w-full max-w-[478px] flex-col items-center justify-center overflow-hidden rounded-3xl border border-accent-primary/35 bg-bg-surface shadow-[var(--shadow-medium)]">
-        {/* Full-bleed couple photo behind */}
-        <div className="absolute inset-0 flex items-center justify-center bg-bg-surface">
-          {INVITATION_ASSETS.couplePhoto.src ? (
-            <img
-              src={INVITATION_ASSETS.couplePhoto.src}
-              alt={INVITATION_ASSETS.couplePhoto.alt}
-              loading="lazy"
-              className="h-full w-full object-cover"
-            />
-          ) : (
-            <span className="font-sans text-[11px] tracking-[0.24em] text-text-muted uppercase">
-              {INVITATION_ASSETS.couplePhoto.label}
-            </span>
-          )}
-        </div>
+      <div className="relative mx-auto flex w-full max-w-[478px] flex-col items-center justify-between overflow-hidden bg-bg-surface py-14">
+        {/* Full-bleed couple-full photo + warm maroon 18% tint + vignette */}
+        <img
+          src={INVITATION_ASSETS.coupleFull.src}
+          alt={INVITATION_ASSETS.coupleFull.alt}
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-maroon-deep/18"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(61,22,30,0.58) 0%, transparent 32%, transparent 68%, rgba(61,22,30,0.58) 100%)',
+          }}
+        />
 
-        {/* Revealed message behind the card */}
-        <CinematicReveal className="relative z-10 mx-6 rounded-2xl bg-bg-elevated/92 px-6 py-8 text-center shadow-[var(--shadow-soft)]">
-          <p className="font-sans text-[10px] font-medium tracking-[0.26em] text-accent-hover uppercase">
-            {openCard.subheading}
+        {/* Top text in white serif */}
+        <CinematicReveal className="relative z-10 px-6 text-center text-white">
+          <p className="font-sans text-[10px] font-medium tracking-[0.26em] text-white/85 uppercase">
+            {openCard.eyebrow}
           </p>
-          <h2 className="mt-3 font-display text-2xl leading-snug font-normal text-text-primary">
+          <h2 className="mt-2 font-display text-3xl font-normal tracking-[0.03em] text-white">
             {openCard.heading}
           </h2>
         </CinematicReveal>
 
-        {/* Ivory card with maroon script "Open" — lifts away on tap */}
-        <AnimatePresence>
-          {!isOpened && (
-            <motion.button
-              type="button"
-              onClick={() => setIsOpened(true)}
-              aria-label="Open couple invitation card"
-              initial={{ opacity: 1, y: 0 }}
-              exit={
-                prefersReducedMotion
-                  ? { opacity: 0 }
-                  : { opacity: 0, y: -90, scale: 0.97 }
-              }
-              transition={{ duration: 0.8, ease: CINEMATIC_EASE }}
-              className="absolute inset-4 z-20 flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-accent-primary/40 bg-bg-elevated px-6 text-center shadow-[var(--shadow-elevated)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-maroon-primary"
-            >
-              <span className="font-script text-6xl text-maroon-primary">
-                {openCard.scriptWord}
-              </span>
-              <span className="mt-4 font-sans text-[10px] font-medium tracking-[0.26em] text-text-muted uppercase">
-                {openCard.tapHint}
-              </span>
-            </motion.button>
-          )}
-        </AnimatePresence>
+        {/* Ivory card centre: maroon script "Open", tiny caption, 4px radius */}
+        <div className="relative z-20 flex w-full flex-1 items-center justify-center px-10">
+          <AnimatePresence>
+            {!isOpened && (
+              <motion.button
+                type="button"
+                onClick={() => setIsOpened(true)}
+                aria-label="Open couple invitation card"
+                initial={{ opacity: 1, y: 0 }}
+                exit={
+                  prefersReducedMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, y: -70, scale: 0.97 }
+                }
+                transition={{ duration: 0.75, ease: CINEMATIC_EASE }}
+                className="flex w-full max-w-[16rem] cursor-pointer flex-col items-center justify-center rounded-[4px] border border-accent-primary/40 bg-bg-elevated px-6 py-12 text-center shadow-[var(--shadow-elevated)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-maroon-primary"
+              >
+                <span className="font-script text-6xl text-maroon-primary">
+                  {openCard.scriptWord}
+                </span>
+                <span className="mt-3 font-sans text-[10px] font-medium tracking-[0.24em] text-text-muted uppercase">
+                  {openCard.tapHint}
+                </span>
+              </motion.button>
+            )}
+          </AnimatePresence>
+        </div>
+
+        <div aria-hidden="true" className="h-4" />
       </div>
     </section>
   );

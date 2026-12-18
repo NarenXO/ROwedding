@@ -9,42 +9,52 @@ export default function FamiliesSection() {
     <section
       id="families"
       aria-labelledby="families-heading"
-      className="relative flex w-full justify-center px-4 py-12"
+      className="relative flex w-full justify-center"
     >
-      <div className="relative mx-auto flex w-full max-w-[478px] flex-col items-center overflow-hidden rounded-3xl border border-accent-primary/30 bg-bg-elevated px-8 py-12 text-center shadow-[var(--shadow-soft)]">
-        {/* Side garland strips */}
+      <div className="relative mx-auto flex w-full max-w-[478px] flex-col items-center overflow-hidden bg-bg-primary px-8 pt-14 pb-6 text-center">
+        {/* Thin gold garland strips on both sides */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-0 bottom-0 left-2 w-1.5 border-x border-accent-primary/25 bg-accent-subtle"
+          className="pointer-events-none absolute top-0 bottom-0 left-3 w-px bg-accent-primary/35"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-0 right-2 bottom-0 w-1.5 border-x border-accent-primary/25 bg-accent-subtle"
+          className="pointer-events-none absolute top-0 right-3 bottom-0 w-px bg-accent-primary/35"
         />
 
         <CinematicReveal>
+          <p className="font-sans text-[10px] font-medium tracking-[0.28em] text-accent-hover uppercase">
+            {families.eyebrow}
+          </p>
           <h2
             id="families-heading"
-            className="font-sans text-[11px] font-medium tracking-[0.28em] text-accent-hover uppercase"
+            className="mt-2 font-display text-3xl font-medium text-text-primary"
           >
-            {families.eyebrow}
+            {families.heading}
           </h2>
         </CinematicReveal>
 
+        <HairlineDivider variant="ornament" className="my-6" />
+
         {/* Groom Block */}
-        <CinematicReveal delay={0.08} className="mt-8">
-          <p className="font-display text-3xl font-medium text-text-primary">{couple.groomFull}</p>
-          <p className="mt-2 font-sans text-[10px] font-medium tracking-[0.24em] text-text-muted uppercase">
+        <CinematicReveal delay={0.08}>
+          <p className="font-sans text-[9px] font-semibold tracking-[0.28em] text-accent-hover uppercase">
+            {families.groomLabel}
+          </p>
+          <p className="mt-2 font-display text-3xl font-medium text-text-primary">
+            {couple.groomFull}
+          </p>
+          <p className="mt-1.5 font-display text-xs italic text-text-secondary">
             {families.groom.role}
           </p>
-          <p className="mt-1.5 font-display text-lg text-text-secondary">
+          <p className="mt-1 font-sans text-xs font-semibold text-text-primary">
             {families.groom.parents}
           </p>
-          <p className="mt-1 font-sans text-xs text-text-muted">{families.groom.place}</p>
+          <p className="mt-0.5 font-sans text-[11px] text-text-muted">{families.groom.place}</p>
         </CinematicReveal>
 
         {/* — And — */}
-        <CinematicReveal delay={0.14} className="my-7 flex items-center gap-3">
+        <CinematicReveal delay={0.14} className="my-6 flex items-center gap-3">
           <span className="h-px w-8 bg-accent-primary/40" />
           <span className="font-script text-2xl text-maroon-primary">{families.connector}</span>
           <span className="h-px w-8 bg-accent-primary/40" />
@@ -52,35 +62,38 @@ export default function FamiliesSection() {
 
         {/* Bride Block */}
         <CinematicReveal delay={0.18}>
-          <p className="font-display text-3xl font-medium text-text-primary">{couple.brideFull}</p>
-          <p className="mt-2 font-sans text-[10px] font-medium tracking-[0.24em] text-text-muted uppercase">
+          <p className="font-sans text-[9px] font-semibold tracking-[0.28em] text-accent-hover uppercase">
+            {families.brideLabel}
+          </p>
+          <p className="mt-2 font-display text-3xl font-medium text-text-primary">
+            {couple.brideFull}
+          </p>
+          <p className="mt-1.5 font-display text-xs italic text-text-secondary">
             {families.bride.role}
           </p>
-          <p className="mt-1.5 font-display text-lg text-text-secondary">
+          <p className="mt-1 font-sans text-xs font-semibold text-text-primary">
             {families.bride.parents}
           </p>
-          <p className="mt-1 font-sans text-xs text-text-muted">{families.bride.place}</p>
+          <p className="mt-0.5 font-sans text-[11px] text-text-muted">{families.bride.place}</p>
         </CinematicReveal>
 
-        <HairlineDivider variant="short" className="my-8" />
-
-        {/* Rangoli floor illustration slot */}
-        <CinematicReveal delay={0.22} className="w-full">
-          <div className="mx-auto flex h-28 w-44 items-center justify-center rounded-2xl border border-dashed border-accent-primary/45 bg-bg-surface/65">
-            {INVITATION_ASSETS.rangoli.src ? (
-              <img
-                src={INVITATION_ASSETS.rangoli.src}
-                alt={INVITATION_ASSETS.rangoli.alt}
-                loading="lazy"
-                className="h-full w-full rounded-2xl object-contain"
-              />
-            ) : (
-              <span className="font-sans text-[10px] tracking-[0.2em] text-text-muted uppercase">
-                {INVITATION_ASSETS.rangoli.label}
-              </span>
-            )}
-          </div>
-        </CinematicReveal>
+        {/* Rangoli across the bottom */}
+        <div className="relative mt-8 w-full">
+          <img
+            src={INVITATION_ASSETS.rangoli.src}
+            alt={INVITATION_ASSETS.rangoli.alt}
+            loading="lazy"
+            className="mx-auto h-36 w-full object-cover object-center"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-bg-primary to-transparent"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-bg-primary to-transparent"
+          />
+        </div>
       </div>
     </section>
   );

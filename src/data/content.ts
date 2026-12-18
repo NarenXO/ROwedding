@@ -21,25 +21,32 @@ export const SITE_CONTENT = {
     ariaLabel: 'Opening Invitation',
     heading: 'With all our hearts',
     eyebrow: 'You are invited',
-    dateRow: '17 – 21 February 2027 · Chennai',
+    dateRow: '18 · 02 · 2027',
     subtitle: 'Request the honour of your presence',
     ctaLabel: 'Open Invitation',
   },
 
   hero: {
-    quote: 'Two souls, one sacred journey, blessed by tradition.',
+    quoteLines: [
+      'Two souls, one sacred journey,',
+      'blessed by tradition,',
+      'held together in love.',
+    ] as const,
     scriptWord: 'Weds',
   },
 
   openCard: {
     scriptWord: 'Open',
     tapHint: 'Tap to reveal',
-    heading: 'A moment made complete by you',
-    subheading: 'With Grateful Hearts',
+    heading: 'With Grateful Hearts',
+    eyebrow: 'A moment made complete by you',
   },
 
   families: {
-    eyebrow: 'Our Families',
+    eyebrow: 'WITH THE BLESSINGS OF',
+    heading: 'Our Families',
+    groomLabel: 'THE GROOM',
+    brideLabel: 'THE BRIDE',
     groom: {
       role: 'Son of',
       // TODO: final parent names
@@ -57,6 +64,7 @@ export const SITE_CONTENT = {
 
   weddingSection: {
     eyebrow: 'The Wedding',
+    cityLine: 'Chennai, India',
     dateBadgeDay: '18',
     dateBadgeMonth: 'FEB',
     events: [
@@ -69,7 +77,7 @@ export const SITE_CONTENT = {
       {
         id: 'muhurtham',
         time: '18 Feb · 10:00 AM',
-        title: 'Muhurtham & Wedding',
+        title: 'Muhurtham',
         icon: '♡',
       },
       {
@@ -84,7 +92,9 @@ export const SITE_CONTENT = {
   reception: {
     eyebrow: 'The Reception',
     title: 'Evening Celebration',
-    dateBadge: '21 February 2027',
+    dateBadge: '21 / FEB',
+    timeOnwards: '7:00 PM onwards',
+    venueLabel: 'VENUE',
     // TODO: final reception venue and time
     venueName: 'Venue & Time Coming Soon',
     venueAddress: 'Chennai',
@@ -92,31 +102,32 @@ export const SITE_CONTENT = {
   },
 
   guestGuide: {
-    eyebrow: 'Guest Guide',
-    title: 'Travel to Chennai',
-    stationsTitle: 'Nearby Stations',
+    eyebrow: 'GETTING HERE',
+    title: 'Your Guest Guide',
+    subtitle: 'Everything you need for a comfortable arrival.',
+    travelTitle: 'Travel to Chennai',
     stations: [
-      { name: 'Ambattur Railway Station', distance: '10 mins from Sam Mahal' },
-      { name: 'Chennai Central (MAS)', distance: '35 mins via suburban / cab' },
-      { name: 'Chennai International Airport (MAA)', distance: '45 mins via bypass' },
+      { name: 'Ambattur', distance: '10 mins' },
+      { name: 'Central', distance: '35 mins' },
+      { name: 'Airport', distance: '45 mins' },
     ] as const,
-    trainsTitle: 'Train Options',
     trains: [
-      'Suburban EMU from Chennai Central to Ambattur',
-      'Metro to Thirumangalam + 15 min cab',
+      { from: 'CENTRAL', route: 'Suburban EMU → Ambattur' },
+      { from: 'AIRPORT', route: 'Metro → Thirumangalam + Cab' },
     ] as const,
     helpLabel: 'Need help planning?',
-    whatsappLabel: 'Message on WhatsApp',
+    whatsappLabel: 'Message us on WhatsApp',
     whatsappHref: 'https://wa.me/',
   },
 
   places: {
-    eyebrow: 'Places to Explore',
-    title: 'While in Chennai',
+    eyebrow: 'Our Moments',
+    title: 'A glimpse of our story',
   },
 
   thankYou: {
     title: 'Thank You',
+    line: 'We cannot wait to celebrate with you.',
     signOff: 'With love, Rahul & Oviya',
     credit: 'Crafted with warmth for our family & friends',
   },

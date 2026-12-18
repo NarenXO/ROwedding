@@ -38,16 +38,19 @@ export default function WeddingSection() {
         <CinematicReveal>
           <h2
             id="wedding-heading"
-            className="font-sans text-[11px] font-medium tracking-[0.28em] text-accent-hover uppercase"
+            className="font-display text-3xl font-medium text-text-primary"
           >
             {weddingSection.eyebrow}
           </h2>
+          <p className="mt-1 font-sans text-[11px] tracking-[0.22em] text-text-muted uppercase">
+            {weddingSection.cityLine}
+          </p>
         </CinematicReveal>
 
-        {/* Frosted Event Card with Date Badge */}
+        {/* Frosted Event Card: big date badge left, rows right */}
         <CinematicReveal delay={0.08} className="mt-7 w-full">
-          <div className="rounded-2xl border border-accent-primary/30 bg-bg-primary/80 p-5 shadow-[var(--shadow-soft)]">
-            <div className="mx-auto flex h-16 w-16 flex-col items-center justify-center rounded-2xl border border-accent-primary/40 bg-bg-elevated shadow-[var(--shadow-soft)]">
+          <div className="flex items-center gap-4 rounded-2xl border border-accent-primary/30 bg-bg-primary/80 p-5 shadow-[var(--shadow-soft)]">
+            <div className="flex h-20 w-16 shrink-0 flex-col items-center justify-center rounded-2xl border border-accent-primary/40 bg-bg-elevated shadow-[var(--shadow-soft)]">
               <span className="font-display text-2xl leading-none font-semibold text-maroon-primary">
                 {weddingSection.dateBadgeDay}
               </span>
@@ -56,20 +59,22 @@ export default function WeddingSection() {
               </span>
             </div>
 
-            <div className="mt-6 divide-y divide-border-subtle text-left">
+            <div className="flex-1 divide-y divide-border-subtle text-left">
               {weddingSection.events.map((item) => (
-                <div key={item.id} className="flex items-center justify-between py-3.5">
-                  <div>
-                    <p className="font-sans text-[10px] font-medium tracking-[0.18em] text-text-muted uppercase">
-                      {item.time}
-                    </p>
-                    <p className="mt-0.5 font-display text-xl font-medium text-text-primary">
-                      {item.title}
-                    </p>
+                <div key={item.id} className="flex items-center justify-between py-2.5">
+                  <div className="flex items-center gap-2.5">
+                    <span aria-hidden="true" className="text-sm text-accent-primary">
+                      {item.icon}
+                    </span>
+                    <div>
+                      <p className="font-display text-lg leading-tight font-medium text-text-primary">
+                        {item.title}
+                      </p>
+                      <p className="font-sans text-[10px] tracking-[0.14em] text-text-muted uppercase">
+                        {item.time}
+                      </p>
+                    </div>
                   </div>
-                  <span aria-hidden="true" className="text-base text-accent-primary">
-                    {item.icon}
-                  </span>
                 </div>
               ))}
             </div>
@@ -97,7 +102,7 @@ export default function WeddingSection() {
                 onClick={handleDirections}
                 className="min-h-[44px] cursor-pointer rounded-full bg-maroon-primary px-6 py-2.5 font-sans text-[11px] font-medium tracking-[0.2em] text-bg-primary uppercase transition-opacity duration-300 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-maroon-primary"
               >
-                {venue.actions.directions}
+                {venue.actions.directions} →
               </button>
               <button
                 type="button"

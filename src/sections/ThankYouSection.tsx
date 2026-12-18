@@ -12,18 +12,19 @@ export default function ThankYouSection() {
     >
       <div className="mx-auto flex w-full max-w-[478px] flex-col items-center text-center">
         <CinematicReveal>
-          <span aria-hidden="true" className="text-lg text-maroon-primary">
+          <span aria-hidden="true" className="text-xl text-accent-primary">
             {couple.heartSymbol}
           </span>
-          <h2 className="mt-4 font-script text-5xl text-maroon-primary">{thankYou.title}</h2>
-          <p className="mt-4 font-display text-xl italic text-text-primary">
-            {thankYou.signOff}
-          </p>
+          <h2 className="mt-3 font-display text-4xl font-medium text-text-primary">
+            {thankYou.title}
+          </h2>
+          <p className="mt-2 font-sans text-xs text-text-secondary">{thankYou.line}</p>
+          <p className="mt-4 font-script text-3xl text-maroon-primary">{thankYou.signOff}</p>
         </CinematicReveal>
 
         <HairlineDivider variant="short" className="my-8" />
 
-        <p className="font-sans text-[10px] tracking-[0.22em] text-text-muted uppercase">
+        <p className="font-sans text-[9px] tracking-[0.24em] text-text-muted uppercase">
           {thankYou.credit}
         </p>
       </div>

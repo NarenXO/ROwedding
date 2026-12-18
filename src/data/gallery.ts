@@ -1,24 +1,8 @@
-export type GalleryCategory = 'all' | 'engagement' | 'prewedding' | 'wedding';
-
-export interface GalleryCategoryOption {
-  id: GalleryCategory;
-  label: string;
-}
-
-export const GALLERY_CATEGORIES: readonly GalleryCategoryOption[] = [
-  { id: 'all', label: 'All' },
-  { id: 'engagement', label: 'Engagement' },
-  { id: 'prewedding', label: 'Pre-Wedding' },
-  { id: 'wedding', label: 'Wedding' },
-];
-
 export interface GalleryItem {
   id: string;
-  category: Exclude<GalleryCategory, 'all'>;
-  src?: string;
-  webpSrcSet?: string;
-  avifSrcSet?: string;
-  srcSet?: string;
+  src: string;
+  webpSrcSet: string;
+  avifSrcSet: string;
   sizes?: string;
   alt: string;
   width: number;
@@ -29,84 +13,47 @@ export interface GalleryItem {
 
 export const GALLERY_ITEMS: readonly GalleryItem[] = [
   {
-    id: 'eng-01',
-    category: 'engagement',
-    // TODO: add '/images/engagement/01.webp' when photo is ready
-    alt: 'Rahul and Oviya — Engagement portrait 01',
+    id: 'couple-full',
+    src: '/images/couple/couple-full.webp',
+    webpSrcSet: '/images/couple/couple-full-640w.webp 640w, /images/couple/couple-full.webp 1200w',
+    avifSrcSet: '/images/couple/couple-full-640w.avif 640w, /images/couple/couple-full.avif 1200w',
+    alt: 'Rahul R and Oviya S standing together on the steps',
     width: 900,
-    height: 1200,
-    fallbackLabel: 'Engagement 01',
+    height: 1600,
+    fallbackLabel: 'Moment 01',
   },
   {
-    id: 'eng-02',
-    category: 'engagement',
-    // TODO: add '/images/engagement/02.webp' when photo is ready
-    alt: 'Rahul and Oviya — Engagement ceremony 02',
+    id: 'couple-close',
+    src: '/images/couple/couple-close.webp',
+    webpSrcSet:
+      '/images/couple/couple-close-640w.webp 640w, /images/couple/couple-close.webp 1200w',
+    avifSrcSet:
+      '/images/couple/couple-close-640w.avif 640w, /images/couple/couple-close.avif 1200w',
+    alt: 'Close portrait of Rahul R and Oviya S',
+    width: 900,
+    height: 1050,
+    fallbackLabel: 'Moment 02',
+  },
+  {
+    id: 'couple-stairs',
+    src: '/images/couple/couple-stairs.webp',
+    webpSrcSet:
+      '/images/couple/couple-stairs-640w.webp 640w, /images/couple/couple-stairs.webp 1200w',
+    avifSrcSet:
+      '/images/couple/couple-stairs-640w.avif 640w, /images/couple/couple-stairs.avif 1200w',
+    alt: 'Stone steps framed by palm leaves and sky',
     width: 1200,
     height: 900,
-    fallbackLabel: 'Engagement 02',
+    fallbackLabel: 'Moment 03',
   },
   {
-    id: 'eng-03',
-    category: 'engagement',
-    // TODO: add '/images/engagement/03.webp' when photo is ready
-    alt: 'Rahul and Oviya — Engagement rings 03',
-    width: 960,
-    height: 1200,
-    fallbackLabel: 'Engagement 03',
-  },
-  {
-    id: 'pre-01',
-    category: 'prewedding',
-    // TODO: add '/images/prewedding/01.webp' when photo is ready
-    alt: 'Rahul and Oviya — Pre-wedding portrait 01',
+    id: 'couple-door',
+    src: '/images/couple/couple-door.webp',
+    webpSrcSet: '/images/couple/couple-door-640w.webp 640w, /images/couple/couple-door.webp 1200w',
+    avifSrcSet: '/images/couple/couple-door-640w.avif 640w, /images/couple/couple-door.avif 1200w',
+    alt: 'Textured heritage wooden door detail',
     width: 900,
     height: 1350,
-    fallbackLabel: 'Pre-Wedding 01',
-  },
-  {
-    id: 'pre-02',
-    category: 'prewedding',
-    // TODO: add '/images/prewedding/02.webp' when photo is ready
-    alt: 'Rahul and Oviya — Pre-wedding golden hour 02',
-    width: 1080,
-    height: 1080,
-    fallbackLabel: 'Pre-Wedding 02',
-  },
-  {
-    id: 'pre-03',
-    category: 'prewedding',
-    // TODO: add '/images/prewedding/03.webp' when photo is ready
-    alt: 'Rahul and Oviya — Pre-wedding candid 03',
-    width: 1200,
-    height: 960,
-    fallbackLabel: 'Pre-Wedding 03',
-  },
-  {
-    id: 'wed-01',
-    category: 'wedding',
-    // TODO: add '/images/wedding/01.webp' when photo is ready
-    alt: 'Rahul and Oviya — Wedding morning 01',
-    width: 900,
-    height: 1200,
-    fallbackLabel: 'Wedding 01',
-  },
-  {
-    id: 'wed-02',
-    category: 'wedding',
-    // TODO: add '/images/wedding/02.webp' when photo is ready
-    alt: 'Rahul and Oviya — Wedding ceremony 02',
-    width: 960,
-    height: 1200,
-    fallbackLabel: 'Wedding 02',
-  },
-  {
-    id: 'wed-03',
-    category: 'wedding',
-    // TODO: add '/images/wedding/03.webp' when photo is ready
-    alt: 'Rahul and Oviya — Wedding celebration 03',
-    width: 900,
-    height: 1200,
-    fallbackLabel: 'Wedding 03',
+    fallbackLabel: 'Moment 04',
   },
 ];

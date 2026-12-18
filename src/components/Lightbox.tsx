@@ -186,7 +186,6 @@ export default function Lightbox({
           >
             <LuxuryImage
               src={currentItem.src}
-              srcSet={currentItem.srcSet}
               webpSrcSet={currentItem.webpSrcSet}
               avifSrcSet={currentItem.avifSrcSet}
               sizes="80vw"
