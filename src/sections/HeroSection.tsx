@@ -1,5 +1,5 @@
-import { Fragment, memo, useEffect, useState } from 'react';
-import { CinematicReveal } from '@/components';
+import { Fragment, memo, useEffect, useRef, useState } from 'react';
+import { CinematicReveal, useScrubParallax } from '@/components';
 import { INVITATION_ASSETS } from '@/data/assets';
 import { SITE_CONTENT } from '@/data/content';
 
@@ -38,6 +38,11 @@ const CountdownStat = memo(function CountdownStat({
 export default function HeroSection() {
   const { couple, hero, countdown } = SITE_CONTENT;
   const [remaining, setRemaining] = useState(getTimeRemaining);
+  const archRef = useRef<HTMLImageElement | null>(null);
+  const mandapamRef = useRef<HTMLImageElement | null>(null);
+
+  useScrubParallax(archRef, { yPercent: 4 });
+  useScrubParallax(mandapamRef, { yPercent: -8 });
 
   useEffect(() => {
     const id = window.setInterval(() => {
@@ -61,13 +66,14 @@ export default function HeroSection() {
       aria-label="Wedding Hero"
       className="relative flex min-h-dvh w-full justify-center"
     >
-      <div className="relative mx-auto flex w-full max-w-[478px] flex-col items-center overflow-hidden bg-bg-primary text-center">
+      <div className="relative mx-auto flex w-full max-w-[478px] flex-col items-center overflow-hidden bg-transparent text-center">
         {/* Wood arch fills full width edge to edge with leaf garland across top */}
         <div className="relative w-full">
           <img
+            ref={archRef}
             src={INVITATION_ASSETS.templeArchFrame.src}
             alt={INVITATION_ASSETS.templeArchFrame.alt}
-            className="h-56 w-full object-cover object-top"
+            className="h-56 w-full object-cover object-top will-change-transform"
           />
           <div
             aria-hidden="true"
@@ -121,10 +127,11 @@ export default function HeroSection() {
         {/* Mandapam anchored bottom, steps fade into next screen */}
         <div className="relative mt-8 w-full flex-1">
           <img
+            ref={mandapamRef}
             src={INVITATION_ASSETS.mandapam.src}
             alt={INVITATION_ASSETS.mandapam.alt}
             loading="lazy"
-            className="h-64 w-full object-cover object-bottom"
+            className="h-64 w-full object-cover object-bottom will-change-transform"
           />
           <div
             aria-hidden="true"

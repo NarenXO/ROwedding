@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import type { ReactNode } from 'react';
+import type { ReactNode, RefObject } from 'react';
 import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -32,11 +32,11 @@ export function CinematicReveal({ children, delay = 0, className }: CinematicRev
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 16, scale: 0.99 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={CINEMATIC_VIEWPORT}
       transition={{
-        duration: 1.25,
+        duration: 1.0,
         delay,
         ease: CINEMATIC_EASE,
       }}
@@ -45,6 +45,48 @@ export function CinematicReveal({ children, delay = 0, className }: CinematicRev
       {children}
     </motion.div>
   );
+}
+
+/**
+ * Scrubbed GSAP parallax hook for art & photo layers.
+ * Automatically disabled when prefers-reduced-motion is enabled.
+ */
+export function useScrubParallax(
+  ref: RefObject<HTMLElement | null>,
+  options: { yPercent?: number; scaleFrom?: number; xPercent?: number } = {},
+) {
+  const { prefersReducedMotion } = useAnimationContext();
+  const { yPercent = 0, scaleFrom, xPercent = 0 } = options;
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || prefersReducedMotion) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        el,
+        {
+          yPercent: -yPercent,
+          xPercent: -xPercent,
+          scale: scaleFrom ?? 1,
+        },
+        {
+          yPercent,
+          xPercent,
+          scale: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 1.2,
+          },
+        },
+      );
+    }, ref);
+
+    return () => ctx.revert();
+  }, [prefersReducedMotion, ref, scaleFrom, xPercent, yPercent]);
 }
 
 interface CinematicSectionFlowProps {
@@ -56,17 +98,13 @@ interface CinematicSectionFlowProps {
   parallaxOffset?: number;
 }
 
-/**
- * Applies a subtle, scrubbed GSAP parallax drift and gentle edge opacity blend
- * so sections flow into one another without visible boundaries.
- */
 export function CinematicSectionFlow({
   id,
   ariaLabel,
   ariaLabelledBy,
   className,
   children,
-  parallaxOffset = 18,
+  parallaxOffset = 14,
 }: CinematicSectionFlowProps) {
   const { prefersReducedMotion } = useAnimationContext();
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -78,30 +116,23 @@ export function CinematicSectionFlow({
     if (!sectionEl || !innerEl || prefersReducedMotion) return;
 
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: sectionEl,
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: 0.85,
-        },
-      });
-
-      tl.fromTo(
+      gsap.fromTo(
         innerEl,
-        { y: parallaxOffset, opacity: 0.82 },
-        { y: 0, opacity: 1, duration: 0.25, ease: 'none' },
-      )
-        .to(innerEl, { y: -parallaxOffset * 0.4, opacity: 1, duration: 0.5, ease: 'none' })
-        .to(innerEl, {
-          y: -parallaxOffset,
-          opacity: 0.45,
-          duration: 0.25,
+        { y: parallaxOffset, opacity: 0.88 },
+        {
+          y: -parallaxOffset * 0.5,
+          opacity: 1,
           ease: 'none',
-        });
+          scrollTrigger: {
+            trigger: sectionEl,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 1.2,
+          },
+        },
+      );
     }, sectionRef);
 
-    // Ensure ScrollTrigger recalculates after lazy section mounts
     const refreshId = window.requestAnimationFrame(() => {
       ScrollTrigger.refresh();
     });

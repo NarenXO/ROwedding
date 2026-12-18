@@ -1,9 +1,12 @@
-import { CinematicReveal } from '@/components';
+import { useRef } from 'react';
+import { CinematicReveal, useScrubParallax } from '@/components';
 import { INVITATION_ASSETS } from '@/data/assets';
 import { SITE_CONTENT } from '@/data/content';
 
 export default function ReceptionSection() {
   const { reception, venue } = SITE_CONTENT;
+  const curtainsRef = useRef<HTMLImageElement | null>(null);
+  useScrubParallax(curtainsRef, { xPercent: 6 });
 
   return (
     <section
@@ -11,14 +14,15 @@ export default function ReceptionSection() {
       aria-labelledby="reception-heading"
       className="relative flex w-full justify-center"
     >
-      <div className="relative mx-auto flex w-full max-w-[478px] flex-col items-center overflow-hidden bg-maroon-deep px-6 pb-14 text-center text-bg-primary">
+      <div className="relative mx-auto flex w-full max-w-[478px] flex-col items-center overflow-hidden bg-transparent px-6 pb-14 text-center text-bg-primary">
         {/* Curtains & hanging lanterns overlapping title */}
         <div className="relative -mx-6 w-[calc(100%+3rem)]">
           <img
+            ref={curtainsRef}
             src={INVITATION_ASSETS.receptionCurtains.src}
             alt={INVITATION_ASSETS.receptionCurtains.alt}
             loading="lazy"
-            className="h-60 w-full object-cover object-top"
+            className="h-60 w-full object-cover object-top will-change-transform"
           />
           <div
             aria-hidden="true"

@@ -21,7 +21,7 @@ export default function PlacesToExploreSection() {
       aria-labelledby="moments-heading"
       className="relative flex w-full justify-center"
     >
-      <div className="mx-auto flex w-full max-w-[478px] flex-col items-center bg-bg-primary px-6 py-12 text-center">
+      <div className="mx-auto flex w-full max-w-[478px] flex-col items-center bg-transparent px-6 py-12 text-center">
         <CinematicReveal>
           <h2
             id="moments-heading"

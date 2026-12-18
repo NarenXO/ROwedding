@@ -1,24 +1,28 @@
-import { CinematicReveal } from '@/components';
+import { useRef } from 'react';
+import { CinematicReveal, useScrubParallax } from '@/components';
 import { INVITATION_ASSETS } from '@/data/assets';
 import { SITE_CONTENT } from '@/data/content';
 
 export default function GuestGuideSection() {
   const { guestGuide } = SITE_CONTENT;
+  const stairsRef = useRef<HTMLImageElement | null>(null);
+  useScrubParallax(stairsRef, { scaleFrom: 1.06 });
 
   return (
     <section
       id="guest-guide"
       aria-labelledby="guest-guide-heading"
-      className="relative flex w-full justify-center"
+      className="relative -mt-[12vh] flex w-full justify-center"
     >
-      <div className="mx-auto flex w-full max-w-[478px] flex-col items-center overflow-hidden bg-bg-primary pb-14 text-center">
+      <div className="mx-auto flex w-full max-w-[478px] flex-col items-center overflow-hidden bg-transparent pb-14 text-center">
         {/* couple-stairs hero image */}
         <div className="relative w-full">
           <img
+            ref={stairsRef}
             src={INVITATION_ASSETS.coupleStairs.src}
             alt={INVITATION_ASSETS.coupleStairs.alt}
             loading="lazy"
-            className="h-56 w-full object-cover"
+            className="h-56 w-full object-cover will-change-transform"
           />
           <div
             aria-hidden="true"

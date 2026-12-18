@@ -1,17 +1,20 @@
-import { CinematicReveal, HairlineDivider } from '@/components';
+import { useRef } from 'react';
+import { CinematicReveal, HairlineDivider, useScrubParallax } from '@/components';
 import { INVITATION_ASSETS } from '@/data/assets';
 import { SITE_CONTENT } from '@/data/content';
 
 export default function FamiliesSection() {
   const { couple, families } = SITE_CONTENT;
+  const rangoliRef = useRef<HTMLImageElement | null>(null);
+  useScrubParallax(rangoliRef, { yPercent: -5 });
 
   return (
     <section
       id="families"
       aria-labelledby="families-heading"
-      className="relative flex w-full justify-center"
+      className="relative -mt-[12vh] flex w-full justify-center"
     >
-      <div className="relative mx-auto flex w-full max-w-[478px] flex-col items-center overflow-hidden bg-bg-primary px-8 pt-14 pb-6 text-center">
+      <div className="relative mx-auto flex w-full max-w-[478px] flex-col items-center overflow-hidden bg-transparent px-8 pt-16 pb-6 text-center">
         {/* Thin gold garland strips on both sides */}
         <div
           aria-hidden="true"
@@ -80,10 +83,11 @@ export default function FamiliesSection() {
         {/* Rangoli across the bottom */}
         <div className="relative mt-8 w-full">
           <img
+            ref={rangoliRef}
             src={INVITATION_ASSETS.rangoli.src}
             alt={INVITATION_ASSETS.rangoli.alt}
             loading="lazy"
-            className="mx-auto h-36 w-full object-cover object-center"
+            className="mx-auto h-36 w-full object-cover object-center will-change-transform"
           />
           <div
             aria-hidden="true"

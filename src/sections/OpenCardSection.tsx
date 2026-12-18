@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { CINEMATIC_EASE, CinematicReveal } from '@/components';
+import { CINEMATIC_EASE, CinematicReveal, useScrubParallax } from '@/components';
 import { INVITATION_ASSETS } from '@/data/assets';
 import { SITE_CONTENT } from '@/data/content';
 import { useAnimationContext } from '@/providers';
@@ -8,21 +8,24 @@ import { useAnimationContext } from '@/providers';
 export default function OpenCardSection() {
   const { prefersReducedMotion } = useAnimationContext();
   const [isOpened, setIsOpened] = useState(false);
+  const photoRef = useRef<HTMLImageElement | null>(null);
+  useScrubParallax(photoRef, { scaleFrom: 1.06 });
   const { openCard } = SITE_CONTENT;
 
   return (
     <section
       id="open-card"
       aria-label="Open Couple Card"
-      className="relative flex min-h-[88dvh] w-full justify-center"
+      className="relative -mt-[12vh] flex min-h-[88dvh] w-full justify-center"
     >
-      <div className="relative mx-auto flex w-full max-w-[478px] flex-col items-center justify-between overflow-hidden bg-bg-surface py-14">
+      <div className="relative mx-auto flex w-full max-w-[478px] flex-col items-center justify-between overflow-hidden bg-transparent py-14">
         {/* Full-bleed couple-full photo + warm maroon 18% tint + vignette */}
         <img
+          ref={photoRef}
           src={INVITATION_ASSETS.coupleFull.src}
           alt={INVITATION_ASSETS.coupleFull.alt}
           loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover will-change-transform"
         />
         <div
           aria-hidden="true"

@@ -5,6 +5,7 @@ export {
   CINEMATIC_VIEWPORT,
   CinematicReveal,
   CinematicSectionFlow,
+  useScrubParallax,
 } from './CinematicSection';
 export { HairlineDivider } from './HairlineDivider';
 export type { HairlineDividerProps, HairlineDividerVariant } from './HairlineDivider';

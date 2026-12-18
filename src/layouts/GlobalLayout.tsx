@@ -8,7 +8,7 @@ export interface GlobalLayoutProps {
 
 export function GlobalLayout({ children, loadingScreen }: GlobalLayoutProps) {
   return (
-    <div className="relative min-h-dvh w-full bg-bg-primary text-text-primary antialiased">
+    <div className="relative min-h-dvh w-full bg-transparent text-text-primary antialiased">
       <AmbientBackground />
       <ScrollProgressHairline />
       <header className="relative" style={{ zIndex: 'var(--z-header)' }}>
