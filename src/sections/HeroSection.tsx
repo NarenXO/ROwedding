@@ -132,7 +132,7 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: dur(1.2), delay: d(1.35), ease: CINEMATIC_EASE }}
-            className="text-[clamp(3rem,12vw,5.5rem)] leading-[1.02] tracking-[0.06em]"
+            className="text-[clamp(2.65rem,11vw,5.5rem)] leading-[1.02] tracking-[0.06em]"
           >
             {couple.groomShort}
           </motion.span>
@@ -151,7 +151,7 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: dur(1.2), delay: d(2.45), ease: CINEMATIC_EASE }}
-            className="text-[clamp(3rem,12vw,5.5rem)] leading-[1.02] tracking-[0.06em]"
+            className="text-[clamp(2.65rem,11vw,5.5rem)] leading-[1.02] tracking-[0.06em]"
           >
             {couple.brideShort}
           </motion.span>
