@@ -1,3 +1,5 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { QRCodeSVG } from 'qrcode.react';
 import {
   CinematicReveal,
   CinematicSectionFlow,
@@ -5,7 +7,84 @@ import {
   LuxuryButton,
 } from '@/components';
 
+const VENUE_MAPS_URL =
+  'https://www.google.com/maps/search/?api=1&query=Sam+Mahal,+Ambattur,+Chennai';
+const VENUE_EMBED_URL = 'https://www.google.com/maps?q=Sam+Mahal+Ambattur+Chennai&output=embed';
+
+const buildGoogleCalendarUrl = (): string => {
+  const params = new URLSearchParams({
+    action: 'TEMPLATE',
+    text: 'Rahul R & Oviya S — Wedding',
+    dates: '20270218T043000Z/20270218T063000Z',
+    location: 'Sam Mahal, Ambattur, Chennai',
+    details: 'Together with our families, we warmly invite you to celebrate our wedding.',
+  });
+
+  return `https://calendar.google.com/calendar/render?${params.toString()}`;
+};
+
 export default function VenueSection() {
+  const [shareMessage, setShareMessage] = useState<string | null>(null);
+  const messageTimeoutRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (messageTimeoutRef.current !== null) {
+        window.clearTimeout(messageTimeoutRef.current);
+      }
+    };
+  }, []);
+
+  const showShareFeedback = useCallback((message: string) => {
+    setShareMessage(message);
+    if (messageTimeoutRef.current !== null) {
+      window.clearTimeout(messageTimeoutRef.current);
+    }
+    messageTimeoutRef.current = window.setTimeout(() => {
+      setShareMessage(null);
+    }, 3200);
+  }, []);
+
+  const handleGetDirections = useCallback(() => {
+    window.open(VENUE_MAPS_URL, '_blank', 'noopener,noreferrer');
+  }, []);
+
+  const handleAddToCalendar = useCallback(() => {
+    window.open(buildGoogleCalendarUrl(), '_blank', 'noopener,noreferrer');
+  }, []);
+
+  const handleShareInvitation = useCallback(async () => {
+    const shareUrl = window.location.href;
+    const shareData: ShareData = {
+      title: 'Rahul R & Oviya S — Wedding Invitation',
+      text: 'Join us in celebrating the wedding of Rahul R & Oviya S on 18 February 2027 at Sam Mahal, Ambattur, Chennai.',
+      url: shareUrl,
+    };
+
+    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+      try {
+        await navigator.share(shareData);
+        return;
+      } catch (error) {
+        if (error instanceof DOMException && error.name === 'AbortError') {
+          return;
+        }
+      }
+    }
+
+    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        showShareFeedback('Invitation link copied to clipboard.');
+        return;
+      } catch {
+        // Fall through to gentle fallback message
+      }
+    }
+
+    showShareFeedback('Copy this page link from your browser address bar to share.');
+  }, [showShareFeedback]);
+
   return (
     <CinematicSectionFlow
       id="venue"
@@ -67,37 +146,59 @@ export default function VenueSection() {
           delay={0.2}
           className="mt-12 flex w-full flex-col items-center justify-center gap-4 sm:mt-14 sm:flex-row sm:flex-wrap sm:gap-5"
         >
-          <LuxuryButton label="Get Directions" fullWidthOnMobile />
-          <LuxuryButton label="Add to Calendar" fullWidthOnMobile />
-          <LuxuryButton label="Share Invitation" fullWidthOnMobile />
+          <LuxuryButton label="Get Directions" onClick={handleGetDirections} fullWidthOnMobile />
+          <LuxuryButton label="Add to Calendar" onClick={handleAddToCalendar} fullWidthOnMobile />
+          <LuxuryButton
+            label="Share Invitation"
+            onClick={handleShareInvitation}
+            fullWidthOnMobile
+          />
         </CinematicReveal>
 
-        {/* 3. Interactive Map Placeholder */}
-        <CinematicReveal delay={0.24} className="mt-16 w-full sm:mt-20">
+        {/* Clipboard / Share Confirmation */}
+        <div role="status" aria-live="polite" className="mt-4 min-h-5">
+          {shareMessage && (
+            <p className="font-sans text-[11px] font-light tracking-[0.18em] text-accent-hover">
+              {shareMessage}
+            </p>
+          )}
+        </div>
+
+        {/* 3. Embedded Google Map */}
+        <CinematicReveal delay={0.24} className="mt-12 w-full sm:mt-16">
           <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-accent-primary/25 bg-bg-elevated p-2.5 shadow-[var(--shadow-medium)] sm:aspect-[16/9] sm:p-3">
-            <div className="flex h-full w-full flex-col items-center justify-center rounded-lg border border-accent-primary/15 bg-bg-surface/60 px-6 text-center shadow-[var(--shadow-inner)]">
-              <p className="font-display text-xl font-normal tracking-[0.08em] text-text-primary sm:text-2xl">
-                Interactive Map
-              </p>
-              <p className="mt-3 font-sans text-xs font-light tracking-[0.18em] text-text-muted uppercase sm:text-[13px]">
-                Google Maps will be connected later.
-              </p>
-            </div>
+            <iframe
+              title="Google Map showing Sam Mahal, Ambattur, Chennai"
+              src={VENUE_EMBED_URL}
+              loading="lazy"
+              allowFullScreen
+              referrerPolicy="no-referrer-when-downgrade"
+              className="h-full w-full rounded-lg border border-accent-primary/15 bg-bg-surface"
+            />
           </div>
         </CinematicReveal>
 
-        {/* 4. Premium QR Placeholder */}
+        {/* 4. Venue Directions QR Code */}
         <CinematicReveal delay={0.28} className="mt-16 flex flex-col items-center sm:mt-20">
           <div
-            aria-label="QR code placeholder"
-            className="relative flex h-36 w-36 items-center justify-center rounded-xl border border-accent-primary/25 bg-bg-elevated p-2.5 shadow-[var(--shadow-soft)] sm:h-40 sm:w-40"
+            aria-label="QR code to open Sam Mahal, Ambattur, Chennai on Google Maps"
+            className="relative flex h-36 w-36 items-center justify-center rounded-xl border border-accent-primary/25 bg-bg-elevated p-3 shadow-[var(--shadow-soft)] sm:h-40 sm:w-40"
           >
-            <div className="flex h-full w-full items-center justify-center rounded-lg border border-accent-primary/15 bg-bg-surface/50 shadow-[var(--shadow-inner)]">
-              <span className="font-sans text-[10px] font-light tracking-[0.28em] text-text-muted uppercase">
-                QR Code
-              </span>
+            <div className="flex h-full w-full items-center justify-center rounded-lg border border-accent-primary/15 bg-bg-surface/50 p-2.5 shadow-[var(--shadow-inner)]">
+              <QRCodeSVG
+                value={VENUE_MAPS_URL}
+                size={112}
+                bgColor="transparent"
+                fgColor="#F4EFE6"
+                level="M"
+                title="Scan for Google Maps directions to Sam Mahal, Ambattur, Chennai"
+                className="h-full w-full"
+              />
             </div>
           </div>
+          <p className="mt-4 font-sans text-[10px] font-light tracking-[0.26em] text-text-muted uppercase">
+            Scan for Directions
+          </p>
         </CinematicReveal>
       </div>
     </CinematicSectionFlow>
