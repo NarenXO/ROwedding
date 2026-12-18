@@ -1,46 +1,35 @@
-import { CinematicReveal, CinematicSectionFlow, HairlineDivider } from '@/components';
+import {
+  CinematicReveal,
+  CinematicSectionFlow,
+  HairlineDivider,
+  LuxuryImage,
+} from '@/components';
+import type { LuxuryImageProps } from '@/components';
 
-interface PortraitPlaceholder {
+interface StoryPhoto extends LuxuryImageProps {
   id: string;
-  label: string;
-  src?: string;
-  alt?: string;
 }
 
-const PORTRAIT_PLACEHOLDERS: readonly PortraitPlaceholder[] = [
-  { id: '01', label: 'Photo Placeholder 01' },
-  { id: '02', label: 'Photo Placeholder 02' },
-  { id: '03', label: 'Photo Placeholder 03' },
+const STORY_PHOTOS: readonly StoryPhoto[] = [
+  {
+    id: '01',
+    alt: 'Rahul and Oviya — Portrait 01',
+    fallbackLabel: 'Photo Placeholder 01',
+    priority: false,
+  },
+  {
+    id: '02',
+    alt: 'Rahul and Oviya — Portrait 02',
+    fallbackLabel: 'Photo Placeholder 02',
+    priority: false,
+  },
+  {
+    id: '03',
+    alt: 'Rahul and Oviya — Portrait 03',
+    fallbackLabel: 'Photo Placeholder 03',
+    priority: false,
+  },
 ];
-
-interface FramedPortraitProps {
-  item: PortraitPlaceholder;
-  delay: number;
-}
-
-function FramedPortrait({ item, delay }: FramedPortraitProps) {
-  return (
-    <CinematicReveal delay={delay} className="w-full">
-      <figure className="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-accent-primary/25 bg-bg-elevated p-2.5 shadow-[var(--shadow-medium)] sm:p-3">
-        <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-lg border border-accent-primary/15 bg-bg-surface/60 shadow-[var(--shadow-inner)]">
-          {item.src ? (
-            <img
-              src={item.src}
-              alt={item.alt ?? item.label}
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full object-cover"
-            />
-          ) : (
-            <span className="px-4 text-center font-sans text-[11px] font-light tracking-[0.26em] text-text-muted uppercase">
-              {item.label}
-            </span>
-          )}
-        </div>
-      </figure>
-    </CinematicReveal>
-  );
-}
 
 export default function CoupleStorySection() {
   return (
@@ -89,10 +78,27 @@ export default function CoupleStorySection() {
           <HairlineDivider variant="medium" />
         </CinematicReveal>
 
-        {/* Three Portrait Placeholders — Editorial Magazine Rhythm */}
-        <div className="grid w-full grid-cols-1 gap-8 sm:grid-cols-3 sm:gap-7 md:gap-9">
-          {PORTRAIT_PLACEHOLDERS.map((item, index) => (
-            <FramedPortrait key={item.id} item={item} delay={0.08 * index} />
+        {/* Three Portrait Frames — Mobile: 1 col | Tablet: 2 + 1 | Desktop: 3 in a row */}
+        <div className="grid w-full grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-7 lg:grid-cols-3 lg:gap-9">
+          {STORY_PHOTOS.map((photo, index) => (
+            <CinematicReveal
+              key={photo.id}
+              delay={0.08 * index}
+              className={
+                index === 2
+                  ? 'w-full sm:col-span-2 sm:mx-auto sm:w-[calc(50%-0.875rem)] lg:col-span-1 lg:w-full'
+                  : 'w-full'
+              }
+            >
+              <LuxuryImage
+                src={photo.src}
+                alt={photo.alt}
+                caption={photo.caption}
+                priority={photo.priority}
+                className={photo.className}
+                fallbackLabel={photo.fallbackLabel}
+              />
+            </CinematicReveal>
           ))}
         </div>
       </div>

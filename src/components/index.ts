@@ -11,5 +11,7 @@ export { LoadingScreen } from './LoadingScreen';
 export type { LoadingScreenProps } from './LoadingScreen';
 export { LuxuryButton } from './LuxuryButton';
 export type { LuxuryButtonProps } from './LuxuryButton';
+export { LuxuryImage } from './LuxuryImage';
+export type { LuxuryImageProps } from './LuxuryImage';
 export { SectionPlaceholder } from './SectionPlaceholder';
 export type { SectionPlaceholderProps } from './SectionPlaceholder';
