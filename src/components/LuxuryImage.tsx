@@ -8,6 +8,7 @@ export interface LuxuryImageProps {
   priority?: boolean;
   className?: string;
   fallbackLabel?: string;
+  aspectRatio?: string;
 }
 
 /**
@@ -21,6 +22,7 @@ export function LuxuryImage({
   priority = false,
   className = '',
   fallbackLabel,
+  aspectRatio = '3 / 4',
 }: LuxuryImageProps) {
   const { prefersReducedMotion } = useAnimationContext();
   const [isLoaded, setIsLoaded] = useState(false);
@@ -35,7 +37,10 @@ export function LuxuryImage({
 
   return (
     <figure className={`w-full ${className}`}>
-      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-accent-primary/25 bg-bg-elevated p-2.5 shadow-[var(--shadow-medium)] sm:p-3">
+      <div
+        style={{ aspectRatio }}
+        className="relative w-full overflow-hidden rounded-xl border border-accent-primary/25 bg-bg-elevated p-2.5 shadow-[var(--shadow-medium)] sm:p-3"
+      >
         <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-lg border border-accent-primary/15 bg-bg-surface/60 shadow-[var(--shadow-inner)]">
           {showImage ? (
             <img
