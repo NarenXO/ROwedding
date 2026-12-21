@@ -83,20 +83,20 @@ export default function OpenCardSection() {
                 transition={{ duration: duration + 0.2, ease: CINEMATIC_EASE }}
                 className="grid w-full max-w-[780px] overflow-hidden border border-accent-primary/60 bg-[#FFFCF5] shadow-[0_26px_64px_rgba(74,18,29,0.22)] md:grid-cols-[0.82fr_1.18fr]"
               >
-                <div className="relative min-h-[230px] overflow-hidden md:min-h-full">
+                <div className="relative flex min-h-[230px] items-center justify-center overflow-hidden bg-[#3A1019] px-8 py-12 md:min-h-full">
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-3 border border-[#C7AA73]/65 sm:inset-4"
+                  />
                   <img
-                    src={INVITATION_ASSETS.coupleClose.src}
-                    alt={INVITATION_ASSETS.coupleClose.alt}
+                    src={INVITATION_ASSETS.monogram.src}
+                    alt={INVITATION_ASSETS.monogram.alt}
                     loading="lazy"
                     decoding="async"
-                    className="absolute inset-0 h-full w-full object-cover object-[50%_30%]"
+                    className="relative z-10 w-full max-w-[260px] object-contain"
                   />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-[#3D161E]/50 via-transparent to-transparent md:bg-gradient-to-r"
-                  />
-                  <span className="absolute right-4 bottom-4 left-4 font-display text-2xl italic tracking-[0.04em] text-white drop-shadow">
-                    {openCard.eyebrow}
+                  <span aria-hidden="true" className="absolute bottom-7 text-xs text-[#D2B77E]">
+                    ❖
                   </span>
                 </div>
 

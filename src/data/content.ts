@@ -275,21 +275,14 @@ export const SITE_CONTENT = {
     ] satisfies readonly VenueDetails[],
   },
 
-  audio: {
-    // TODO: place invitation.mp3 in public/audio/ and set src to '/audio/invitation.mp3'
-    src: null as string | null,
-    defaultVolume: 0.6,
-    loop: true,
-  },
-
   seo: {
     title: 'Rahul R & Oviya S — Wedding Invitation',
     description:
       'Together with their families, Rahul R and Oviya S warmly invite you to celebrate their wedding on 18 February 2027 at Sam Mahal, Ambattur, Chennai.',
     canonicalUrl: 'https://rowedding.vercel.app',
     ogImage: '/og-image.jpg',
-    ogImageAlt: 'Rahul R & Oviya S — Wedding Invitation, 18 February 2027',
-    themeColor: '#0E0E10',
+    ogImageAlt: 'Traditional South Indian temple arch and wedding invitation details',
+    themeColor: '#38111B',
   },
 
   notFound: {

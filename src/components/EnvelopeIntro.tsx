@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { useAnimationContext, useAudio, useSmoothScroll } from '@/providers';
+import { useAnimationContext, useSmoothScroll } from '@/providers';
 
 const SESSION_KEY = 'ro-wedding-envelope-opened';
 
@@ -13,18 +13,6 @@ const LAYER_URLS = [
   '/images/envelope/bottom.png',
   '/images/envelope/seal.png',
   '/images/envelope/card.png',
-] as const;
-
-const FLOWER_PETALS = [
-  { x: -1, y: -0.5, rotation: -55 },
-  { x: -0.72, y: -1, rotation: -28 },
-  { x: -0.2, y: -1, rotation: 18 },
-  { x: 0.42, y: -0.9, rotation: 45 },
-  { x: 1, y: -0.42, rotation: 78 },
-  { x: 0.9, y: 0.28, rotation: 118 },
-  { x: 0.4, y: 0.92, rotation: 155 },
-  { x: -0.32, y: 1, rotation: 204 },
-  { x: -0.92, y: 0.45, rotation: 246 },
 ] as const;
 
 const hasOpenedInSession = (): boolean => {
@@ -52,7 +40,6 @@ export interface EnvelopeIntroProps {
 export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
   const { prefersReducedMotion } = useAnimationContext();
   const { stop, start } = useSmoothScroll();
-  const { play } = useAudio();
 
   const [isVisible, setIsVisible] = useState(() => !hasOpenedInSession());
   const [isAnimating, setIsAnimating] = useState(false);
@@ -68,12 +55,7 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
   const rightRef = useRef<HTMLImageElement | null>(null);
   const bottomRef = useRef<HTMLImageElement | null>(null);
   const sealRef = useRef<HTMLImageElement | null>(null);
-  const sealMonogramRef = useRef<SVGSVGElement | null>(null);
   const cardRef = useRef<HTMLImageElement | null>(null);
-  const warmLightRef = useRef<HTMLDivElement | null>(null);
-  const goldShimmerRef = useRef<HTMLDivElement | null>(null);
-  const flowerRef = useRef<SVGSVGElement | null>(null);
-  const petalRefs = useRef<Array<HTMLSpanElement | null>>([]);
   const hintRef = useRef<HTMLParagraphElement | null>(null);
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
 
@@ -102,7 +84,6 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
 
   const handleSkip = useCallback(() => {
     timelineRef.current?.kill();
-    void play(2000);
 
     const overlay = overlayRef.current;
     if (!overlay || prefersReducedMotion) {
@@ -116,12 +97,11 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
       ease: 'power2.out',
       onComplete: finishIntro,
     });
-  }, [finishIntro, play, prefersReducedMotion]);
+  }, [finishIntro, prefersReducedMotion]);
 
   const handleOpen = useCallback(() => {
     if (isAnimating) return;
     setIsAnimating(true);
-    void play(2000);
 
     const overlay = overlayRef.current;
     const field = fieldRef.current;
@@ -132,11 +112,7 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
     const right = rightRef.current;
     const bottom = bottomRef.current;
     const seal = sealRef.current;
-    const sealMonogram = sealMonogramRef.current;
     const card = cardRef.current;
-    const warmLight = warmLightRef.current;
-    const goldShimmer = goldShimmerRef.current;
-    const flower = flowerRef.current;
     const hint = hintRef.current;
 
     if (
@@ -151,11 +127,7 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
       !right ||
       !bottom ||
       !seal ||
-      !sealMonogram ||
-      !card ||
-      !warmLight ||
-      !goldShimmer ||
-      !flower
+      !card
     ) {
       if (overlay) {
         gsap.to(overlay, {
@@ -172,23 +144,12 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
 
     const tl = gsap.timeline({ onComplete: finishIntro });
     timelineRef.current = tl;
-    const petalTravel = window.innerWidth < 640 ? 72 : 116;
 
     // Let the seal release first, then open the envelope as one held object.
     tl.to(hint, { opacity: 0, duration: 0.35, ease: 'power2.out' }, 0)
       .to(seal, { y: -10, scale: 0.94, opacity: 0, duration: 0.55, ease: 'power2.out' }, 0)
-      .to(sealMonogram, { y: -10, scale: 0.94, opacity: 0, duration: 0.55, ease: 'power2.out' }, 0)
       .to(flap, { rotateX: -168, y: -8, duration: 1.25, ease: 'power3.inOut' }, 0.38)
       .to(liner, { opacity: 1, duration: 0.65, ease: 'power2.out' }, 0.72)
-      .to(warmLight, { opacity: 0.72, duration: 1.15, ease: 'power2.out' }, 0.75)
-      .to(goldShimmer, { opacity: 0.7, duration: 0.28, ease: 'power2.out' }, 0.82)
-      .to(goldShimmer, { opacity: 0, duration: 0.95, ease: 'power2.inOut' }, 1.1)
-      .fromTo(
-        flower,
-        { opacity: 0, scale: 0.38, rotation: -18 },
-        { opacity: 0.95, scale: 1, rotation: 0, duration: 0.9, ease: 'back.out(1.7)' },
-        1.02,
-      )
       .to(left, { rotateY: -24, xPercent: -8, duration: 0.95, ease: 'power2.inOut' }, 0.92)
       .to(right, { rotateY: 24, xPercent: 8, duration: 0.95, ease: 'power2.inOut' }, 0.98)
       .to(bottom, { rotateX: 18, yPercent: 10, duration: 0.9, ease: 'power2.inOut' }, 1.02)
@@ -199,7 +160,6 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
         { yPercent: -8, scale: 1.04, opacity: 1, duration: 1.15, ease: 'power3.out' },
         1.18,
       )
-      .to(flower, { opacity: 0, scale: 0.78, duration: 0.45, ease: 'power2.in' }, 2.02)
       .to(
         card,
         {
@@ -213,26 +173,7 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
       .to(envelope, { y: '5vh', scale: 0.985, opacity: 0, duration: 0.85, ease: 'power2.in' }, 2.52)
       .to(field, { backgroundColor: '#FBF4E4', duration: 0.9, ease: 'power2.inOut' }, 2.55)
       .to(overlay, { opacity: 0, duration: 1.1, ease: 'power2.out' }, 3.15);
-
-    petalRefs.current.forEach((petal, index) => {
-      if (!petal) return;
-      const direction = FLOWER_PETALS[index];
-      tl.fromTo(
-        petal,
-        { opacity: 0, x: 0, y: 0, scale: 0.3, rotation: 0 },
-        {
-          opacity: 0.88,
-          x: direction.x * petalTravel,
-          y: direction.y * petalTravel,
-          scale: 1,
-          rotation: direction.rotation,
-          duration: 1.35,
-          ease: 'power2.out',
-        },
-        1.12 + index * 0.035,
-      ).to(petal, { opacity: 0, duration: 0.38, ease: 'power1.in' }, 2.28 + index * 0.015);
-    });
-  }, [finishIntro, isAnimating, layerError, play, prefersReducedMotion]);
+  }, [finishIntro, isAnimating, layerError, prefersReducedMotion]);
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (event.key === 'Enter' || event.key === ' ') {
@@ -252,17 +193,11 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
       <div
         ref={fieldRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[#2D1017]"
-      />
-      <img
-        src="/images/envelope/back.png"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-60"
+        className="pointer-events-none absolute inset-0 bg-[#38111B]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-20"
+        className="pointer-events-none absolute inset-0 opacity-12"
         style={{
           backgroundImage: 'url(/images/art/embroidery-pattern.svg)',
           backgroundSize: 'min(100vw, 780px) auto',
@@ -272,26 +207,7 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[#1D080E]/25"
-      />
-      <div
-        ref={goldShimmerRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 opacity-0"
-        style={{
-          background:
-            'linear-gradient(115deg, transparent 30%, rgba(223,204,163,0.32) 48%, transparent 66%)',
-        }}
-      />
-
-      <div
-        ref={warmLightRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 opacity-0"
-        style={{
-          background:
-            'linear-gradient(180deg, rgba(251,244,228,0.12), rgba(216,194,151,0.18) 48%, transparent 78%)',
-        }}
+        className="pointer-events-none absolute inset-0 bg-[#1D080E]/20"
       />
       <div
         aria-hidden="true"
@@ -382,99 +298,9 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
               alt=""
               className="envelope-layer pointer-events-none absolute inset-0 z-[60] h-full w-full will-change-transform"
             />
-            <svg
-              ref={sealMonogramRef}
-              aria-hidden="true"
-              viewBox="0 0 100 100"
-              className="pointer-events-none absolute top-1/2 left-1/2 z-[70] h-[17%] w-[17%] -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_2px_2px_rgba(48,27,6,0.55)]"
-            >
-              <defs>
-                <radialGradient id="seal-face" cx="38%" cy="30%" r="70%">
-                  <stop offset="0%" stopColor="#E7D2A0" />
-                  <stop offset="58%" stopColor="#B99A66" />
-                  <stop offset="100%" stopColor="#80623B" />
-                </radialGradient>
-              </defs>
-              <circle
-                cx="50"
-                cy="50"
-                r="48"
-                fill="url(#seal-face)"
-                stroke="#E8D8B3"
-                strokeWidth="1.5"
-              />
-              <circle
-                cx="50"
-                cy="50"
-                r="39"
-                fill="none"
-                stroke="#5A3E0C"
-                strokeOpacity=".38"
-              />
-              <text
-                x="50"
-                y="39"
-                textAnchor="middle"
-                fill="#3B2406"
-                fontFamily="Cormorant Garamond, Georgia, serif"
-                fontSize="23"
-              >
-                R
-              </text>
-              <text
-                x="50"
-                y="56"
-                textAnchor="middle"
-                fill="#3B2406"
-                fontFamily="Cormorant Garamond, Georgia, serif"
-                fontSize="15"
-              >
-                &amp;
-              </text>
-              <text
-                x="50"
-                y="77"
-                textAnchor="middle"
-                fill="#3B2406"
-                fontFamily="Cormorant Garamond, Georgia, serif"
-                fontSize="23"
-              >
-                O
-              </text>
-            </svg>
           </div>
         </div>
       )}
-
-      <svg
-        ref={flowerRef}
-        aria-hidden="true"
-        viewBox="0 0 120 120"
-        className="pointer-events-none absolute top-1/2 left-1/2 z-40 h-[clamp(76px,18vw,138px)] w-[clamp(76px,18vw,138px)] -translate-x-1/2 -translate-y-1/2 opacity-0 drop-shadow-[0_4px_12px_rgba(112,38,47,0.42)]"
-      >
-        <g transform="translate(60 60)" fill="#A85F62" stroke="#C7AA73" strokeWidth="1.25">
-          <path d="M0-10C-22-19-28-39-15-50C-2-54 8-34 0-10Z" />
-          <path d="M0-10C-22-19-28-39-15-50C-2-54 8-34 0-10Z" transform="rotate(45)" />
-          <path d="M0-10C-22-19-28-39-15-50C-2-54 8-34 0-10Z" transform="rotate(90)" />
-          <path d="M0-10C-22-19-28-39-15-50C-2-54 8-34 0-10Z" transform="rotate(135)" />
-          <path d="M0-10C-22-19-28-39-15-50C-2-54 8-34 0-10Z" transform="rotate(180)" />
-          <path d="M0-10C-22-19-28-39-15-50C-2-54 8-34 0-10Z" transform="rotate(225)" />
-          <path d="M0-10C-22-19-28-39-15-50C-2-54 8-34 0-10Z" transform="rotate(270)" />
-          <path d="M0-10C-22-19-28-39-15-50C-2-54 8-34 0-10Z" transform="rotate(315)" />
-          <circle r="11" fill="#B99A66" />
-          <circle r="5" fill="#E8D8B3" stroke="none" />
-        </g>
-      </svg>
-      {FLOWER_PETALS.map((_, index) => (
-        <span
-          key={index}
-          ref={(element) => {
-            petalRefs.current[index] = element;
-          }}
-          aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-1/2 z-40 h-5 w-3 -translate-x-1/2 -translate-y-1/2 rounded-[85%_12%_82%_16%] border border-[#D8C297]/75 bg-[#A85F62] opacity-0 shadow-[0_2px_6px_rgba(51,11,22,0.28)]"
-        />
-      ))}
 
       <p
         ref={hintRef}

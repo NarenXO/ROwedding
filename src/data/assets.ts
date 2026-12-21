@@ -1,30 +1,16 @@
 export const INVITATION_ASSETS = {
   templeArchFrame: {
     src: '/images/illustrations/arch.webp',
-    webpSrcSet: '/images/illustrations/arch-640w.webp 640w, /images/illustrations/arch.webp 1200w',
-    avifSrcSet: '/images/illustrations/arch-640w.avif 640w, /images/illustrations/arch.avif 1200w',
-    alt: 'Carved wooden temple arch frame with mango-leaf garland',
+    webpSrcSet: '/images/illustrations/arch-640w.webp 640w, /images/illustrations/arch.webp 756w',
+    avifSrcSet: '/images/illustrations/arch-640w.avif 640w, /images/illustrations/arch.avif 756w',
+    alt: 'Ornately carved South Indian temple arch with an empty central opening',
     label: 'Temple Arch Frame',
   },
 
-  mandapam: {
-    src: '/images/illustrations/mandapam.webp',
-    webpSrcSet:
-      '/images/illustrations/mandapam-640w.webp 640w, /images/illustrations/mandapam.webp 1200w',
-    avifSrcSet:
-      '/images/illustrations/mandapam-640w.avif 640w, /images/illustrations/mandapam.avif 1200w',
-    alt: 'Traditional South Indian wedding mandapam illustration',
-    label: 'Mandapam Illustration',
-  },
-
-  coupleClose: {
-    src: '/images/couple/couple-close.webp',
-    webpSrcSet:
-      '/images/couple/couple-close-640w.webp 640w, /images/couple/couple-close.webp 1200w',
-    avifSrcSet:
-      '/images/couple/couple-close-640w.avif 640w, /images/couple/couple-close.avif 1200w',
-    alt: 'Close portrait of Rahul R and Oviya S',
-    label: 'Close Portrait',
+  monogram: {
+    src: '/images/art/monogram-ro.webp',
+    alt: 'R and O wedding monogram',
+    label: 'R and O Monogram',
   },
 
   rangoli: {

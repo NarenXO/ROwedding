@@ -2,14 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { CINEMATIC_EASE } from '@/components';
 import { SITE_CONTENT } from '@/data/content';
-import { useAnimationContext, useAudio, useSmoothScroll } from '@/providers';
+import { useAnimationContext, useSmoothScroll } from '@/providers';
 
 const smoothEaseOutQuart = (t: number): number => 1 - Math.pow(1 - t, 3.6);
 
 export default function GateScreen() {
   const { prefersReducedMotion } = useAnimationContext();
   const { stop, start, scrollTo } = useSmoothScroll();
-  const { play } = useAudio();
 
   const [hasOpened, setHasOpened] = useState(false);
   const [isTransitioning, setIsTransitioning] = useState(false);
@@ -27,7 +26,6 @@ export default function GateScreen() {
     setIsTransitioning(true);
     setHasOpened(true);
 
-    void play(2000);
     start();
 
     if (prefersReducedMotion) {

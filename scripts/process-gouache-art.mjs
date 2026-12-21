@@ -9,9 +9,7 @@ await mkdir('docs', { recursive: true });
 const BRAIN = 'C:/Users/oviya/.gemini/antigravity/brain/88375576-63e6-4c2e-a748-d7ffa12769ad';
 
 const sources = [
-  { name: 'couple-window', src: `${BRAIN}/tamil_couple_temple_window_final_1797596674591.jpg` },
   { name: 'gopuram', src: `${BRAIN}/tamil_temple_gopuram_1797596620987.jpg` },
-  { name: 'mandapam', src: `${BRAIN}/south_indian_mandapam_flat_1797596647749.jpg` },
   { name: 'palms', src: `${BRAIN}/south_indian_palm_cluster_1797596622593.jpg` },
   { name: 'leaves', src: `${BRAIN}/banana_leaf_jasmine_1797596639936.jpg` },
   { name: 'lamp-kolam', src: `${BRAIN}/kuthuvilakku_gouache_1797596640240.jpg` },
@@ -66,9 +64,7 @@ for (const name of ['flourish-1', 'flourish-2', 'monogram-ro']) {
 
 // Build contact sheet (4x3 grid on #8A2B2B brick-red paper)
 const allNames = [
-  'couple-window',
   'gopuram',
-  'mandapam',
   'palms',
   'leaves',
   'lamp-kolam',
