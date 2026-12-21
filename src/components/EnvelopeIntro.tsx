@@ -252,11 +252,7 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
       <div
         ref={fieldRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[#230D09]"
-        style={{
-          background:
-            'radial-gradient(ellipse at 50% 44%, #672B31 0%, #3E171F 45%, #210A12 100%)',
-        }}
+        className="pointer-events-none absolute inset-0 bg-[#2D1017]"
       />
       <img
         src="/images/envelope/back.png"
@@ -266,7 +262,7 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-35"
+        className="pointer-events-none absolute inset-0 opacity-20"
         style={{
           backgroundImage: 'url(/images/art/embroidery-pattern.svg)',
           backgroundSize: 'min(100vw, 780px) auto',
@@ -276,15 +272,15 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(34,8,15,0.12),rgba(26,5,11,0.36))]"
+        className="pointer-events-none absolute inset-0 bg-[#1D080E]/25"
       />
       <div
         ref={goldShimmerRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 opacity-0 mix-blend-screen"
+        className="pointer-events-none absolute inset-0 z-10 opacity-0"
         style={{
           background:
-            'radial-gradient(ellipse at 50% 46%, rgba(255,235,174,0.78), rgba(207,163,74,0.2) 28%, transparent 62%)',
+            'linear-gradient(115deg, transparent 30%, rgba(223,204,163,0.32) 48%, transparent 66%)',
         }}
       />
 
@@ -294,23 +290,28 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
         className="pointer-events-none absolute inset-0 z-10 opacity-0"
         style={{
           background:
-            'radial-gradient(60% 50% at 50% 48%, rgba(251, 244, 228, 0.85) 0%, rgba(232, 197, 71, 0.35) 48%, transparent 78%)',
+            'linear-gradient(180deg, rgba(251,244,228,0.12), rgba(216,194,151,0.18) 48%, transparent 78%)',
         }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-[8px] z-10 border border-[#E8C547]/55 shadow-[inset_0_0_0_4px_rgba(27,8,13,0.25)] sm:inset-5"
-      />
+        className="envelope-frame pointer-events-none absolute inset-[8px] z-10 sm:inset-5"
+      >
+        <span aria-hidden="true" className="envelope-frame-knot envelope-frame-knot--top-left" />
+        <span aria-hidden="true" className="envelope-frame-knot envelope-frame-knot--top-right" />
+        <span aria-hidden="true" className="envelope-frame-knot envelope-frame-knot--bottom-left" />
+        <span aria-hidden="true" className="envelope-frame-knot envelope-frame-knot--bottom-right" />
+      </div>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-[13px] z-10 border border-[#F6D98A]/25 sm:inset-[28px]"
+        className="pointer-events-none absolute inset-[13px] z-10 border border-[#D8C297]/30 sm:inset-[28px]"
       />
 
       {layerError ? (
         <button
           type="button"
           onClick={handleOpen}
-          className="absolute top-1/2 left-1/2 z-20 min-h-[44px] -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full border border-[#E8C547] px-8 py-3 font-sans text-xs tracking-[0.22em] text-[#FBF4E4] uppercase"
+          className="absolute top-1/2 left-1/2 z-20 min-h-[44px] -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full border border-[#C7AA73] px-8 py-3 font-sans text-xs tracking-[0.22em] text-[#FBF4E4] uppercase"
         >
           Tap to open invitation
         </button>
@@ -321,7 +322,7 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
           aria-label="Open invitation"
           onClick={handleOpen}
           onKeyDown={handleKeyDown}
-          className="envelope-artwork cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-6 focus-visible:outline-[#E8C547]"
+          className="envelope-artwork cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-6 focus-visible:outline-[#C7AA73]"
         >
           <div ref={envelopeRef} className="relative z-30 h-full w-full will-change-transform">
             <img
@@ -389,9 +390,9 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
             >
               <defs>
                 <radialGradient id="seal-face" cx="38%" cy="30%" r="70%">
-                  <stop offset="0%" stopColor="#F7DF9C" />
-                  <stop offset="58%" stopColor="#C9A24B" />
-                  <stop offset="100%" stopColor="#A47A28" />
+                  <stop offset="0%" stopColor="#E7D2A0" />
+                  <stop offset="58%" stopColor="#B99A66" />
+                  <stop offset="100%" stopColor="#80623B" />
                 </radialGradient>
               </defs>
               <circle
@@ -399,7 +400,7 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
                 cy="50"
                 r="48"
                 fill="url(#seal-face)"
-                stroke="#F5E4B2"
+                stroke="#E8D8B3"
                 strokeWidth="1.5"
               />
               <circle
@@ -451,7 +452,7 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
         viewBox="0 0 120 120"
         className="pointer-events-none absolute top-1/2 left-1/2 z-40 h-[clamp(76px,18vw,138px)] w-[clamp(76px,18vw,138px)] -translate-x-1/2 -translate-y-1/2 opacity-0 drop-shadow-[0_4px_12px_rgba(112,38,47,0.42)]"
       >
-        <g transform="translate(60 60)" fill="#D98D87" stroke="#E8C547" strokeWidth="1.25">
+        <g transform="translate(60 60)" fill="#A85F62" stroke="#C7AA73" strokeWidth="1.25">
           <path d="M0-10C-22-19-28-39-15-50C-2-54 8-34 0-10Z" />
           <path d="M0-10C-22-19-28-39-15-50C-2-54 8-34 0-10Z" transform="rotate(45)" />
           <path d="M0-10C-22-19-28-39-15-50C-2-54 8-34 0-10Z" transform="rotate(90)" />
@@ -460,8 +461,8 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
           <path d="M0-10C-22-19-28-39-15-50C-2-54 8-34 0-10Z" transform="rotate(225)" />
           <path d="M0-10C-22-19-28-39-15-50C-2-54 8-34 0-10Z" transform="rotate(270)" />
           <path d="M0-10C-22-19-28-39-15-50C-2-54 8-34 0-10Z" transform="rotate(315)" />
-          <circle r="11" fill="#D5A849" />
-          <circle r="5" fill="#F6D98A" stroke="none" />
+          <circle r="11" fill="#B99A66" />
+          <circle r="5" fill="#E8D8B3" stroke="none" />
         </g>
       </svg>
       {FLOWER_PETALS.map((_, index) => (
@@ -471,7 +472,7 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
             petalRefs.current[index] = element;
           }}
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-1/2 z-40 h-5 w-3 -translate-x-1/2 -translate-y-1/2 rounded-[85%_12%_82%_16%] border border-[#F5D98D]/75 bg-gradient-to-br from-[#F5D7C6] via-[#D98D87] to-[#9E4650] opacity-0 shadow-[0_2px_6px_rgba(51,11,22,0.28)]"
+          className="pointer-events-none absolute top-1/2 left-1/2 z-40 h-5 w-3 -translate-x-1/2 -translate-y-1/2 rounded-[85%_12%_82%_16%] border border-[#D8C297]/75 bg-[#A85F62] opacity-0 shadow-[0_2px_6px_rgba(51,11,22,0.28)]"
         />
       ))}
 
@@ -487,7 +488,7 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
         <button
           type="button"
           onClick={handleSkip}
-          className="fixed bottom-5 left-1/2 z-50 -translate-x-1/2 cursor-pointer px-4 py-2 font-sans text-[10px] tracking-[0.24em] text-[#FBF4E4]/70 uppercase transition-colors hover:text-[#E8C547] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E8C547]"
+          className="fixed bottom-5 left-1/2 z-50 -translate-x-1/2 cursor-pointer px-4 py-2 font-sans text-[10px] tracking-[0.24em] text-[#FBF4E4]/75 uppercase transition-colors hover:text-[#D8C297] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C7AA73]"
         >
           Skip
         </button>

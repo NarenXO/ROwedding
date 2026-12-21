@@ -14,8 +14,7 @@ function injectSeoMetadataPlugin(): Plugin {
       '@context': 'https://schema.org',
       '@type': 'Event',
       name: `${couple.groomFull} & ${couple.brideFull} — Engagement`,
-      startDate: '2027-02-17T17:00:00+05:30',
-      endDate: '2027-02-17T18:30:00+05:30',
+      startDate: '2027-02-17T18:30:00+05:30',
       eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
       eventStatus: 'https://schema.org/EventScheduled',
       location: {
@@ -36,8 +35,8 @@ function injectSeoMetadataPlugin(): Plugin {
       '@context': 'https://schema.org',
       '@type': 'Event',
       name: `${couple.groomFull} & ${couple.brideFull} — Wedding`,
-      startDate: '2027-02-18T10:00:00+05:30',
-      endDate: '2027-02-18T12:00:00+05:30',
+      startDate: '2027-02-18T09:00:00+05:30',
+      endDate: '2027-02-18T10:00:00+05:30',
       eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
       eventStatus: 'https://schema.org/EventScheduled',
       location: {
@@ -58,21 +57,21 @@ function injectSeoMetadataPlugin(): Plugin {
       '@context': 'https://schema.org',
       '@type': 'Event',
       name: `${couple.groomFull} & ${couple.brideFull} — Reception`,
-      startDate: '2027-02-21T18:00:00+05:30',
+      startDate: '2027-02-21T18:30:00+05:30',
       eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
       eventStatus: 'https://schema.org/EventScheduled',
       location: {
         '@type': 'Place',
-        name: 'Chennai',
+        name: 'Sri Rama Kalyana Mandapam',
         address: {
           '@type': 'PostalAddress',
-          addressLocality: 'Chennai',
+          addressLocality: 'Coimbatore',
           addressRegion: 'TN',
           addressCountry: 'IN',
         },
       },
       image: [ogImageUrl],
-      description: 'Reception — Time & Venue Coming Soon',
+      description: 'Reception celebration at Sri Rama Kalyana Mandapam, Coimbatore.',
     },
   ];
 

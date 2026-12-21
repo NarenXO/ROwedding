@@ -53,7 +53,7 @@ export default function ReceptionSection() {
 
         {/* Lavender date pill */}
         <CinematicReveal delay={0.08} className="mt-5">
-          <span className="inline-block rounded-full bg-[#A797AD] px-5 py-1.5 font-sans text-[11px] font-semibold tracking-[0.18em] text-[#280110] uppercase">
+          <span className="inline-block border border-[#E8D8B3]/60 bg-[#D7C49B] px-5 py-1.5 font-sans text-[11px] font-semibold tracking-[0.18em] text-[#280110] uppercase">
             {reception.dateBadge}
           </span>
         </CinematicReveal>
@@ -62,7 +62,7 @@ export default function ReceptionSection() {
         <CinematicReveal delay={0.12} className="mt-6 w-full">
           <div className="rounded-2xl border border-white/15 bg-[#530B19]/75 px-5 py-4 backdrop-blur-xs">
             <p className="font-display text-xl text-white">{reception.title}</p>
-            <p className="mt-1 font-sans text-xs tracking-[0.16em] text-[#D2BA4F] uppercase">
+            <p className="mt-1 font-sans text-sm font-semibold tracking-[0.12em] text-[#D8C297] uppercase">
               {reception.timeOnwards}
             </p>
           </div>
@@ -82,7 +82,7 @@ export default function ReceptionSection() {
           <button
             type="button"
             onClick={() => window.open(venue.mapsUrl, '_blank', 'noopener,noreferrer')}
-            className="min-h-[46px] w-full cursor-pointer rounded-full bg-[#D2BA4F] px-8 py-3 font-sans text-xs font-semibold tracking-[0.2em] text-[#280110] uppercase shadow-[var(--shadow-glow)] transition-transform duration-300 hover:scale-[1.01] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D2BA4F]"
+            className="min-h-[46px] w-full cursor-pointer border border-[#E2CF9F] bg-[#B99A66] px-8 py-3 font-sans text-xs font-semibold tracking-[0.2em] text-[#280110] uppercase shadow-[var(--shadow-glow)] transition-colors duration-300 hover:bg-[#D7C49B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D8C297]"
           >
             {reception.ctaLabel} →
           </button>

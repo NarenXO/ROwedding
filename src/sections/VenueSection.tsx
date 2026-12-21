@@ -61,11 +61,7 @@ export default function VenueSection() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-30"
-        style={{
-          backgroundImage: 'url(/images/art/embroidery-pattern.svg)',
-          backgroundSize: '240px 240px',
-        }}
+        className="pointer-events-none absolute inset-x-0 top-0 h-2 zari-rail opacity-50"
       />
       <div className="relative z-10 mx-auto w-full max-w-[1120px]">
         <CinematicReveal className="flex flex-col items-center text-center">
@@ -74,7 +70,7 @@ export default function VenueSection() {
           </p>
           <h2
             id="venues-heading"
-            className="mt-3 font-display text-[clamp(2.2rem,6vw,3.4rem)] leading-tight font-normal text-text-primary"
+            className="mt-3 font-display text-[clamp(2.2rem,6vw,3.4rem)] leading-tight font-semibold tracking-[-0.02em] text-text-primary"
           >
             Venue Details
           </h2>
@@ -92,7 +88,7 @@ export default function VenueSection() {
                   <p className="font-sans text-[9px] font-medium tracking-[0.24em] text-accent-hover uppercase">
                     Venue {String(index + 1).padStart(2, '0')}
                   </p>
-                  <h3 className="mt-1 font-display text-2xl leading-tight text-text-primary sm:text-3xl">
+                  <h3 className="mt-1 font-display text-2xl leading-tight font-semibold tracking-[-0.02em] text-text-primary sm:text-3xl">
                     {destination.name}
                   </h3>
                   <p className="mt-1 font-sans text-xs tracking-[0.1em] text-text-secondary">

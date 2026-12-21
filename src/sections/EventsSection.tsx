@@ -68,12 +68,10 @@ export default function EventsSection() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-35"
-        style={{
-          backgroundImage: 'url(/images/art/embroidery-pattern.svg)',
-          backgroundSize: '240px 240px',
-        }}
+        className="pointer-events-none absolute inset-x-0 top-0 h-2 zari-rail opacity-55"
       />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-y-10 left-2 w-2 zari-rail opacity-45 sm:left-4" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-y-10 right-2 w-2 zari-rail opacity-45 sm:right-4" />
       <div className="relative z-10 mx-auto w-full max-w-[920px]">
         <CinematicReveal className="flex flex-col items-center text-center">
           <p className="font-sans text-[10px] font-medium tracking-[0.28em] text-accent-hover uppercase">
@@ -81,7 +79,7 @@ export default function EventsSection() {
           </p>
           <h2
             id="wedding-journey-heading"
-            className="mt-3 font-display text-[clamp(2.2rem,6vw,3.5rem)] leading-tight font-normal tracking-[0.035em] text-text-primary"
+            className="mt-3 font-display text-[clamp(2.2rem,6vw,3.5rem)] leading-tight font-semibold tracking-[-0.02em] text-text-primary"
           >
             {journey.heading}
           </h2>
@@ -143,17 +141,17 @@ export default function EventsSection() {
                     </p>
                     <h3
                       id={`journey-event-${event.id}`}
-                      className={`mt-1 font-display text-3xl leading-tight transition-colors duration-500 sm:text-4xl ${
+                      className={`mt-1 font-display text-3xl leading-tight font-semibold tracking-[-0.02em] transition-colors duration-500 sm:text-4xl ${
                         isActive ? 'text-maroon-primary' : 'text-text-primary'
                       }`}
                     >
                       {event.title}
                     </h3>
-                    <p className="mt-3 font-sans text-xs font-medium tracking-[0.16em] text-text-primary uppercase">
+                    <p className="mt-3 font-sans text-sm font-semibold tracking-[0.1em] text-text-primary uppercase sm:text-base">
                       {event.date}
                     </p>
                     {event.time && (
-                      <p className="mt-1 font-sans text-xs tracking-[0.12em] text-text-secondary">
+                      <p className="mt-1 font-sans text-sm font-medium tracking-[0.06em] text-text-secondary sm:text-base">
                         {event.time}
                       </p>
                     )}

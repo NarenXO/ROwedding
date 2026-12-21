@@ -12,12 +12,7 @@ export default function ThankYouSection() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-80"
-        style={{
-          backgroundImage:
-            'linear-gradient(135deg, rgba(197,155,56,0.035) 25%, transparent 25%, transparent 50%, rgba(197,155,56,0.035) 50%, rgba(197,155,56,0.035) 75%, transparent 75%, transparent), url(/images/art/embroidery-pattern.svg)',
-          backgroundSize: '8px 8px, 210px 210px',
-        }}
+        className="pointer-events-none absolute inset-x-0 top-0 h-2 zari-rail opacity-45"
       />
       <div
         aria-hidden="true"
@@ -28,7 +23,7 @@ export default function ThankYouSection() {
           <span aria-hidden="true" className="text-xl text-accent-primary">
             {couple.heartSymbol}
           </span>
-          <h2 className="mt-3 font-display text-4xl font-medium text-text-primary">
+          <h2 className="mt-3 font-display text-4xl font-semibold tracking-[-0.02em] text-text-primary">
             {thankYou.title}
           </h2>
           <p className="mt-2 font-sans text-xs text-text-secondary">{thankYou.line}</p>

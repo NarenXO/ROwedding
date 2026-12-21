@@ -2,12 +2,7 @@
   color-scheme: light;
 
   /*
-   * Color Tokens — Sampled from reference/site & reference/envelope
-   * See docs/colour-audit.md for raw 10x10 median samples:
-   * - site_01..site_13: warm ivory/stone (#FBF4E4 / #EAE8E3), deep maroon (#4A121D),
-   *   Reception crimson (#280110 / #530B19), lavender pill (#A797AD), gold button (#D2BA4F)
-   * - env_01..env_08: burgundy body (#311316), pattern relief (#230D09),
-   *   rose-gold seal (#CB9674), warm burst (#EEBD99 / #FCD9D1)
+   * Traditional silk palette: warm ivory, deep wine, and muted zari gold.
    */
   --color-bg-primary: #fbf4e4;
   --color-bg-elevated: #fffcf5;
@@ -19,23 +14,23 @@
   --color-text-muted: #8b776e;
   --color-text-inverse: #fbf4e4;
 
-  --color-accent-primary: #c59b38;
-  --color-accent-hover: #a87e22;
-  --color-accent-muted: #d4b872;
-  --color-accent-subtle: rgba(197, 155, 56, 0.14);
+  --color-accent-primary: #9a7137;
+  --color-accent-hover: #765523;
+  --color-accent-muted: #c3a979;
+  --color-accent-subtle: rgba(154, 113, 55, 0.14);
 
   --color-maroon-primary: #7b1f18; /* Wedding GET DIRECTIONS button */
   --color-maroon-deep: #530b19; /* site_07 dark glass tile */
   --color-maroon-vignette: #280110; /* site_07 Reception crimson background */
-  --color-reception-pill: #a797ad; /* site_07 Reception lavender date pill */
+  --color-reception-pill: #d7c49b; /* Champagne silk highlight */
   --color-burgundy-envelope: #311316; /* env_01 burgundy envelope body */
   --color-burgundy-field: #230d09; /* env_01 embossed dark relief */
   --color-wax-rose: #cb9674; /* env_01 rose-gold / blush wax seal */
-  --color-gold-warm: #d2ba4f; /* site_07 Reception gold button */
+  --color-gold-warm: #b99a66; /* Muted zari gold */
 
   --color-border-subtle: rgba(74, 18, 29, 0.1);
-  --color-border-default: rgba(197, 155, 56, 0.3);
-  --color-border-accent: rgba(197, 155, 56, 0.48);
+  --color-border-default: rgba(154, 113, 55, 0.3);
+  --color-border-accent: rgba(154, 113, 55, 0.48);
 
   /* Typography Tokens */
   --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
@@ -48,7 +43,7 @@
   --shadow-soft: 0 8px 24px rgba(40, 1, 16, 0.08);
   --shadow-medium: 0 14px 36px rgba(40, 1, 16, 0.12);
   --shadow-elevated: 0 22px 48px rgba(40, 1, 16, 0.2);
-  --shadow-glow: 0 0 36px rgba(238, 189, 153, 0.35);
+  --shadow-glow: 0 0 30px rgba(203, 176, 127, 0.2);
   --shadow-inner: inset 0 1px 0 rgba(255, 255, 255, 0.75);
 
   /* Unified Z-index Scale: bg 0, art 1, content 2, ui 10 */

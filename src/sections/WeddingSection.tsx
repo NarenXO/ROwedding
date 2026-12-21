@@ -42,7 +42,7 @@ export default function WeddingSection() {
         <CinematicReveal>
           <h2
             id="wedding-heading"
-            className="font-display text-3xl font-medium text-text-primary"
+            className="font-display text-3xl font-semibold tracking-[-0.02em] text-text-primary"
           >
             {weddingSection.eyebrow}
           </h2>
@@ -71,10 +71,10 @@ export default function WeddingSection() {
                       {item.icon}
                     </span>
                     <div>
-                      <p className="font-display text-lg leading-tight font-medium text-text-primary">
+                      <p className="font-display text-lg leading-tight font-semibold text-text-primary">
                         {item.title}
                       </p>
-                      <p className="font-sans text-[10px] tracking-[0.14em] text-text-muted uppercase">
+                      <p className="mt-1 font-sans text-xs font-medium leading-relaxed tracking-[0.04em] text-text-secondary sm:text-sm">
                         {item.time}
                       </p>
                     </div>

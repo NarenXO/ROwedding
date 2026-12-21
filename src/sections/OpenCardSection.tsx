@@ -19,7 +19,7 @@ export default function OpenCardSection() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-35"
+        className="pointer-events-none absolute inset-0 opacity-25"
         style={{
           backgroundImage: 'url(/images/art/embroidery-pattern.svg)',
           backgroundSize: '240px 240px',
@@ -48,7 +48,7 @@ export default function OpenCardSection() {
                 }
                 transition={{ duration, ease: CINEMATIC_EASE }}
                 style={{ transformOrigin: 'top center', transformStyle: 'preserve-3d' }}
-                className="relative flex aspect-[3/4] w-full max-w-[330px] cursor-pointer flex-col items-center justify-center border border-accent-primary/55 bg-[#FFFCF5] px-8 text-center shadow-[0_26px_64px_rgba(74,18,29,0.2)] focus-visible:outline-2 focus-visible:outline-offset-6 focus-visible:outline-maroon-primary sm:max-w-[365px]"
+                className="relative flex aspect-[3/4] w-full max-w-[330px] cursor-pointer flex-col items-center justify-center border border-accent-primary/65 bg-[#FFFCF5] px-8 text-center shadow-[0_26px_64px_rgba(74,18,29,0.22)] focus-visible:outline-2 focus-visible:outline-offset-6 focus-visible:outline-maroon-primary sm:max-w-[365px]"
               >
                 <span
                   aria-hidden="true"
@@ -81,7 +81,7 @@ export default function OpenCardSection() {
                 }
                 animate={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
                 transition={{ duration: duration + 0.2, ease: CINEMATIC_EASE }}
-                className="grid w-full max-w-[780px] overflow-hidden border border-accent-primary/50 bg-[#FFFCF5] shadow-[0_26px_64px_rgba(74,18,29,0.2)] md:grid-cols-[0.82fr_1.18fr]"
+                className="grid w-full max-w-[780px] overflow-hidden border border-accent-primary/60 bg-[#FFFCF5] shadow-[0_26px_64px_rgba(74,18,29,0.22)] md:grid-cols-[0.82fr_1.18fr]"
               >
                 <div className="relative min-h-[230px] overflow-hidden md:min-h-full">
                   <img
@@ -110,7 +110,7 @@ export default function OpenCardSection() {
                   </p>
                   <h2
                     id="revealed-invitation-heading"
-                    className="mt-2 font-display text-3xl font-medium text-text-primary sm:text-4xl"
+                    className="mt-2 font-display text-3xl font-semibold tracking-[-0.02em] text-text-primary sm:text-4xl"
                   >
                     {invitation.heading}
                   </h2>
@@ -121,7 +121,7 @@ export default function OpenCardSection() {
                     {invitation.traditionalLines.join(' ')}
                   </p>
 
-                  <div className="mt-6 font-display text-[clamp(1.8rem,5vw,2.45rem)] leading-tight text-maroon-primary">
+                  <div className="mt-6 font-display text-[clamp(1.8rem,5vw,2.45rem)] leading-tight font-semibold text-maroon-primary">
                     <p>{couple.groomFull}</p>
                     <span className="my-1 block font-script text-2xl text-accent-hover">
                       {couple.connector}

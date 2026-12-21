@@ -83,19 +83,19 @@ export const SITE_CONTENT = {
     events: [
       {
         id: 'engagement',
-        time: '17 February · 6:30 PM',
+        time: '17 February · 6:30 PM onwards',
         title: 'Engagement',
         icon: '❖',
       },
       {
         id: 'marriage',
-        time: '18 February · 10:00 AM',
+        time: '18 February · 9:00 AM to 10:00 AM',
         title: 'Marriage',
         icon: '♡',
       },
       {
         id: 'reception',
-        time: '21 February · 6:30 PM',
+        time: '21 February · 6:30 PM onwards',
         title: 'Reception',
         icon: '✦',
       },
@@ -106,55 +106,11 @@ export const SITE_CONTENT = {
     eyebrow: 'The Reception',
     title: 'Evening Celebration',
     dateBadge: '21 / FEB',
-    timeOnwards: '6:30 PM',
+    timeOnwards: '6:30 PM onwards',
     venueLabel: 'VENUE',
     venueName: 'Sri Rama Kalyana Mandapam',
     venueAddress: 'Coimbatore',
     ctaLabel: 'Get Directions',
-  },
-
-  guestGuide: {
-    eyebrow: 'GETTING HERE',
-    title: 'Your Guest Guide',
-    subtitle: 'Everything you need for a comfortable arrival.',
-    travelTitle: 'Travel to Chennai',
-    stations: [
-      { name: 'Ambattur', distance: '10 mins' },
-      { name: 'Central', distance: '35 mins' },
-      { name: 'Airport', distance: '45 mins' },
-    ] as const,
-    trains: [
-      { from: 'CENTRAL', route: 'Suburban EMU → Ambattur' },
-      { from: 'AIRPORT', route: 'Metro → Thirumangalam + Cab' },
-    ] as const,
-    coimbatore: {
-      title: 'Travel to Coimbatore',
-      introduction: 'For guests joining us for the reception in Coimbatore.',
-      venueName: 'Sri Rama Kalyana Mandapam',
-      venueLocation: 'Coimbatore',
-      directionsUrl: 'https://maps.app.goo.gl/95FHtJkUTVFVq3BeA',
-      scheduleNote: 'Please check current train and flight schedules independently.',
-      transport: [
-        {
-          mode: 'By train',
-          details:
-            'Coimbatore Junction (CBE) is a rail arrival point for the city. Check current services and availability from your departure city.',
-        },
-        {
-          mode: 'By flight',
-          details:
-            'Coimbatore International Airport (CJB) serves the city. Confirm current routes and schedules directly with your airline.',
-        },
-        {
-          mode: 'By road',
-          details:
-            'Plan your route with live navigation and check current road and traffic conditions before travelling.',
-        },
-      ] as const,
-    },
-    helpLabel: 'Need help planning?',
-    whatsappLabel: 'Message us on WhatsApp',
-    whatsappHref: 'https://wa.me/',
   },
 
   contacts: {
@@ -202,22 +158,22 @@ export const SITE_CONTENT = {
       {
         id: 'engagement',
         title: 'Engagement',
-        date: '17 February',
-        time: '6:30 PM',
+        date: '17 February 2027',
+        time: '6:30 PM onwards',
         venueLines: ['Sam Mahal', 'Ambattur', 'Chennai'],
       },
       {
         id: 'marriage',
         title: 'Marriage',
-        date: '18 February',
-        time: '10:00 AM',
+        date: '18 February 2027',
+        time: '9:00 AM to 10:00 AM',
         venueLines: ['Sam Mahal', 'Ambattur', 'Chennai'],
       },
       {
         id: 'reception',
         title: 'Reception',
-        date: '21 February',
-        time: '6:30 PM',
+        date: '21 February 2027',
+        time: '6:30 PM onwards',
         venueLines: ['Sri Rama Kalyana Mandapam', 'Coimbatore'],
       },
     ] satisfies readonly EventDetails[],
@@ -225,8 +181,8 @@ export const SITE_CONTENT = {
 
   countdown: {
     heading: 'The Celebration Begins In',
-    targetIso: '2027-02-18T10:00:00+05:30',
-    timerAriaLabel: 'Countdown to 18 February 2027, 10:00 AM IST',
+    targetIso: '2027-02-18T09:00:00+05:30',
+    timerAriaLabel: 'Countdown to 18 February 2027, 9:00 AM IST',
     units: ['Days', 'Hours', 'Minutes', 'Seconds'] as const,
     quoteLines: ['Every moment brings us', 'closer to forever.'] as const,
   },
@@ -239,7 +195,7 @@ export const SITE_CONTENT = {
         id: 'engagement',
         title: 'Engagement',
         date: '17 February 2027',
-        time: '6:30 PM',
+        time: '6:30 PM onwards',
         venueLines: ['Sam Mahal', 'Ambattur', 'Chennai'],
         hasDividerAfter: true,
       },
@@ -247,7 +203,7 @@ export const SITE_CONTENT = {
         id: 'marriage',
         title: 'Marriage',
         date: '18 February 2027',
-        time: '10:00 AM',
+        time: '9:00 AM to 10:00 AM',
         venueLines: ['Sam Mahal', 'Ambattur', 'Chennai'],
         hasDividerAfter: true,
       },
@@ -255,7 +211,7 @@ export const SITE_CONTENT = {
         id: 'reception',
         title: 'Reception',
         date: '21 February 2027',
-        time: '6:30 PM',
+        time: '6:30 PM onwards',
         venueLines: ['Sri Rama Kalyana Mandapam', 'Coimbatore'],
         hasDividerAfter: false,
       },
@@ -269,14 +225,14 @@ export const SITE_CONTENT = {
     addressLines: ['Sam Mahal', 'Ambattur', 'Chennai'] as const,
     weddingLabel: 'Wedding',
     weddingDate: '18 February 2027',
-    weddingTime: '10:00 AM',
+    weddingTime: '9:00 AM to 10:00 AM',
     mapsUrl:
       'https://www.google.com/maps/dir/?api=1&destination=Sam+Mahal%2C+Ambattur%2C+Chennai',
     embedUrl: 'https://www.google.com/maps?q=Sam+Mahal+Ambattur+Chennai&output=embed',
     mapTitle: 'Google Map showing Sam Mahal, Ambattur, Chennai',
     calendarEvent: {
       text: 'Rahul R & Oviya S — Wedding',
-      dates: '20270218T043000Z/20270218T063000Z',
+      dates: '20270218T033000Z/20270218T043000Z',
       location: 'Sam Mahal, Ambattur, Chennai',
       details: 'Together with our families, we warmly invite you to celebrate our wedding.',
     },
@@ -303,8 +259,8 @@ export const SITE_CONTENT = {
           'https://www.google.com/maps/dir/?api=1&destination=Sam+Mahal%2C+Ambattur%2C+Chennai',
         embedUrl: 'https://www.google.com/maps?q=Sam+Mahal%2C+Ambattur%2C+Chennai&output=embed',
         events: [
-          { title: 'Engagement', date: '17 February', time: '6:30 PM' },
-          { title: 'Marriage', date: '18 February', time: '10:00 AM' },
+          { title: 'Engagement', date: '17 February 2027', time: '6:30 PM onwards' },
+          { title: 'Marriage', date: '18 February 2027', time: '9:00 AM to 10:00 AM' },
         ],
       },
       {
@@ -314,7 +270,7 @@ export const SITE_CONTENT = {
         mapsUrl: 'https://maps.app.goo.gl/95FHtJkUTVFVq3BeA',
         embedUrl:
           'https://www.google.com/maps?q=Sri+Rama+Kalyana+Mandapam%2C+Coimbatore&output=embed',
-        events: [{ title: 'Reception', date: '21 February', time: '6:30 PM' }],
+        events: [{ title: 'Reception', date: '21 February 2027', time: '6:30 PM onwards' }],
       },
     ] satisfies readonly VenueDetails[],
   },

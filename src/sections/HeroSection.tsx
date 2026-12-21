@@ -26,10 +26,10 @@ const CountdownStat = memo(function CountdownStat({
 }) {
   return (
     <div className="flex flex-col items-center px-3 sm:px-5">
-      <span className="font-display text-2xl leading-none font-medium text-text-primary tabular-nums sm:text-3xl">
+      <span className="font-display text-2xl leading-none font-semibold text-[#FFF9EE] tabular-nums sm:text-3xl">
         {String(value).padStart(2, '0')}
       </span>
-      <span className="mt-1.5 font-sans text-[9px] font-medium tracking-[0.2em] text-text-muted uppercase">
+      <span className="mt-1.5 font-sans text-[9px] font-medium tracking-[0.2em] text-[#E4D1A8] uppercase">
         {label}
       </span>
     </div>
@@ -61,91 +61,118 @@ export default function HeroSection() {
     <section
       id="hero"
       aria-label="Wedding Hero"
-      className="relative flex min-h-[100svh] w-full justify-center overflow-hidden bg-[#F7EFDE] px-5 py-12 sm:px-8 md:py-16"
+      className="relative flex min-h-[100svh] w-full flex-col items-center justify-between overflow-hidden bg-[#260E14] px-5 pt-[max(3.75rem,8svh)] pb-[max(2rem,env(safe-area-inset-bottom))] text-[#FFF9EE] sm:px-8"
     >
+      <motion.div
+        aria-hidden="true"
+        initial={prefersReducedMotion ? false : { scale: 1.07, opacity: 0.7 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ duration: prefersReducedMotion ? 0 : 1.8, ease: CINEMATIC_EASE }}
+        className="absolute inset-0"
+      >
+        <picture className="block h-full w-full">
+          <source
+            type="image/avif"
+            srcSet="/images/couple/couple-close-640w.avif 640w, /images/couple/couple-close.avif 1200w"
+            sizes="100vw"
+          />
+          <source
+            type="image/webp"
+            srcSet="/images/couple/couple-close-640w.webp 640w, /images/couple/couple-close.webp 1200w"
+            sizes="100vw"
+          />
+          <img
+            src="/images/couple/couple-close.webp"
+            width={1200}
+            height={1800}
+            alt="Rahul and Oviya together outdoors"
+            fetchPriority="high"
+            decoding="async"
+            className="h-full w-full object-cover object-[50%_38%] md:object-[50%_35%]"
+          />
+        </picture>
+      </motion.div>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(ellipse at 74% 48%, rgba(218, 187, 132, 0.18), transparent 56%)',
-        }}
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(31,8,15,0.7)_0%,rgba(36,10,16,0.15)_45%,rgba(31,8,15,0.76)_100%)]"
       />
-
-      <div className="relative mx-auto grid w-full max-w-[1080px] grid-cols-1 items-center gap-8 md:grid-cols-[0.88fr_1.12fr] md:gap-10 lg:gap-16">
-        <div className="order-1 flex flex-col items-center text-center md:items-start md:text-left">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-2 zari-rail opacity-70"
+      />
+      <div
+        aria-hidden="true"
+        className="zari-sweep pointer-events-none absolute inset-x-0 top-2 z-10 h-px bg-[#E4D1A8]/65"
+      />
+      <div className="relative z-10 flex min-h-[72svh] w-full max-w-[1120px] flex-col items-center justify-between text-center sm:min-h-[78svh]">
+        <div className="flex flex-col items-center">
           <CinematicReveal>
-            <p className="font-display text-sm leading-[1.8] italic tracking-[0.03em] text-[#5D4740] sm:text-base">
-              {hero.quoteLines.map((line, index) => (
-                <Fragment key={line}>
-                  {line}
-                  {index < hero.quoteLines.length - 1 && <br />}
-                </Fragment>
-              ))}
+            <p className="font-sans text-[10px] font-semibold tracking-[0.32em] text-[#E4D1A8] uppercase sm:text-xs">
+              {hero.quoteLines[0]}
             </p>
           </CinematicReveal>
-
           <CinematicReveal
             delay={0.08}
-            className="relative mt-6 flex flex-col items-center px-5 py-3 md:items-start md:px-0"
+            className="mt-8 flex flex-col items-center border-y border-[#E1C993]/55 px-7 py-5 sm:px-12 sm:py-7"
           >
-            <h1 className="font-display text-[clamp(2.65rem,6.4vw,5.25rem)] leading-[0.98] font-medium tracking-[0.025em] text-[#4A121D]">
-              {couple.groomFull}
+            <h1 className="flex flex-col items-center font-display leading-[0.84] tracking-[0.01em]">
+              <motion.span
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: prefersReducedMotion ? 0 : 0.9,
+                  delay: prefersReducedMotion ? 0 : 0.24,
+                  ease: CINEMATIC_EASE,
+                }}
+                className="text-[clamp(3.25rem,9vw,7.25rem)] font-semibold drop-shadow-[0_3px_16px_rgba(24,5,10,0.65)]"
+              >
+                {couple.groomFull}
+              </motion.span>
+              <motion.span
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: prefersReducedMotion ? 0 : 0.9,
+                  delay: prefersReducedMotion ? 0 : 0.4,
+                  ease: CINEMATIC_EASE,
+                }}
+                className="my-3 font-script text-[clamp(2.5rem,6vw,4.5rem)] leading-none text-[#E4D1A8] drop-shadow-[0_2px_8px_rgba(24,5,10,0.75)]"
+              >
+                {hero.scriptWord}
+              </motion.span>
+              <motion.span
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: prefersReducedMotion ? 0 : 0.9,
+                  delay: prefersReducedMotion ? 0 : 0.56,
+                  ease: CINEMATIC_EASE,
+                }}
+                className="text-[clamp(3.25rem,9vw,7.25rem)] font-semibold drop-shadow-[0_3px_16px_rgba(24,5,10,0.65)]"
+              >
+                {couple.brideFull}
+              </motion.span>
             </h1>
-            <span className="my-2 font-script text-4xl text-[#A87E22] sm:text-5xl">
-              {hero.scriptWord}
-            </span>
-            <p className="font-display text-[clamp(2.65rem,6.4vw,5.25rem)] leading-[0.98] font-medium tracking-[0.025em] text-[#4A121D]">
-              {couple.brideFull}
-            </p>
           </CinematicReveal>
         </div>
 
-        <div className="order-2 flex flex-col items-center">
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, scale: 1.025, y: 12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{
-              duration: prefersReducedMotion ? 0 : 1.25,
-              delay: prefersReducedMotion ? 0 : 0.12,
-              ease: CINEMATIC_EASE,
-            }}
-            className="relative h-[min(70svh,46rem)] w-full max-w-[430px] will-change-transform"
-          >
-            <picture className="block h-full w-full">
-              <source
-                type="image/avif"
-                srcSet="/images/illustrations/hero-temple-640w.avif 640w, /images/illustrations/hero-temple.avif 1200w"
-                sizes="(max-width: 767px) 90vw, 430px"
-              />
-              <source
-                type="image/webp"
-                srcSet="/images/illustrations/hero-temple-640w.webp 640w, /images/illustrations/hero-temple.webp 1200w"
-                sizes="(max-width: 767px) 90vw, 430px"
-              />
-              <img
-                src="/images/illustrations/hero-temple.webp"
-                width={1200}
-                height={2133}
-                alt="Carved wooden South Indian temple arch framing the wedding mandapam and stone steps"
-                fetchPriority="high"
-                decoding="async"
-                className="block h-full w-full object-contain drop-shadow-[0_20px_28px_rgba(74,18,29,0.12)]"
-              />
-            </picture>
-          </motion.div>
-
-          <CinematicReveal delay={0.12} className="mt-5">
+        <div className="mb-14 flex w-full flex-col items-center pb-2 sm:mb-0">
+          <CinematicReveal delay={0.14}>
+            <p className="max-w-full px-1 font-sans text-xs font-semibold leading-relaxed tracking-[0.08em] text-[#FFF9EE] sm:text-base sm:tracking-[0.12em]">
+              18 February 2027 <span className="mx-2 text-[#E4D1A8]">·</span> 9:00 AM to 10:00 AM
+            </p>
+          </CinematicReveal>
+          <CinematicReveal delay={0.2} className="mt-5">
             <div
               role="timer"
               aria-label={countdown.timerAriaLabel}
-              className="flex items-center justify-center rounded-full border border-accent-primary/20 bg-[#FBF4E4]/85 px-1 py-2 shadow-[var(--shadow-soft)]"
+              className="flex items-center justify-center border border-[#E1C993]/45 bg-[#2D1118]/75 px-1 py-3 shadow-[0_16px_48px_rgba(20,5,9,0.28)] backdrop-blur-sm"
             >
               {stats.map((stat, index) => (
                 <Fragment key={stat.label}>
                   <CountdownStat value={stat.value} label={stat.label} />
                   {index < stats.length - 1 && (
-                    <span aria-hidden="true" className="h-7 w-px bg-accent-primary/35" />
+                    <span aria-hidden="true" className="h-7 w-px bg-[#C3A979]/45" />
                   )}
                 </Fragment>
               ))}
