@@ -84,22 +84,15 @@ export default function FamiliesSection() {
           <p className="mt-0.5 font-sans text-[11px] text-text-muted">{families.bride.place}</p>
         </CinematicReveal>
 
-        {/* Rangoli across the bottom */}
-        <div className="relative mt-8 w-full">
+        {/* The complete kolam artwork keeps its original portrait proportions. */}
+        <div className="relative mt-10 w-full max-w-[340px] overflow-hidden rounded-[48%_48%_44%_44%] border border-accent-primary/35 bg-[#DED9CD] p-2 shadow-[var(--shadow-medium)]">
           <img
             ref={rangoliRef}
             src={INVITATION_ASSETS.rangoli.src}
             alt={INVITATION_ASSETS.rangoli.alt}
             loading="lazy"
-            className="mx-auto h-36 w-full object-cover object-center will-change-transform"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-bg-primary to-transparent"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-bg-primary to-transparent"
+            decoding="async"
+            className="mx-auto aspect-[4/5] h-auto w-full rounded-[46%_46%_42%_42%] object-contain will-change-transform"
           />
         </div>
       </div>

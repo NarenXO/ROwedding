@@ -1,149 +1,177 @@
-import { Fragment, useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { CinematicReveal, CinematicSectionFlow, HairlineDivider } from '@/components';
+import { useEffect, useRef, useState } from 'react';
+import { motion, useScroll } from 'framer-motion';
+import { CinematicReveal, HairlineDivider } from '@/components';
 import { SITE_CONTENT } from '@/data/content';
-import type { EventDetails } from '@/data/content';
 import { useAnimationContext } from '@/providers';
-
-interface JourneyEventStageProps {
-  event: EventDetails;
-}
-
-function JourneyEventStage({ event }: JourneyEventStageProps) {
-  const { prefersReducedMotion } = useAnimationContext();
-  const stageRef = useRef<HTMLDivElement | null>(null);
-  const contentRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    const stageEl = stageRef.current;
-    const contentEl = contentRef.current;
-    if (!stageEl || !contentEl || prefersReducedMotion) return;
-
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: stageEl,
-          start: 'top 92%',
-          end: 'bottom 8%',
-          scrub: 0.9,
-        },
-      });
-
-      tl.fromTo(
-        contentEl,
-        { opacity: 0, y: 28, scale: 0.985 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: 'power2.out' },
-      )
-        .to(contentEl, {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.36,
-          ease: 'none',
-        })
-        .to(contentEl, {
-          opacity: 0.12,
-          y: -28,
-          scale: 0.988,
-          duration: 0.32,
-          ease: 'power2.in',
-        });
-    }, stageRef);
-
-    const refreshId = window.requestAnimationFrame(() => {
-      ScrollTrigger.refresh();
-    });
-
-    return () => {
-      window.cancelAnimationFrame(refreshId);
-      ctx.revert();
-    };
-  }, [prefersReducedMotion]);
-
-  return (
-    <article
-      ref={stageRef}
-      aria-labelledby={`journey-event-${event.id}`}
-      className="relative flex min-h-[82dvh] w-full flex-col items-center justify-center py-16 sm:min-h-[86dvh] sm:py-24"
-    >
-      <div
-        ref={contentRef}
-        className="flex w-full flex-col items-center text-center will-change-transform"
-      >
-        {/* 1. Event Title — Hero */}
-        <h3
-          id={`journey-event-${event.id}`}
-          className="font-display text-[clamp(2.35rem,8vw,3.75rem)] leading-[1.1] font-normal tracking-[0.06em] text-text-primary"
-        >
-          {event.title}
-        </h3>
-
-        {/* 2. Date */}
-        <p className="mt-7 font-sans text-xs font-light tracking-[0.26em] text-accent-hover uppercase sm:mt-8 sm:text-[13px]">
-          {event.date}
-        </p>
-
-        {/* 3. Time */}
-        {event.time && (
-          <p className="mt-3 font-sans text-xs font-light tracking-[0.18em] text-text-secondary sm:text-[13px]">
-            {event.time}
-          </p>
-        )}
-
-        {/* 4. Venue */}
-        <div className="mt-7 flex flex-col items-center space-y-1.5 font-display text-lg leading-relaxed tracking-[0.05em] text-text-secondary sm:mt-8 sm:text-xl">
-          {event.venueLines.map((line) => (
-            <span key={line}>{line}</span>
-          ))}
-        </div>
-
-        {/* Small Elegant Hairline Divider & Flourish */}
-        {event.hasDividerAfter && <HairlineDivider variant="ornament" className="mt-16 sm:mt-20" />}
-      </div>
-    </article>
-  );
-}
 
 export default function EventsSection() {
   const { journey } = SITE_CONTENT;
+  const { prefersReducedMotion } = useAnimationContext();
+  const timelineRef = useRef<HTMLDivElement | null>(null);
+  const eventRefs = useRef<Array<HTMLElement | null>>([]);
+  const visibleEvents = useRef(new Map<HTMLElement, number>());
+  const [activeIndex, setActiveIndex] = useState(0);
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ['start 58%', 'end 58%'],
+  });
+
+  useEffect(() => {
+    const timeline = timelineRef.current;
+    if (!timeline || typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            visibleEvents.current.set(entry.target as HTMLElement, entry.intersectionRatio);
+          } else {
+            visibleEvents.current.delete(entry.target as HTMLElement);
+          }
+        });
+
+        const mostVisible = [...visibleEvents.current.entries()].sort(
+          (a, b) => b[1] - a[1],
+        )[0]?.[0];
+        const index = eventRefs.current.indexOf(mostVisible ?? null);
+        if (index >= 0) setActiveIndex(index);
+      },
+      {
+        rootMargin: '-40% 0px -40% 0px',
+        threshold: [0, 0.1, 0.25, 0.5, 0.75],
+      },
+    );
+
+    eventRefs.current.forEach((event) => {
+      if (event) observer.observe(event);
+    });
+
+    return () => {
+      observer.disconnect();
+      visibleEvents.current.clear();
+    };
+  }, []);
+
+  const progressStyle = prefersReducedMotion
+    ? { scaleY: activeIndex / Math.max(1, journey.events.length - 1) }
+    : { scaleY: scrollYProgress };
 
   return (
-    <CinematicSectionFlow
+    <section
       id="events"
-      ariaLabelledBy="wedding-journey-heading"
-      parallaxOffset={12}
-      className="relative w-full px-6 py-20 sm:px-10 sm:py-28 md:py-36"
+      aria-labelledby="wedding-journey-heading"
+      className="relative w-full overflow-hidden bg-[#FBF4E4] px-5 py-20 sm:px-8 sm:py-28"
     >
-      <div className="mx-auto flex w-full max-w-[760px] flex-col items-center text-center">
-        {/* Section Header */}
-        <CinematicReveal className="flex w-full flex-col items-center">
-          <HairlineDivider variant="wide" />
-
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#F3E9D7] to-transparent"
+      />
+      <div className="relative mx-auto w-full max-w-[920px]">
+        <CinematicReveal className="flex flex-col items-center text-center">
+          <p className="font-sans text-[10px] font-medium tracking-[0.28em] text-accent-hover uppercase">
+            A celebration in three moments
+          </p>
           <h2
             id="wedding-journey-heading"
-            className="mt-12 font-display text-[clamp(2rem,6vw,3rem)] leading-[1.15] font-normal tracking-[0.06em] text-text-primary sm:mt-14"
+            className="mt-3 font-display text-[clamp(2.2rem,6vw,3.5rem)] leading-tight font-normal tracking-[0.035em] text-text-primary"
           >
             {journey.heading}
           </h2>
-
-          <p className="mt-6 font-display text-base leading-[1.8] font-normal italic tracking-[0.04em] text-text-secondary sm:mt-7 sm:text-lg">
-            {journey.subtitleLines.map((line, index) => (
-              <Fragment key={line}>
-                {line}
-                {index < journey.subtitleLines.length - 1 && <br />}
-              </Fragment>
-            ))}
+          <p className="mt-4 font-display text-base leading-relaxed italic text-text-secondary sm:text-lg">
+            {journey.subtitleLines.join(' ')}
           </p>
+          <HairlineDivider variant="ornament" className="mt-7" />
         </CinematicReveal>
 
-        {/* Generous Whitespace Before First Event */}
-        <div className="mt-16 w-full sm:mt-24 md:mt-28">
-          {journey.events.map((event) => (
-            <JourneyEventStage key={event.id} event={event} />
-          ))}
+        <div ref={timelineRef} className="relative mt-14 sm:mt-20">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-7 bottom-7 left-[17px] w-px bg-accent-primary/25 sm:left-1/2 sm:-translate-x-1/2"
+          />
+          <motion.div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-7 bottom-7 left-[17px] w-px origin-top bg-gradient-to-b from-maroon-primary via-accent-hover to-accent-primary sm:left-1/2 sm:-translate-x-1/2"
+            style={progressStyle}
+          />
+
+          <div className="relative">
+            {journey.events.map((event, index) => {
+              const isActive = index === activeIndex;
+
+              return (
+                <article
+                  key={event.id}
+                  ref={(element) => {
+                    eventRefs.current[index] = element;
+                  }}
+                  aria-labelledby={`journey-event-${event.id}`}
+                  aria-current={isActive ? 'step' : undefined}
+                  className="relative grid grid-cols-[36px_minmax(0,1fr)] items-start gap-4 pb-7 last:pb-0 sm:min-h-[235px] sm:grid-cols-2 sm:items-center sm:gap-12 sm:pb-8"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`z-10 col-start-1 row-start-1 mt-6 flex h-5 w-5 items-center justify-center rounded-full border text-[9px] transition-all duration-500 sm:absolute sm:top-1/2 sm:left-1/2 sm:mt-0 sm:-translate-x-1/2 sm:-translate-y-1/2 ${
+                      isActive
+                        ? 'scale-110 border-maroon-primary bg-maroon-primary text-[#FBF4E4] shadow-[0_0_0_5px_rgba(123,31,24,0.12)]'
+                        : 'border-accent-primary/55 bg-[#FBF4E4] text-accent-hover'
+                    }`}
+                  >
+                    {isActive ? '✦' : '◇'}
+                  </span>
+
+                  <div
+                    className={`col-start-2 row-start-1 border px-5 py-5 text-left transition-all duration-500 sm:my-5 sm:px-7 sm:py-6 ${
+                      index % 2 === 0
+                        ? 'sm:col-start-2'
+                        : 'sm:col-start-1 sm:text-right'
+                    } ${
+                      isActive
+                        ? 'border-accent-primary/50 bg-[#FFFCF5] shadow-[var(--shadow-medium)]'
+                        : 'border-accent-primary/20 bg-[#FFFCF5]/55 shadow-[var(--shadow-soft)]'
+                    }`}
+                  >
+                    <p className="font-sans text-[9px] font-medium tracking-[0.25em] text-accent-hover uppercase">
+                      Event {String(index + 1).padStart(2, '0')}
+                    </p>
+                    <h3
+                      id={`journey-event-${event.id}`}
+                      className={`mt-1 font-display text-3xl leading-tight transition-colors duration-500 sm:text-4xl ${
+                        isActive ? 'text-maroon-primary' : 'text-text-primary'
+                      }`}
+                    >
+                      {event.title}
+                    </h3>
+                    <p className="mt-3 font-sans text-xs font-medium tracking-[0.16em] text-text-primary uppercase">
+                      {event.date}
+                    </p>
+                    {event.time && (
+                      <p className="mt-1 font-sans text-xs tracking-[0.12em] text-text-secondary">
+                        {event.time}
+                      </p>
+                    )}
+                    <div className="mt-4 font-display text-base leading-relaxed text-text-secondary sm:text-lg">
+                      {event.venueLines.map((line) => (
+                        <p key={line}>{line}</p>
+                      ))}
+                    </div>
+                    {event.hasDividerAfter && (
+                      <div
+                        aria-hidden="true"
+                        className={`mt-4 flex items-center gap-2 text-accent-primary/70 ${
+                          index % 2 === 0 ? '' : 'sm:justify-end'
+                        }`}
+                      >
+                        <span className="h-px w-8 bg-accent-primary/35" />
+                        <span className="text-[9px]">❖</span>
+                      </div>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
         </div>
       </div>
-    </CinematicSectionFlow>
+    </section>
   );
 }

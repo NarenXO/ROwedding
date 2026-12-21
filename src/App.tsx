@@ -6,8 +6,8 @@ import { EnvelopeIntro, LoadingScreen } from '@/components';
 const HeroSection = lazy(() => import('@/sections/HeroSection'));
 const OpenCardSection = lazy(() => import('@/sections/OpenCardSection'));
 const FamiliesSection = lazy(() => import('@/sections/FamiliesSection'));
-const WeddingSection = lazy(() => import('@/sections/WeddingSection'));
-const ReceptionSection = lazy(() => import('@/sections/ReceptionSection'));
+const EventsSection = lazy(() => import('@/sections/EventsSection'));
+const VenueSection = lazy(() => import('@/sections/VenueSection'));
 const GuestGuideSection = lazy(() => import('@/sections/GuestGuideSection'));
 const PlacesToExploreSection = lazy(() => import('@/sections/PlacesToExploreSection'));
 const GallerySection = lazy(() => import('@/sections/GallerySection'));
@@ -42,10 +42,10 @@ export function App() {
                 <FamiliesSection />
               </Suspense>
               <Suspense fallback={<SectionFallback />}>
-                <WeddingSection />
+                <EventsSection />
               </Suspense>
               <Suspense fallback={<SectionFallback />}>
-                <ReceptionSection />
+                <VenueSection />
               </Suspense>
               <Suspense fallback={<SectionFallback />}>
                 <GuestGuideSection />

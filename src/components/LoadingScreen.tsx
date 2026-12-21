@@ -73,15 +73,15 @@ export function LoadingScreen({ minimumDurationMs = 1200 }: LoadingScreenProps) 
         >
           <svg
             aria-hidden="true"
-            viewBox="0 0 180 64"
-            className="h-14 w-40 overflow-visible sm:h-16 sm:w-44"
+            viewBox="0 0 100 150"
+            className="h-24 w-16 overflow-visible sm:h-28 sm:w-20"
           >
             {/* Hairline frame */}
             <motion.rect
-              x="2"
-              y="2"
-              width="176"
-              height="60"
+              x="3"
+              y="3"
+              width="94"
+              height="144"
               rx="2"
               fill="none"
               stroke="#C9A96E"
@@ -91,22 +91,50 @@ export function LoadingScreen({ minimumDurationMs = 1200 }: LoadingScreenProps) 
               animate={{ pathLength: 1, opacity: 1 }}
               transition={{ duration: 1.0, ease: CINEMATIC_EASE }}
             />
-            {/* Hairline R & O Monogram */}
             <motion.text
-              x="90"
-              y="41"
+              x="50"
+              y="47"
               textAnchor="middle"
               fontFamily="Cormorant Garamond, Georgia, serif"
-              fontSize="26"
-              letterSpacing="6"
+              fontSize="27"
               fill="none"
               stroke="#C9A96E"
               strokeWidth="0.8"
-              initial={{ strokeDasharray: 180, strokeDashoffset: 180, opacity: 0.3 }}
+              initial={{ strokeDasharray: 52, strokeDashoffset: 52, opacity: 0.3 }}
               animate={{ strokeDashoffset: 0, opacity: 1 }}
-              transition={{ duration: 1.1, ease: CINEMATIC_EASE }}
+              transition={{ duration: 0.7, delay: 0.25, ease: CINEMATIC_EASE }}
             >
-              R &amp; O
+              R
+            </motion.text>
+            <motion.text
+              x="50"
+              y="81"
+              textAnchor="middle"
+              fontFamily="Cormorant Garamond, Georgia, serif"
+              fontSize="20"
+              fill="none"
+              stroke="#C9A96E"
+              strokeWidth="0.8"
+              initial={{ strokeDasharray: 40, strokeDashoffset: 40, opacity: 0.3 }}
+              animate={{ strokeDashoffset: 0, opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.45, ease: CINEMATIC_EASE }}
+            >
+              &amp;
+            </motion.text>
+            <motion.text
+              x="50"
+              y="117"
+              textAnchor="middle"
+              fontFamily="Cormorant Garamond, Georgia, serif"
+              fontSize="27"
+              fill="none"
+              stroke="#C9A96E"
+              strokeWidth="0.8"
+              initial={{ strokeDasharray: 52, strokeDashoffset: 52, opacity: 0.3 }}
+              animate={{ strokeDashoffset: 0, opacity: 1 }}
+              transition={{ duration: 0.7, delay: 0.65, ease: CINEMATIC_EASE }}
+            >
+              O
             </motion.text>
           </svg>
         </motion.div>

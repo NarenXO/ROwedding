@@ -7,6 +7,21 @@ export interface EventDetails {
   hasDividerAfter?: boolean;
 }
 
+export interface VenueEventDetails {
+  title: string;
+  date: string;
+  time: string;
+}
+
+export interface VenueDetails {
+  id: string;
+  name: string;
+  location: string;
+  mapsUrl: string;
+  embedUrl: string;
+  events: readonly VenueEventDetails[];
+}
+
 export const SITE_CONTENT = {
   couple: {
     groomShort: 'Rahul',
@@ -49,14 +64,12 @@ export const SITE_CONTENT = {
     brideLabel: 'THE BRIDE',
     groom: {
       role: 'Son of',
-      // TODO: final parent names
-      parents: 'Mr. & Mrs. R. Family',
-      place: 'Chennai',
+      parents: 'Mr. Ramesh & Mrs. Preetha Ramesh',
+      place: 'Coimbatore',
     },
     bride: {
       role: 'Daughter of',
-      // TODO: final parent names
-      parents: 'Mr. & Mrs. S. Family',
+      parents: 'Mr. Sivakumar & Mrs. Chitra',
       place: 'Chennai',
     },
     connector: 'And',
@@ -70,20 +83,20 @@ export const SITE_CONTENT = {
     events: [
       {
         id: 'engagement',
-        time: '17 Feb · 5:00 PM',
+        time: '17 February · 6:30 PM',
         title: 'Engagement',
         icon: '❖',
       },
       {
-        id: 'muhurtham',
-        time: '18 Feb · 10:00 AM',
-        title: 'Muhurtham',
+        id: 'marriage',
+        time: '18 February · 10:00 AM',
+        title: 'Marriage',
         icon: '♡',
       },
       {
-        id: 'feast',
-        time: '18 Feb · 12:00 PM',
-        title: 'Wedding Feast',
+        id: 'reception',
+        time: '21 February · 6:30 PM',
+        title: 'Reception',
         icon: '✦',
       },
     ] as const,
@@ -93,11 +106,10 @@ export const SITE_CONTENT = {
     eyebrow: 'The Reception',
     title: 'Evening Celebration',
     dateBadge: '21 / FEB',
-    timeOnwards: '7:00 PM onwards',
+    timeOnwards: '6:30 PM',
     venueLabel: 'VENUE',
-    // TODO: final reception venue and time
-    venueName: 'Venue & Time Coming Soon',
-    venueAddress: 'Chennai',
+    venueName: 'Sri Rama Kalyana Mandapam',
+    venueAddress: 'Coimbatore',
     ctaLabel: 'Get Directions',
   },
 
@@ -147,23 +159,23 @@ export const SITE_CONTENT = {
       {
         id: 'engagement',
         title: 'Engagement',
-        date: '17 February 2027',
-        time: '5:00 PM – 6:30 PM',
+        date: '17 February',
+        time: '6:30 PM',
         venueLines: ['Sam Mahal', 'Ambattur', 'Chennai'],
       },
       {
-        id: 'wedding',
-        title: 'Wedding',
-        date: '18 February 2027',
-        time: '10:00 AM – 12:00 PM',
+        id: 'marriage',
+        title: 'Marriage',
+        date: '18 February',
+        time: '10:00 AM',
         venueLines: ['Sam Mahal', 'Ambattur', 'Chennai'],
       },
       {
         id: 'reception',
         title: 'Reception',
-        date: '21 February 2027',
-        // TODO: final reception venue and time
-        venueLines: ['Venue & Time', 'Coming Soon'],
+        date: '21 February',
+        time: '6:30 PM',
+        venueLines: ['Sri Rama Kalyana Mandapam', 'Coimbatore'],
       },
     ] satisfies readonly EventDetails[],
   },
@@ -184,15 +196,15 @@ export const SITE_CONTENT = {
         id: 'engagement',
         title: 'Engagement',
         date: '17 February 2027',
-        time: '5:00 PM – 6:30 PM',
+        time: '6:30 PM',
         venueLines: ['Sam Mahal', 'Ambattur', 'Chennai'],
         hasDividerAfter: true,
       },
       {
-        id: 'wedding',
-        title: 'Wedding',
+        id: 'marriage',
+        title: 'Marriage',
         date: '18 February 2027',
-        time: '10:00 AM – 12:00 PM',
+        time: '10:00 AM',
         venueLines: ['Sam Mahal', 'Ambattur', 'Chennai'],
         hasDividerAfter: true,
       },
@@ -200,8 +212,8 @@ export const SITE_CONTENT = {
         id: 'reception',
         title: 'Reception',
         date: '21 February 2027',
-        // TODO: final reception venue and time
-        venueLines: ['Time & Venue', 'Coming Soon'],
+        time: '6:30 PM',
+        venueLines: ['Sri Rama Kalyana Mandapam', 'Coimbatore'],
         hasDividerAfter: false,
       },
     ] satisfies readonly EventDetails[],
@@ -214,8 +226,9 @@ export const SITE_CONTENT = {
     addressLines: ['Sam Mahal', 'Ambattur', 'Chennai'] as const,
     weddingLabel: 'Wedding',
     weddingDate: '18 February 2027',
-    weddingTime: '10:00 AM – 12:00 PM',
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Sam+Mahal,+Ambattur,+Chennai',
+    weddingTime: '10:00 AM',
+    mapsUrl:
+      'https://www.google.com/maps/dir/?api=1&destination=Sam+Mahal%2C+Ambattur%2C+Chennai',
     embedUrl: 'https://www.google.com/maps?q=Sam+Mahal+Ambattur+Chennai&output=embed',
     mapTitle: 'Google Map showing Sam Mahal, Ambattur, Chennai',
     calendarEvent: {
@@ -238,6 +251,30 @@ export const SITE_CONTENT = {
     qrAriaLabel: 'QR code to open Sam Mahal, Ambattur, Chennai on Google Maps',
     qrTitle: 'Scan for Google Maps directions to Sam Mahal, Ambattur, Chennai',
     qrCaption: 'Scan for Directions',
+    destinations: [
+      {
+        id: 'sam-mahal',
+        name: 'Sam Mahal',
+        location: 'Ambattur, Chennai',
+        mapsUrl:
+          'https://www.google.com/maps/dir/?api=1&destination=Sam+Mahal%2C+Ambattur%2C+Chennai',
+        embedUrl: 'https://www.google.com/maps?q=Sam+Mahal%2C+Ambattur%2C+Chennai&output=embed',
+        events: [
+          { title: 'Engagement', date: '17 February', time: '6:30 PM' },
+          { title: 'Marriage', date: '18 February', time: '10:00 AM' },
+        ],
+      },
+      {
+        id: 'sri-rama-kalyana-mandapam',
+        name: 'Sri Rama Kalyana Mandapam',
+        location: 'Coimbatore',
+        mapsUrl:
+          'https://www.google.com/maps/dir/?api=1&destination=Sri+Rama+Kalyana+Mandapam%2C+Coimbatore',
+        embedUrl:
+          'https://www.google.com/maps?q=Sri+Rama+Kalyana+Mandapam%2C+Coimbatore&output=embed',
+        events: [{ title: 'Reception', date: '21 February', time: '6:30 PM' }],
+      },
+    ] satisfies readonly VenueDetails[],
   },
 
   gallery: {

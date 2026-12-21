@@ -1,25 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
-import {
-  CinematicReveal,
-  CinematicSectionFlow,
-  HairlineDivider,
-  LuxuryButton,
-} from '@/components';
+import { CinematicReveal, HairlineDivider } from '@/components';
 import { SITE_CONTENT } from '@/data/content';
-
-const buildGoogleCalendarUrl = (): string => {
-  const { calendarEvent } = SITE_CONTENT.venue;
-  const params = new URLSearchParams({
-    action: 'TEMPLATE',
-    text: calendarEvent.text,
-    dates: calendarEvent.dates,
-    location: calendarEvent.location,
-    details: calendarEvent.details,
-  });
-
-  return `https://calendar.google.com/calendar/render?${params.toString()}`;
-};
 
 export default function VenueSection() {
   const { venue } = SITE_CONTENT;
@@ -39,45 +21,28 @@ export default function VenueSection() {
     if (messageTimeoutRef.current !== null) {
       window.clearTimeout(messageTimeoutRef.current);
     }
-    messageTimeoutRef.current = window.setTimeout(() => {
-      setShareMessage(null);
-    }, 3200);
+    messageTimeoutRef.current = window.setTimeout(() => setShareMessage(null), 3200);
   }, []);
 
-  const handleGetDirections = useCallback(() => {
-    window.open(venue.mapsUrl, '_blank', 'noopener,noreferrer');
-  }, [venue.mapsUrl]);
-
-  const handleAddToCalendar = useCallback(() => {
-    window.open(buildGoogleCalendarUrl(), '_blank', 'noopener,noreferrer');
-  }, []);
-
-  const handleShareInvitation = useCallback(async () => {
-    const shareUrl = window.location.href;
-    const shareData: ShareData = {
-      title: venue.share.title,
-      text: venue.share.text,
-      url: shareUrl,
-    };
-
-    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+  const handleShare = useCallback(async () => {
+    const url = window.location.href;
+    if (navigator.share) {
       try {
-        await navigator.share(shareData);
+        await navigator.share({ title: venue.share.title, text: venue.share.text, url });
         return;
       } catch (error) {
-        if (error instanceof DOMException && error.name === 'AbortError') {
-          return;
-        }
+        if (error instanceof DOMException && error.name === 'AbortError') return;
       }
     }
 
-    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+    if (navigator.clipboard?.writeText) {
       try {
-        await navigator.clipboard.writeText(shareUrl);
+        await navigator.clipboard.writeText(url);
         showShareFeedback(venue.share.copiedFeedback);
         return;
       } catch {
-        // Fall through to gentle fallback message
+        showShareFeedback(venue.share.manualFeedback);
+        return;
       }
     }
 
@@ -85,131 +50,118 @@ export default function VenueSection() {
   }, [showShareFeedback, venue.share]);
 
   return (
-    <CinematicSectionFlow
-      id="venue"
-      ariaLabelledBy="venue-section-heading"
-      parallaxOffset={16}
-      className="relative w-full px-6 py-20 sm:px-10 sm:py-28 md:py-36"
+    <section
+      id="venues"
+      aria-labelledby="venues-heading"
+      className="relative w-full overflow-hidden bg-[#F3E9D7] px-5 py-20 sm:px-8 sm:py-28"
     >
-      <div className="mx-auto flex w-full max-w-[760px] flex-col items-center text-center">
-        {/* Top Hairline Divider */}
-        <CinematicReveal className="w-full">
-          <HairlineDivider variant="wide" />
-        </CinematicReveal>
-
-        {/* 1. Typography First — Section Title & Subtitle */}
-        <CinematicReveal delay={0.06} className="mt-12 sm:mt-14">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#FBF4E4] to-transparent"
+      />
+      <div className="relative mx-auto w-full max-w-[1120px]">
+        <CinematicReveal className="flex flex-col items-center text-center">
+          <p className="font-sans text-[10px] font-medium tracking-[0.28em] text-accent-hover uppercase">
+            Find your way to the celebrations
+          </p>
           <h2
-            id="venue-section-heading"
-            className="font-display text-[clamp(2rem,6vw,3rem)] leading-[1.15] font-normal tracking-[0.06em] text-text-primary"
+            id="venues-heading"
+            className="mt-3 font-display text-[clamp(2.2rem,6vw,3.4rem)] leading-tight font-normal text-text-primary"
           >
-            {venue.heading}
+            Venue Details
           </h2>
-          <p className="mt-5 font-display text-base leading-[1.75] font-normal italic tracking-[0.04em] text-text-secondary sm:text-lg">
-            {venue.subtitle}
+          <p className="mt-3 max-w-xl font-display text-base italic leading-relaxed text-text-secondary sm:text-lg">
+            We look forward to welcoming you at each gathering.
           </p>
+          <HairlineDivider variant="ornament" className="mt-7" />
         </CinematicReveal>
 
-        {/* Venue Address */}
-        <CinematicReveal delay={0.12} className="mt-14 flex flex-col items-center sm:mt-16">
-          <h3 className="font-sans text-[11px] font-light tracking-[0.28em] text-accent-primary uppercase sm:text-xs">
-            {venue.venueLabel}
-          </h3>
-          <address className="mt-5 flex flex-col items-center space-y-1.5 font-display text-xl leading-relaxed font-normal not-italic tracking-[0.04em] text-text-primary sm:text-2xl">
-            {venue.addressLines.map((line, index) => (
-              <span key={line} className={index === 0 ? undefined : 'text-text-secondary'}>
-                {line}
-              </span>
-            ))}
-          </address>
-        </CinematicReveal>
+        <div className="mt-12 grid grid-cols-1 gap-6 lg:mt-16 lg:grid-cols-2 lg:gap-8">
+          {venue.destinations.map((destination, index) => (
+            <CinematicReveal key={destination.id} delay={0.06 * index}>
+              <article className="h-full border border-accent-primary/35 bg-[#FFFCF5] p-4 shadow-[var(--shadow-medium)] sm:p-6">
+                <div className="flex flex-col items-center text-center">
+                  <p className="font-sans text-[9px] font-medium tracking-[0.24em] text-accent-hover uppercase">
+                    Venue {String(index + 1).padStart(2, '0')}
+                  </p>
+                  <h3 className="mt-1 font-display text-2xl leading-tight text-text-primary sm:text-3xl">
+                    {destination.name}
+                  </h3>
+                  <p className="mt-1 font-sans text-xs tracking-[0.1em] text-text-secondary">
+                    {destination.location}
+                  </p>
+                </div>
 
-        {/* Subtle Hairline Divider */}
-        <CinematicReveal delay={0.14} className="my-10 w-full sm:my-12">
-          <HairlineDivider variant="short" />
-        </CinematicReveal>
+                <div className="my-5 divide-y divide-accent-primary/15 border-y border-accent-primary/20">
+                  {destination.events.map((event) => (
+                    <div
+                      key={event.title}
+                      className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 py-3"
+                    >
+                      <p className="font-display text-lg text-maroon-primary">{event.title}</p>
+                      <p className="font-sans text-[10px] tracking-[0.08em] text-text-secondary">
+                        {event.date} · {event.time}
+                      </p>
+                    </div>
+                  ))}
+                </div>
 
-        {/* Wedding Date & Time */}
-        <CinematicReveal delay={0.16} className="flex flex-col items-center">
-          <h3 className="font-display text-2xl font-normal tracking-[0.08em] text-accent-hover sm:text-[1.75rem]">
-            {venue.weddingLabel}
-          </h3>
-          <p className="mt-4 font-sans text-xs font-light tracking-[0.22em] text-text-primary uppercase sm:text-[13px]">
-            {venue.weddingDate}
-          </p>
-          <p className="mt-2 font-sans text-xs font-light tracking-[0.16em] text-text-secondary sm:text-[13px]">
-            {venue.weddingTime}
-          </p>
-        </CinematicReveal>
+                <div className="aspect-[16/10] w-full overflow-hidden border border-accent-primary/25 bg-bg-surface p-1.5">
+                  <iframe
+                    title={`Google Map showing ${destination.name}, ${destination.location}`}
+                    src={destination.embedUrl}
+                    loading="lazy"
+                    allowFullScreen
+                    referrerPolicy="no-referrer-when-downgrade"
+                    className="h-full w-full border-0"
+                  />
+                </div>
 
-        {/* 2. Action Buttons */}
-        <CinematicReveal
-          delay={0.2}
-          className="mt-12 flex w-full flex-col items-center justify-center gap-4 sm:mt-14 sm:flex-row sm:flex-wrap sm:gap-5"
-        >
-          <LuxuryButton
-            label={venue.actions.directions}
-            onClick={handleGetDirections}
-            fullWidthOnMobile
-          />
-          <LuxuryButton
-            label={venue.actions.calendar}
-            onClick={handleAddToCalendar}
-            fullWidthOnMobile
-          />
-          <LuxuryButton
-            label={venue.actions.share}
-            onClick={handleShareInvitation}
-            fullWidthOnMobile
-          />
-        </CinematicReveal>
+                <div className="mt-5 flex flex-col items-center justify-between gap-5 sm:flex-row sm:items-center">
+                  <a
+                    href={destination.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[46px] w-full items-center justify-center bg-maroon-primary px-6 py-3 font-sans text-[10px] font-medium tracking-[0.2em] text-[#FBF4E4] uppercase transition-colors hover:bg-maroon-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-maroon-primary sm:w-auto"
+                  >
+                    Get Directions <span aria-hidden="true" className="ml-2">↗</span>
+                  </a>
 
-        {/* Clipboard / Share Confirmation */}
-        <div role="status" aria-live="polite" className="mt-4 min-h-5">
-          {shareMessage && (
-            <p className="font-sans text-[11px] font-light tracking-[0.18em] text-accent-hover">
-              {shareMessage}
-            </p>
-          )}
+                  <div className="flex flex-col items-center">
+                    <div className="border border-accent-primary/35 bg-[#FFFCF5] p-2.5 shadow-[var(--shadow-soft)]">
+                      <QRCodeSVG
+                        value={destination.mapsUrl}
+                        size={148}
+                        bgColor="#FFFCF5"
+                        fgColor="#4A121D"
+                        level="H"
+                        includeMargin
+                        title={`QR code for Google Maps directions to ${destination.name}, ${destination.location}`}
+                      />
+                    </div>
+                    <p className="mt-2 font-sans text-[9px] font-medium tracking-[0.18em] text-text-muted uppercase">
+                      Scan for directions
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </CinematicReveal>
+          ))}
         </div>
 
-        {/* 3. Embedded Google Map */}
-        <CinematicReveal delay={0.24} className="mt-12 w-full sm:mt-16">
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-accent-primary/25 bg-bg-elevated p-2.5 shadow-[var(--shadow-medium)] sm:aspect-[16/9] sm:p-3">
-            <iframe
-              title={venue.mapTitle}
-              src={venue.embedUrl}
-              loading="lazy"
-              allowFullScreen
-              referrerPolicy="no-referrer-when-downgrade"
-              className="h-full w-full rounded-lg border border-accent-primary/15 bg-bg-surface"
-            />
-          </div>
-        </CinematicReveal>
-
-        {/* 4. Venue Directions QR Code */}
-        <CinematicReveal delay={0.28} className="mt-16 flex flex-col items-center sm:mt-20">
-          <div
-            aria-label={venue.qrAriaLabel}
-            className="relative flex h-36 w-36 items-center justify-center rounded-xl border border-accent-primary/25 bg-bg-elevated p-3 shadow-[var(--shadow-soft)] sm:h-40 sm:w-40"
+        <CinematicReveal delay={0.12} className="mt-9 flex flex-col items-center">
+          <button
+            type="button"
+            onClick={handleShare}
+            className="inline-flex min-h-[46px] cursor-pointer items-center justify-center border border-maroon-primary/35 px-7 py-3 font-sans text-[10px] font-medium tracking-[0.2em] text-maroon-primary uppercase transition-colors hover:bg-[#FFFCF5] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-maroon-primary"
           >
-            <div className="flex h-full w-full items-center justify-center rounded-lg border border-accent-primary/15 bg-bg-surface/50 p-2.5 shadow-[var(--shadow-inner)]">
-              <QRCodeSVG
-                value={venue.mapsUrl}
-                size={112}
-                bgColor="transparent"
-                fgColor="#F4EFE6"
-                level="M"
-                title={venue.qrTitle}
-                className="h-full w-full"
-              />
-            </div>
-          </div>
-          <p className="mt-4 font-sans text-[10px] font-light tracking-[0.26em] text-text-muted uppercase">
-            {venue.qrCaption}
+            {venue.actions.share}
+          </button>
+          <p role="status" aria-live="polite" className="mt-3 min-h-5 font-sans text-[10px] text-text-secondary">
+            {shareMessage}
           </p>
         </CinematicReveal>
       </div>
-    </CinematicSectionFlow>
+    </section>
   );
 }

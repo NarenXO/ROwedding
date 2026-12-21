@@ -8,13 +8,22 @@ export default function ThankYouSection() {
     <footer
       id="thank-you"
       aria-label="Thank You"
-      className="relative flex w-full justify-center overflow-hidden bg-[#F5E8CE] px-4 pt-14 pb-20"
+      className="relative flex w-full justify-center overflow-hidden bg-[#F8F1E3] px-4 pt-16 pb-20"
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-80"
+        style={{
+          backgroundImage:
+            'linear-gradient(135deg, rgba(197,155,56,0.035) 25%, transparent 25%, transparent 50%, rgba(197,155,56,0.035) 50%, rgba(197,155,56,0.035) 75%, transparent 75%, transparent), url(/images/art/embroidery-pattern.svg)',
+          backgroundSize: '8px 8px, 210px 210px',
+        }}
+      />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-[14vh] bg-gradient-to-b from-[#FBF4E4] to-transparent"
       />
-      <div className="relative z-10 mx-auto flex w-full max-w-[478px] flex-col items-center text-center">
+      <div className="relative z-10 mx-auto flex w-full max-w-[760px] flex-col items-center border-y border-accent-primary/20 px-5 py-10 text-center sm:px-12">
         <CinematicReveal>
           <span aria-hidden="true" className="text-xl text-accent-primary">
             {couple.heartSymbol}

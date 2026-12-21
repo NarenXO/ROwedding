@@ -57,6 +57,7 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
   const rightRef = useRef<HTMLImageElement | null>(null);
   const bottomRef = useRef<HTMLImageElement | null>(null);
   const sealRef = useRef<HTMLImageElement | null>(null);
+  const sealMonogramRef = useRef<SVGSVGElement | null>(null);
   const cardRef = useRef<HTMLImageElement | null>(null);
   const warmLightRef = useRef<HTMLDivElement | null>(null);
   const hintRef = useRef<HTMLParagraphElement | null>(null);
@@ -117,6 +118,7 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
     const right = rightRef.current;
     const bottom = bottomRef.current;
     const seal = sealRef.current;
+    const sealMonogram = sealMonogramRef.current;
     const card = cardRef.current;
     const warmLight = warmLightRef.current;
     const hint = hintRef.current;
@@ -133,6 +135,7 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
       !right ||
       !bottom ||
       !seal ||
+      !sealMonogram ||
       !card ||
       !warmLight
     ) {
@@ -152,40 +155,35 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
     const tl = gsap.timeline({ onComplete: finishIntro });
     timelineRef.current = tl;
 
-    // 0.0s: Seal lifts 6px and fades
+    // Let the seal release first, then open the envelope as one held object.
     tl.to(hint, { opacity: 0, duration: 0.35, ease: 'power2.out' }, 0)
-      .to(seal, { y: -6, opacity: 0, duration: 0.6, ease: 'power2.out' }, 0)
-      // 0.6s: Flap rotates open (rotateX, 1.2s), liner revealed
-      .to(flap, { rotateX: 180, duration: 1.2, ease: 'power2.inOut' }, 0.6)
-      .to(liner, { opacity: 1, duration: 0.6, ease: 'power2.out' }, 0.9)
-      // 1.2s: Side & bottom panels slide out 26% and fade, staggered
-      .to(left, { xPercent: -26, opacity: 0, duration: 0.9, ease: 'power2.inOut' }, 1.2)
-      .to(right, { xPercent: 26, opacity: 0, duration: 0.9, ease: 'power2.inOut' }, 1.3)
-      .to(bottom, { yPercent: 26, opacity: 0, duration: 0.9, ease: 'power2.inOut' }, 1.4)
-      // 1.4s: Soft warm CSS radial light behind card (0 -> 0.6)
-      .to(warmLight, { opacity: 0.6, duration: 1.0, ease: 'power2.out' }, 1.4)
-      // 1.6s: Card rises from inside
+      .to(seal, { y: -10, scale: 0.94, opacity: 0, duration: 0.55, ease: 'power2.out' }, 0)
+      .to(sealMonogram, { y: -10, scale: 0.94, opacity: 0, duration: 0.55, ease: 'power2.out' }, 0)
+      .to(flap, { rotateX: -168, y: -8, duration: 1.25, ease: 'power3.inOut' }, 0.38)
+      .to(liner, { opacity: 1, duration: 0.65, ease: 'power2.out' }, 0.72)
+      .to(warmLight, { opacity: 0.72, duration: 1.15, ease: 'power2.out' }, 0.75)
+      .to(left, { rotateY: -24, xPercent: -8, duration: 0.95, ease: 'power2.inOut' }, 0.92)
+      .to(right, { rotateY: 24, xPercent: 8, duration: 0.95, ease: 'power2.inOut' }, 0.98)
+      .to(bottom, { rotateX: 18, yPercent: 10, duration: 0.9, ease: 'power2.inOut' }, 1.02)
       .fromTo(
         card,
-        { yPercent: 8, opacity: 0.85 },
-        { yPercent: -10, opacity: 1, duration: 0.9, ease: 'power3.out' },
-        1.6,
+        { yPercent: 14, scale: 0.92, opacity: 0.72 },
+        { yPercent: -8, scale: 1.04, opacity: 1, duration: 1.15, ease: 'power3.out' },
+        1.18,
       )
-      // 2.4s: Card scales up to fill viewport; envelope fades, drifts down 8vh
       .to(
         card,
         {
           scale: 1.35,
-          yPercent: 0,
-          duration: 1.0,
+          yPercent: -1,
+          duration: 1.05,
           ease: 'power2.inOut',
         },
-        2.4,
+        2.35,
       )
-      .to(envelope, { y: '8vh', opacity: 0, duration: 0.9, ease: 'power2.in' }, 2.4)
-      .to(field, { backgroundColor: '#FBF4E4', duration: 0.9, ease: 'power2.inOut' }, 2.4)
-      // 3.2s -> 4.5s: Cross-fade into Hero already mounted beneath
-      .to(overlay, { opacity: 0, duration: 1.3, ease: 'power2.out' }, 3.2);
+      .to(envelope, { y: '5vh', scale: 0.985, opacity: 0, duration: 0.85, ease: 'power2.in' }, 2.52)
+      .to(field, { backgroundColor: '#FBF4E4', duration: 0.9, ease: 'power2.inOut' }, 2.55)
+      .to(overlay, { opacity: 0, duration: 1.1, ease: 'power2.out' }, 3.15);
   }, [finishIntro, isAnimating, layerError, play, prefersReducedMotion]);
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
@@ -237,7 +235,7 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
           onClick={handleOpen}
           onKeyDown={handleKeyDown}
           className="relative z-20 aspect-[9/16] w-[88%] max-w-[390px] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-6 focus-visible:outline-[#E8C547]"
-          style={{ perspective: '1200px' }}
+          style={{ perspective: '1500px' }}
         >
           {/* Card rising from inside */}
           <img
@@ -267,18 +265,21 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
               src="/images/envelope/left.png"
               alt=""
               className="pointer-events-none absolute inset-0 z-10 h-full w-full object-contain will-change-transform"
+              style={{ transformOrigin: 'left center', transformStyle: 'preserve-3d' }}
             />
             <img
               ref={rightRef}
               src="/images/envelope/right.png"
               alt=""
               className="pointer-events-none absolute inset-0 z-10 h-full w-full object-contain will-change-transform"
+              style={{ transformOrigin: 'right center', transformStyle: 'preserve-3d' }}
             />
             <img
               ref={bottomRef}
               src="/images/envelope/bottom.png"
               alt=""
               className="pointer-events-none absolute inset-0 z-20 h-full w-full object-contain will-change-transform"
+              style={{ transformOrigin: 'bottom center', transformStyle: 'preserve-3d' }}
             />
             <div
               ref={flapRef}
@@ -297,6 +298,66 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
               alt=""
               className="pointer-events-none absolute inset-0 z-40 h-full w-full object-contain will-change-transform"
             />
+            <svg
+              ref={sealMonogramRef}
+              aria-hidden="true"
+              viewBox="0 0 100 100"
+              className="pointer-events-none absolute top-1/2 left-1/2 z-50 h-[17%] w-[17%] -translate-x-1/2 -translate-y-1/2"
+            >
+              <defs>
+                <radialGradient id="seal-face" cx="38%" cy="30%" r="70%">
+                  <stop offset="0%" stopColor="#F7DF9C" />
+                  <stop offset="58%" stopColor="#C9A24B" />
+                  <stop offset="100%" stopColor="#A47A28" />
+                </radialGradient>
+              </defs>
+              <circle
+                cx="50"
+                cy="50"
+                r="48"
+                fill="url(#seal-face)"
+                stroke="#F5E4B2"
+                strokeWidth="1.5"
+              />
+              <circle
+                cx="50"
+                cy="50"
+                r="39"
+                fill="none"
+                stroke="#5A3E0C"
+                strokeOpacity=".38"
+              />
+              <text
+                x="50"
+                y="39"
+                textAnchor="middle"
+                fill="#3B2406"
+                fontFamily="Cormorant Garamond, Georgia, serif"
+                fontSize="23"
+              >
+                R
+              </text>
+              <text
+                x="50"
+                y="56"
+                textAnchor="middle"
+                fill="#3B2406"
+                fontFamily="Cormorant Garamond, Georgia, serif"
+                fontSize="15"
+              >
+                &amp;
+              </text>
+              <text
+                x="50"
+                y="77"
+                textAnchor="middle"
+                fill="#3B2406"
+                fontFamily="Cormorant Garamond, Georgia, serif"
+                fontSize="23"
+              >
+                O
+              </text>
+            </svg>
           </div>
         </div>
       )}
