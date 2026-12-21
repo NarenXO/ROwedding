@@ -12,89 +12,84 @@ export default function FamiliesSection() {
     <section
       id="families"
       aria-labelledby="families-heading"
-      className="relative flex w-full justify-center overflow-hidden bg-[#F5E8CE]"
+      className="relative flex min-h-[100svh] w-full justify-center overflow-hidden bg-[#3A171D] px-5 py-20 text-[#FBF4E4] sm:px-8 sm:py-24"
     >
       <div
+        ref={rangoliRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[14vh] bg-gradient-to-b from-[#FBF4E4] to-transparent"
+        className="pointer-events-none absolute inset-[-5%] will-change-transform"
+      >
+        <img
+          src={INVITATION_ASSETS.rangoli.src}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover object-[50%_48%]"
+        />
+      </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(37,13,20,0.7),rgba(47,17,25,0.48)_48%,rgba(37,13,20,0.78))]"
       />
-      <div className="relative mx-auto flex w-full max-w-[478px] flex-col items-center overflow-hidden px-8 pt-16 pb-8 text-center">
-        {/* Thin gold garland strips on both sides */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-0 bottom-0 left-3 w-px bg-accent-primary/35"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-0 right-3 bottom-0 w-px bg-accent-primary/35"
-        />
-
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-3 border border-[#E8C547]/55 sm:inset-6"
+      />
+      <div className="relative z-10 mx-auto flex w-full max-w-[1120px] flex-col items-center justify-center text-center">
         <CinematicReveal>
-          <p className="font-sans text-[10px] font-medium tracking-[0.28em] text-accent-hover uppercase">
+          <p className="font-sans text-[10px] font-medium tracking-[0.3em] text-[#E8C547] uppercase">
             {families.eyebrow}
           </p>
           <h2
             id="families-heading"
-            className="mt-2 font-display text-3xl font-medium text-text-primary"
+            className="mt-2 font-display text-[clamp(2.4rem,6vw,3.8rem)] font-normal text-[#FBF4E4]"
           >
             {families.heading}
           </h2>
         </CinematicReveal>
 
-        <HairlineDivider variant="ornament" className="my-6" />
+        <HairlineDivider
+          variant="ornament"
+          className="my-8 [&_span]:bg-[#E8C547]/45 [&_span]:text-[#F3D28A]"
+        />
 
-        {/* Groom Block */}
-        <CinematicReveal delay={0.08}>
-          <p className="font-sans text-[9px] font-semibold tracking-[0.28em] text-accent-hover uppercase">
-            {families.groomLabel}
-          </p>
-          <p className="mt-2 font-display text-3xl font-medium text-text-primary">
-            {couple.groomFull}
-          </p>
-          <p className="mt-1.5 font-display text-xs italic text-text-secondary">
-            {families.groom.role}
-          </p>
-          <p className="mt-1 font-sans text-xs font-semibold text-text-primary">
-            {families.groom.parents}
-          </p>
-          <p className="mt-0.5 font-sans text-[11px] text-text-muted">{families.groom.place}</p>
-        </CinematicReveal>
+        <div className="grid w-full grid-cols-1 items-stretch gap-4 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:items-center md:gap-6">
+          <CinematicReveal delay={0.06}>
+            <article className="h-full border border-[#E8C547]/45 bg-[#2A1118]/75 px-5 py-7 shadow-[0_18px_42px_rgba(12,4,8,0.28)] backdrop-blur-sm sm:px-8 sm:py-9">
+              <p className="font-sans text-[9px] font-semibold tracking-[0.28em] text-[#F3D28A] uppercase">
+                {families.groomLabel}
+              </p>
+              <p className="mt-4 font-display text-lg leading-relaxed text-[#FBF4E4] sm:text-xl">
+                {families.groom.parents}
+              </p>
+              <p className="mt-2 font-sans text-xs tracking-[0.16em] text-[#F3D28A] uppercase">
+                {families.groom.place}
+              </p>
+            </article>
+          </CinematicReveal>
 
-        {/* — And — */}
-        <CinematicReveal delay={0.14} className="my-6 flex items-center gap-3">
-          <span className="h-px w-8 bg-accent-primary/40" />
-          <span className="font-script text-2xl text-maroon-primary">{families.connector}</span>
-          <span className="h-px w-8 bg-accent-primary/40" />
-        </CinematicReveal>
+          <CinematicReveal delay={0.12} className="flex items-center justify-center">
+            <span className="font-script text-3xl text-[#E8C547]">{families.connector}</span>
+          </CinematicReveal>
 
-        {/* Bride Block */}
-        <CinematicReveal delay={0.18}>
-          <p className="font-sans text-[9px] font-semibold tracking-[0.28em] text-accent-hover uppercase">
-            {families.brideLabel}
-          </p>
-          <p className="mt-2 font-display text-3xl font-medium text-text-primary">
-            {couple.brideFull}
-          </p>
-          <p className="mt-1.5 font-display text-xs italic text-text-secondary">
-            {families.bride.role}
-          </p>
-          <p className="mt-1 font-sans text-xs font-semibold text-text-primary">
-            {families.bride.parents}
-          </p>
-          <p className="mt-0.5 font-sans text-[11px] text-text-muted">{families.bride.place}</p>
-        </CinematicReveal>
-
-        {/* The complete kolam artwork keeps its original portrait proportions. */}
-        <div className="relative mt-10 w-full max-w-[340px] overflow-hidden rounded-[48%_48%_44%_44%] border border-accent-primary/35 bg-[#DED9CD] p-2 shadow-[var(--shadow-medium)]">
-          <img
-            ref={rangoliRef}
-            src={INVITATION_ASSETS.rangoli.src}
-            alt={INVITATION_ASSETS.rangoli.alt}
-            loading="lazy"
-            decoding="async"
-            className="mx-auto aspect-[4/5] h-auto w-full rounded-[46%_46%_42%_42%] object-contain will-change-transform"
-          />
+          <CinematicReveal delay={0.18}>
+            <article className="h-full border border-[#E8C547]/45 bg-[#2A1118]/75 px-5 py-7 shadow-[0_18px_42px_rgba(12,4,8,0.28)] backdrop-blur-sm sm:px-8 sm:py-9">
+              <p className="font-sans text-[9px] font-semibold tracking-[0.28em] text-[#F3D28A] uppercase">
+                {families.brideLabel}
+              </p>
+              <p className="mt-4 font-display text-lg leading-relaxed text-[#FBF4E4] sm:text-xl">
+                {families.bride.parents}
+              </p>
+              <p className="mt-2 font-sans text-xs tracking-[0.16em] text-[#F3D28A] uppercase">
+                {families.bride.place}
+              </p>
+            </article>
+          </CinematicReveal>
         </div>
+
+        <p className="mt-10 font-display text-sm italic tracking-[0.08em] text-[#FBF4E4]/85">
+          {couple.groomFull} {couple.connector} {couple.brideFull}
+        </p>
       </div>
     </section>
   );

@@ -13,7 +13,18 @@ const LAYER_URLS = [
   '/images/envelope/bottom.png',
   '/images/envelope/seal.png',
   '/images/envelope/card.png',
-  '/images/illustrations/hero-temple.webp',
+] as const;
+
+const FLOWER_PETALS = [
+  { x: -1, y: -0.5, rotation: -55 },
+  { x: -0.72, y: -1, rotation: -28 },
+  { x: -0.2, y: -1, rotation: 18 },
+  { x: 0.42, y: -0.9, rotation: 45 },
+  { x: 1, y: -0.42, rotation: 78 },
+  { x: 0.9, y: 0.28, rotation: 118 },
+  { x: 0.4, y: 0.92, rotation: 155 },
+  { x: -0.32, y: 1, rotation: 204 },
+  { x: -0.92, y: 0.45, rotation: 246 },
 ] as const;
 
 const hasOpenedInSession = (): boolean => {
@@ -60,6 +71,9 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
   const sealMonogramRef = useRef<SVGSVGElement | null>(null);
   const cardRef = useRef<HTMLImageElement | null>(null);
   const warmLightRef = useRef<HTMLDivElement | null>(null);
+  const goldShimmerRef = useRef<HTMLDivElement | null>(null);
+  const flowerRef = useRef<SVGSVGElement | null>(null);
+  const petalRefs = useRef<Array<HTMLSpanElement | null>>([]);
   const hintRef = useRef<HTMLParagraphElement | null>(null);
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
 
@@ -121,6 +135,8 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
     const sealMonogram = sealMonogramRef.current;
     const card = cardRef.current;
     const warmLight = warmLightRef.current;
+    const goldShimmer = goldShimmerRef.current;
+    const flower = flowerRef.current;
     const hint = hintRef.current;
 
     if (
@@ -137,7 +153,9 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
       !seal ||
       !sealMonogram ||
       !card ||
-      !warmLight
+      !warmLight ||
+      !goldShimmer ||
+      !flower
     ) {
       if (overlay) {
         gsap.to(overlay, {
@@ -154,6 +172,7 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
 
     const tl = gsap.timeline({ onComplete: finishIntro });
     timelineRef.current = tl;
+    const petalTravel = window.innerWidth < 640 ? 72 : 116;
 
     // Let the seal release first, then open the envelope as one held object.
     tl.to(hint, { opacity: 0, duration: 0.35, ease: 'power2.out' }, 0)
@@ -162,15 +181,25 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
       .to(flap, { rotateX: -168, y: -8, duration: 1.25, ease: 'power3.inOut' }, 0.38)
       .to(liner, { opacity: 1, duration: 0.65, ease: 'power2.out' }, 0.72)
       .to(warmLight, { opacity: 0.72, duration: 1.15, ease: 'power2.out' }, 0.75)
+      .to(goldShimmer, { opacity: 0.7, duration: 0.28, ease: 'power2.out' }, 0.82)
+      .to(goldShimmer, { opacity: 0, duration: 0.95, ease: 'power2.inOut' }, 1.1)
+      .fromTo(
+        flower,
+        { opacity: 0, scale: 0.38, rotation: -18 },
+        { opacity: 0.95, scale: 1, rotation: 0, duration: 0.9, ease: 'back.out(1.7)' },
+        1.02,
+      )
       .to(left, { rotateY: -24, xPercent: -8, duration: 0.95, ease: 'power2.inOut' }, 0.92)
       .to(right, { rotateY: 24, xPercent: 8, duration: 0.95, ease: 'power2.inOut' }, 0.98)
       .to(bottom, { rotateX: 18, yPercent: 10, duration: 0.9, ease: 'power2.inOut' }, 1.02)
+      .set(card, { zIndex: 60 }, 1.18)
       .fromTo(
         card,
         { yPercent: 14, scale: 0.92, opacity: 0.72 },
         { yPercent: -8, scale: 1.04, opacity: 1, duration: 1.15, ease: 'power3.out' },
         1.18,
       )
+      .to(flower, { opacity: 0, scale: 0.78, duration: 0.45, ease: 'power2.in' }, 2.02)
       .to(
         card,
         {
@@ -184,6 +213,25 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
       .to(envelope, { y: '5vh', scale: 0.985, opacity: 0, duration: 0.85, ease: 'power2.in' }, 2.52)
       .to(field, { backgroundColor: '#FBF4E4', duration: 0.9, ease: 'power2.inOut' }, 2.55)
       .to(overlay, { opacity: 0, duration: 1.1, ease: 'power2.out' }, 3.15);
+
+    petalRefs.current.forEach((petal, index) => {
+      if (!petal) return;
+      const direction = FLOWER_PETALS[index];
+      tl.fromTo(
+        petal,
+        { opacity: 0, x: 0, y: 0, scale: 0.3, rotation: 0 },
+        {
+          opacity: 0.88,
+          x: direction.x * petalTravel,
+          y: direction.y * petalTravel,
+          scale: 1,
+          rotation: direction.rotation,
+          duration: 1.35,
+          ease: 'power2.out',
+        },
+        1.12 + index * 0.035,
+      ).to(petal, { opacity: 0, duration: 0.38, ease: 'power1.in' }, 2.28 + index * 0.015);
+    });
   }, [finishIntro, isAnimating, layerError, play, prefersReducedMotion]);
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
@@ -198,32 +246,71 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
   return (
     <div
       ref={overlayRef}
-      className="fixed inset-0 flex flex-col items-center justify-center overflow-hidden select-none"
+      className="fixed inset-0 overflow-hidden select-none"
       style={{ zIndex: 'var(--z-modal)' }}
     >
-      {/* Deep burgundy field */}
       <div
         ref={fieldRef}
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[#230D09]"
+        style={{
+          background:
+            'radial-gradient(ellipse at 50% 44%, #672B31 0%, #3E171F 45%, #210A12 100%)',
+        }}
+      />
+      <img
+        src="/images/envelope/back.png"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-60"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-35"
+        style={{
+          backgroundImage: 'url(/images/art/embroidery-pattern.svg)',
+          backgroundSize: 'min(100vw, 780px) auto',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'repeat',
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(34,8,15,0.12),rgba(26,5,11,0.36))]"
+      />
+      <div
+        ref={goldShimmerRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-10 opacity-0 mix-blend-screen"
+        style={{
+          background:
+            'radial-gradient(ellipse at 50% 46%, rgba(255,235,174,0.78), rgba(207,163,74,0.2) 28%, transparent 62%)',
+        }}
       />
 
-      {/* Soft warm CSS radial light behind card */}
       <div
         ref={warmLightRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-0"
+        className="pointer-events-none absolute inset-0 z-10 opacity-0"
         style={{
           background:
             'radial-gradient(60% 50% at 50% 48%, rgba(251, 244, 228, 0.85) 0%, rgba(232, 197, 71, 0.35) 48%, transparent 78%)',
         }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-[8px] z-10 border border-[#E8C547]/55 shadow-[inset_0_0_0_4px_rgba(27,8,13,0.25)] sm:inset-5"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-[13px] z-10 border border-[#F6D98A]/25 sm:inset-[28px]"
       />
 
       {layerError ? (
         <button
           type="button"
           onClick={handleOpen}
-          className="relative z-20 min-h-[44px] cursor-pointer rounded-full border border-[#E8C547] px-8 py-3 font-sans text-xs tracking-[0.22em] text-[#FBF4E4] uppercase"
+          className="absolute top-1/2 left-1/2 z-20 min-h-[44px] -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full border border-[#E8C547] px-8 py-3 font-sans text-xs tracking-[0.22em] text-[#FBF4E4] uppercase"
         >
           Tap to open invitation
         </button>
@@ -234,75 +321,71 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
           aria-label="Open invitation"
           onClick={handleOpen}
           onKeyDown={handleKeyDown}
-          className="relative z-20 aspect-[9/16] w-[88%] max-w-[390px] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-6 focus-visible:outline-[#E8C547]"
-          style={{ perspective: '1500px' }}
+          className="envelope-artwork cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-6 focus-visible:outline-[#E8C547]"
         >
-          {/* Card rising from inside */}
-          <img
-            ref={cardRef}
-            src="/images/envelope/card.png"
-            alt=""
-            onError={() => setLayerError(true)}
-            className="pointer-events-none absolute inset-0 z-20 h-full w-full object-contain will-change-transform"
-          />
-
-          {/* Layered Envelope */}
           <div ref={envelopeRef} className="relative z-30 h-full w-full will-change-transform">
             <img
               src="/images/envelope/back.png"
               alt=""
               onError={() => setLayerError(true)}
-              className="pointer-events-none absolute inset-0 h-full w-full object-contain"
+              className="envelope-layer pointer-events-none absolute inset-0 z-0 h-full w-full"
+            />
+            <img
+              ref={cardRef}
+              src="/images/envelope/card.png"
+              alt=""
+              onError={() => setLayerError(true)}
+              className="envelope-layer pointer-events-none absolute inset-0 z-10 h-full w-full drop-shadow-[0_12px_18px_rgba(20,5,9,0.55)] will-change-transform"
             />
             <img
               ref={linerRef}
               src="/images/envelope/liner.png"
               alt=""
-              className="pointer-events-none absolute inset-0 h-full w-full object-contain opacity-0"
+              className="envelope-layer pointer-events-none absolute inset-0 z-20 h-full w-full opacity-0"
             />
             <img
               ref={leftRef}
               src="/images/envelope/left.png"
               alt=""
-              className="pointer-events-none absolute inset-0 z-10 h-full w-full object-contain will-change-transform"
+              className="envelope-layer pointer-events-none absolute inset-0 z-30 h-full w-full will-change-transform"
               style={{ transformOrigin: 'left center', transformStyle: 'preserve-3d' }}
             />
             <img
               ref={rightRef}
               src="/images/envelope/right.png"
               alt=""
-              className="pointer-events-none absolute inset-0 z-10 h-full w-full object-contain will-change-transform"
+              className="envelope-layer pointer-events-none absolute inset-0 z-30 h-full w-full will-change-transform"
               style={{ transformOrigin: 'right center', transformStyle: 'preserve-3d' }}
             />
             <img
               ref={bottomRef}
               src="/images/envelope/bottom.png"
               alt=""
-              className="pointer-events-none absolute inset-0 z-20 h-full w-full object-contain will-change-transform"
+              className="envelope-layer pointer-events-none absolute inset-0 z-40 h-full w-full will-change-transform"
               style={{ transformOrigin: 'bottom center', transformStyle: 'preserve-3d' }}
             />
             <div
               ref={flapRef}
-              className="pointer-events-none absolute inset-0 z-30 origin-top will-change-transform"
+              className="pointer-events-none absolute inset-0 z-50 origin-top will-change-transform"
               style={{ transformStyle: 'preserve-3d' }}
             >
               <img
                 src="/images/envelope/flap.png"
                 alt=""
-                className="h-full w-full object-contain"
+                className="envelope-layer h-full w-full"
               />
             </div>
             <img
               ref={sealRef}
               src="/images/envelope/seal.png"
               alt=""
-              className="pointer-events-none absolute inset-0 z-40 h-full w-full object-contain will-change-transform"
+              className="envelope-layer pointer-events-none absolute inset-0 z-[60] h-full w-full will-change-transform"
             />
             <svg
               ref={sealMonogramRef}
               aria-hidden="true"
               viewBox="0 0 100 100"
-              className="pointer-events-none absolute top-1/2 left-1/2 z-50 h-[17%] w-[17%] -translate-x-1/2 -translate-y-1/2"
+              className="pointer-events-none absolute top-1/2 left-1/2 z-[70] h-[17%] w-[17%] -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_2px_2px_rgba(48,27,6,0.55)]"
             >
               <defs>
                 <radialGradient id="seal-face" cx="38%" cy="30%" r="70%">
@@ -362,10 +445,39 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
         </div>
       )}
 
-      {/* Tap to open hint */}
+      <svg
+        ref={flowerRef}
+        aria-hidden="true"
+        viewBox="0 0 120 120"
+        className="pointer-events-none absolute top-1/2 left-1/2 z-40 h-[clamp(76px,18vw,138px)] w-[clamp(76px,18vw,138px)] -translate-x-1/2 -translate-y-1/2 opacity-0 drop-shadow-[0_4px_12px_rgba(112,38,47,0.42)]"
+      >
+        <g transform="translate(60 60)" fill="#D98D87" stroke="#E8C547" strokeWidth="1.25">
+          <path d="M0-10C-22-19-28-39-15-50C-2-54 8-34 0-10Z" />
+          <path d="M0-10C-22-19-28-39-15-50C-2-54 8-34 0-10Z" transform="rotate(45)" />
+          <path d="M0-10C-22-19-28-39-15-50C-2-54 8-34 0-10Z" transform="rotate(90)" />
+          <path d="M0-10C-22-19-28-39-15-50C-2-54 8-34 0-10Z" transform="rotate(135)" />
+          <path d="M0-10C-22-19-28-39-15-50C-2-54 8-34 0-10Z" transform="rotate(180)" />
+          <path d="M0-10C-22-19-28-39-15-50C-2-54 8-34 0-10Z" transform="rotate(225)" />
+          <path d="M0-10C-22-19-28-39-15-50C-2-54 8-34 0-10Z" transform="rotate(270)" />
+          <path d="M0-10C-22-19-28-39-15-50C-2-54 8-34 0-10Z" transform="rotate(315)" />
+          <circle r="11" fill="#D5A849" />
+          <circle r="5" fill="#F6D98A" stroke="none" />
+        </g>
+      </svg>
+      {FLOWER_PETALS.map((_, index) => (
+        <span
+          key={index}
+          ref={(element) => {
+            petalRefs.current[index] = element;
+          }}
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 left-1/2 z-40 h-5 w-3 -translate-x-1/2 -translate-y-1/2 rounded-[85%_12%_82%_16%] border border-[#F5D98D]/75 bg-gradient-to-br from-[#F5D7C6] via-[#D98D87] to-[#9E4650] opacity-0 shadow-[0_2px_6px_rgba(51,11,22,0.28)]"
+        />
+      ))}
+
       <p
         ref={hintRef}
-        className="relative z-20 mt-4 animate-pulse font-sans text-[10px] font-light tracking-[0.28em] text-[#FBF4E4]/80 uppercase motion-reduce:animate-none"
+        className="fixed bottom-20 left-1/2 z-40 -translate-x-1/2 animate-pulse whitespace-nowrap font-sans text-[10px] font-light tracking-[0.28em] text-[#FBF4E4]/85 uppercase motion-reduce:animate-none"
       >
         Tap to open
       </p>

@@ -9,8 +9,7 @@ const FamiliesSection = lazy(() => import('@/sections/FamiliesSection'));
 const EventsSection = lazy(() => import('@/sections/EventsSection'));
 const VenueSection = lazy(() => import('@/sections/VenueSection'));
 const GuestGuideSection = lazy(() => import('@/sections/GuestGuideSection'));
-const PlacesToExploreSection = lazy(() => import('@/sections/PlacesToExploreSection'));
-const GallerySection = lazy(() => import('@/sections/GallerySection'));
+const ContactSection = lazy(() => import('@/sections/ContactSection'));
 const ThankYouSection = lazy(() => import('@/sections/ThankYouSection'));
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
 
@@ -51,10 +50,7 @@ export function App() {
                 <GuestGuideSection />
               </Suspense>
               <Suspense fallback={<SectionFallback />}>
-                <PlacesToExploreSection />
-              </Suspense>
-              <Suspense fallback={<SectionFallback />}>
-                <GallerySection />
+                <ContactSection />
               </Suspense>
             </>
           ) : (

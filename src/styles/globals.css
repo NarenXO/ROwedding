@@ -68,6 +68,35 @@
   }
 }
 
+.envelope-artwork {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  width: 100%;
+  height: 100%;
+  perspective: 1500px;
+  transform-style: preserve-3d;
+}
+
+.envelope-artwork .envelope-layer {
+  object-fit: cover;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+@media (min-width: 768px) {
+  .envelope-artwork {
+    right: auto;
+    left: 50%;
+    width: min(72vw, 56.25svh);
+    transform: translateX(-50%);
+  }
+
+  .envelope-artwork .envelope-layer {
+    object-fit: contain;
+  }
+}
+
 html.lenis,
 html.lenis body {
   height: auto;

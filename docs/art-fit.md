@@ -12,7 +12,8 @@ Evaluated against `#FBF4E4` (Ivory) and `#5C101E` (Maroon). WebP/AVIF sizes are 
 | `flourish-1` | `5.0 KB` / `4.0 KB` | Yes (antique gold `#C9A24B` line) | Yes | **Section Dividers**: replaces divider ornament |
 | `flourish-2` | `4.0 KB` / `3.2 KB` | Yes (antique gold `#C9A24B` line) | Yes | **Section Dividers**: alternate divider ornament |
 | `monogram-ro` | `5.1 KB` / `4.5 KB` | **Maroon-only** (`#EADCC0` cream vanishes on `#FBF4E4`) | Yes | **Thank You**: skipped on ivory `#F5E8CE` (low contrast); kept in `assets.ts` |
-| `arches` | `36.2 KB` / `27.6 KB` | Yes | Yes | **Our Moments / Gallery**: skipped to preserve existing carousel & masonry layout |
+| `embroidery-pattern.svg` | N/A | Subtle gold threadwork | Subtle gold threadwork | **Textile treatment**: repeating brocade-inspired motif across the invitation |
+| `arches` | `36.2 KB` / `27.6 KB` | Yes | Yes | Unused; Gallery and Our Moments sections are not part of the current invitation flow |
 | `couple-window` | `90.3 KB` / `64.5 KB` | Yes | Yes | Unused (kept in `assets.ts`) |
 | `groom-outfit` | `38.9 KB` / `26.6 KB` | Yes | Yes | Unused (kept in `assets.ts`) |
 | `bride-outfit` | `34.4 KB` / `24.1 KB` | Yes | Yes | Unused (kept in `assets.ts`) |

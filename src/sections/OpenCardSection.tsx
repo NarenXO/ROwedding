@@ -19,9 +19,17 @@ export default function OpenCardSection() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-4 border border-accent-primary/25 sm:inset-7"
+        className="pointer-events-none absolute inset-0 opacity-35"
+        style={{
+          backgroundImage: 'url(/images/art/embroidery-pattern.svg)',
+          backgroundSize: '240px 240px',
+        }}
       />
-      <div className="relative mx-auto flex w-full max-w-[920px] flex-col items-center justify-center">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-4 z-10 border border-accent-primary/25 sm:inset-7"
+      />
+      <div className="relative z-10 mx-auto flex w-full max-w-[920px] flex-col items-center justify-center">
         <div className="relative flex min-h-[68svh] w-full items-center justify-center [perspective:1400px]">
           <AnimatePresence mode="wait" initial={false}>
             {!isOpened ? (

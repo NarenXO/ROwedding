@@ -66,7 +66,15 @@ export default function EventsSection() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#F3E9D7] to-transparent"
       />
-      <div className="relative mx-auto w-full max-w-[920px]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-35"
+        style={{
+          backgroundImage: 'url(/images/art/embroidery-pattern.svg)',
+          backgroundSize: '240px 240px',
+        }}
+      />
+      <div className="relative z-10 mx-auto w-full max-w-[920px]">
         <CinematicReveal className="flex flex-col items-center text-center">
           <p className="font-sans text-[10px] font-medium tracking-[0.28em] text-accent-hover uppercase">
             A celebration in three moments

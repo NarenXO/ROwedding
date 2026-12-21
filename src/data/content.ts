@@ -127,14 +127,57 @@ export const SITE_CONTENT = {
       { from: 'CENTRAL', route: 'Suburban EMU → Ambattur' },
       { from: 'AIRPORT', route: 'Metro → Thirumangalam + Cab' },
     ] as const,
+    coimbatore: {
+      title: 'Travel to Coimbatore',
+      introduction: 'For guests joining us for the reception in Coimbatore.',
+      venueName: 'Sri Rama Kalyana Mandapam',
+      venueLocation: 'Coimbatore',
+      directionsUrl: 'https://maps.app.goo.gl/95FHtJkUTVFVq3BeA',
+      scheduleNote: 'Please check current train and flight schedules independently.',
+      transport: [
+        {
+          mode: 'By train',
+          details:
+            'Coimbatore Junction (CBE) is a rail arrival point for the city. Check current services and availability from your departure city.',
+        },
+        {
+          mode: 'By flight',
+          details:
+            'Coimbatore International Airport (CJB) serves the city. Confirm current routes and schedules directly with your airline.',
+        },
+        {
+          mode: 'By road',
+          details:
+            'Plan your route with live navigation and check current road and traffic conditions before travelling.',
+        },
+      ] as const,
+    },
     helpLabel: 'Need help planning?',
     whatsappLabel: 'Message us on WhatsApp',
     whatsappHref: 'https://wa.me/',
   },
 
-  places: {
-    eyebrow: 'Our Moments',
-    title: 'A glimpse of our story',
+  contacts: {
+    eyebrow: 'HERE FOR YOU',
+    heading: 'Family Contacts',
+    groups: [
+      {
+        id: 'groom-side',
+        label: "GROOM'S SIDE",
+        people: [
+          { name: 'Ramesh', phone: '9442735010' },
+          { name: 'Preetha Ramesh', phone: '9442735020' },
+        ],
+      },
+      {
+        id: 'bride-side',
+        label: "BRIDE'S SIDE",
+        people: [
+          { name: 'Chitra Sivakumar', phone: '9789977595' },
+          { name: 'Naren S', phone: '6382463115' },
+        ],
+      },
+    ] as const,
   },
 
   thankYou: {
@@ -268,17 +311,12 @@ export const SITE_CONTENT = {
         id: 'sri-rama-kalyana-mandapam',
         name: 'Sri Rama Kalyana Mandapam',
         location: 'Coimbatore',
-        mapsUrl:
-          'https://www.google.com/maps/dir/?api=1&destination=Sri+Rama+Kalyana+Mandapam%2C+Coimbatore',
+        mapsUrl: 'https://maps.app.goo.gl/95FHtJkUTVFVq3BeA',
         embedUrl:
           'https://www.google.com/maps?q=Sri+Rama+Kalyana+Mandapam%2C+Coimbatore&output=embed',
         events: [{ title: 'Reception', date: '21 February', time: '6:30 PM' }],
       },
     ] satisfies readonly VenueDetails[],
-  },
-
-  gallery: {
-    heading: 'Gallery',
   },
 
   audio: {
