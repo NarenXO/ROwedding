@@ -64,41 +64,58 @@ export default function HeroSection() {
     <section
       id="hero"
       aria-label="Wedding Hero"
-      className="relative flex min-h-[100svh] w-full justify-center overflow-hidden bg-[#FBF4E4]"
+      className="relative flex min-h-[100svh] w-full justify-center overflow-hidden bg-[#F7EFDE]"
     >
-      <div className="relative mx-auto flex min-h-[100svh] w-full max-w-[478px] flex-col items-center justify-center overflow-hidden bg-[#FBF4E4] text-center">
-        {/* Full-bleed composite temple arch + mandapam steps background */}
-        <motion.div
-          ref={bgRef}
-          initial={prefersReducedMotion ? false : { scale: 1.06 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: prefersReducedMotion ? 0 : 1.6, ease: CINEMATIC_EASE }}
-          className="pointer-events-none absolute inset-0 will-change-transform"
-          style={{ zIndex: 'var(--z-art)' }}
-        >
-          <picture className="block h-full w-full">
-            <source
-              type="image/avif"
-              srcSet="/images/illustrations/hero-temple-640w.avif 640w, /images/illustrations/hero-temple.avif 1200w"
-              sizes="(max-width: 478px) 100vw, 478px"
-            />
-            <source
-              type="image/webp"
-              srcSet="/images/illustrations/hero-temple-640w.webp 640w, /images/illustrations/hero-temple.webp 1200w"
-              sizes="(max-width: 478px) 100vw, 478px"
-            />
-            <img
-              src="/images/illustrations/hero-temple.webp"
-              alt="Carved wooden South Indian temple arch framing the wedding mandapam and stone steps"
-              fetchPriority="high"
-              className="h-full w-full object-cover object-bottom"
-            />
-          </picture>
-        </motion.div>
+      {/* Desktop only: blurred copy of the art fills the empty sides */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 hidden md:block"
+        style={{
+          backgroundImage: 'url(/images/illustrations/hero-temple-640w.webp)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center bottom',
+          filter: 'blur(40px)',
+          transform: 'scale(1.2)',
+          opacity: 0.6,
+        }}
+      />
+      <div className="relative mx-auto flex min-h-[100svh] w-full max-w-[478px] flex-col justify-end overflow-hidden bg-[#F7EFDE] text-center">
+        {/* Stage: sized by WIDTH at the art's true ratio, so nothing is ever cropped.
+            Taller phones get extra ivory above (same colour as the art's top edge). */}
+        <div className="relative w-full" style={{ aspectRatio: '1200 / 2133' }}>
+          <motion.div
+            ref={bgRef}
+            initial={prefersReducedMotion ? false : { scale: 1.04 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 1.6, ease: CINEMATIC_EASE }}
+            className="pointer-events-none absolute inset-0 will-change-transform"
+            style={{ zIndex: 'var(--z-art)' }}
+          >
+            <picture className="block h-full w-full">
+              <source
+                type="image/avif"
+                srcSet="/images/illustrations/hero-temple-640w.avif 640w, /images/illustrations/hero-temple.avif 1200w"
+                sizes="(max-width: 478px) 100vw, 478px"
+              />
+              <source
+                type="image/webp"
+                srcSet="/images/illustrations/hero-temple-640w.webp 640w, /images/illustrations/hero-temple.webp 1200w"
+                sizes="(max-width: 478px) 100vw, 478px"
+              />
+              <img
+                src="/images/illustrations/hero-temple.webp"
+                width={1200}
+                height={2133}
+                alt="Carved wooden South Indian temple arch framing the wedding mandapam and stone steps"
+                fetchPriority="high"
+                className="block h-full w-full object-contain"
+              />
+            </picture>
+          </motion.div>
 
         {/* Foreground Content in upper-middle area */}
         <div
-          className="relative flex w-full flex-col items-center px-6 pt-10 pb-28"
+          className="absolute inset-x-0 top-[7%] flex w-full flex-col items-center px-6"
           style={{ zIndex: 'var(--z-content)' }}
         >
           {/* 3-line tiny italic quote */}
@@ -151,6 +168,8 @@ export default function HeroSection() {
               ))}
             </div>
           </CinematicReveal>
+        </div>
+
         </div>
 
         {/* 14vh feather at bottom into Families */}

@@ -26,7 +26,7 @@ export default function GuestGuideSection() {
             src={INVITATION_ASSETS.coupleStairs.src}
             alt={INVITATION_ASSETS.coupleStairs.alt}
             loading="lazy"
-            className="h-56 w-full object-cover will-change-transform"
+            className="aspect-[1200/914] h-auto w-full object-cover will-change-transform"
           />
           <div
             aria-hidden="true"

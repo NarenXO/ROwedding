@@ -22,10 +22,10 @@ export default function OpenCardSection() {
         {/* Full-bleed couple-full photo + warm maroon 18% tint + vignette */}
         <img
           ref={photoRef}
-          src={INVITATION_ASSETS.coupleFull.src}
-          alt={INVITATION_ASSETS.coupleFull.alt}
+          src={INVITATION_ASSETS.coupleClose.src}
+          alt={INVITATION_ASSETS.coupleClose.alt}
           loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover will-change-transform"
+          className="absolute inset-0 h-full w-full object-cover object-[50%_32%] will-change-transform"
         />
         <div
           aria-hidden="true"

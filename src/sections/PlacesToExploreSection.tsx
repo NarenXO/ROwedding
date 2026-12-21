@@ -42,9 +42,16 @@ export default function PlacesToExploreSection() {
           <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-accent-primary/35 bg-bg-surface shadow-[var(--shadow-medium)]">
             <img
               src={current.src}
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              className="absolute inset-0 h-full w-full scale-110 object-cover opacity-70 blur-2xl"
+            />
+            <img
+              src={current.src}
               alt={current.alt}
               loading="lazy"
-              className="h-full w-full object-cover"
+              className="relative h-full w-full object-contain"
             />
 
             {/* Counter badge top-right */}
