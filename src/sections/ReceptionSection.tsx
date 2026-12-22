@@ -62,7 +62,7 @@ export default function ReceptionSection() {
         <CinematicReveal delay={0.12} className="mt-6 w-full">
           <div className="rounded-2xl border border-white/15 bg-[#530B19]/75 px-5 py-4 backdrop-blur-xs">
             <p className="font-display text-xl text-white">{reception.title}</p>
-            <p className="mt-1 font-sans text-sm font-semibold tracking-[0.12em] text-[#D8C297] uppercase">
+            <p className="mt-1 font-time text-sm font-semibold tracking-[0.08em] text-[#D8C297]">
               {reception.timeOnwards}
             </p>
           </div>

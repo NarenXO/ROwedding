@@ -60,8 +60,8 @@ export const SITE_CONTENT = {
   families: {
     eyebrow: 'WITH THE BLESSINGS OF',
     heading: 'Our Families',
-    groomLabel: 'THE GROOM',
-    brideLabel: 'THE BRIDE',
+    groomLabel: "Groom's Side",
+    brideLabel: "Bride's Side",
     groom: {
       role: 'Son of',
       parents: 'Mr. Ramesh & Mrs. Preetha Ramesh',

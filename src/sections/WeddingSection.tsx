@@ -74,7 +74,7 @@ export default function WeddingSection() {
                       <p className="font-display text-lg leading-tight font-semibold text-text-primary">
                         {item.title}
                       </p>
-                      <p className="mt-1 font-sans text-xs font-medium leading-relaxed tracking-[0.04em] text-text-secondary sm:text-sm">
+                      <p className="mt-1 font-time text-xs font-medium leading-relaxed tracking-[0.03em] text-text-secondary sm:text-sm">
                         {item.time}
                       </p>
                     </div>
