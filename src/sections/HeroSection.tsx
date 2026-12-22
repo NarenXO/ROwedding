@@ -1,6 +1,6 @@
 import { Fragment, memo, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { CINEMATIC_EASE } from '@/components';
+import { CINEMATIC_EASE, SectionCorners } from '@/components';
 import { INVITATION_ASSETS } from '@/data/assets';
 import { SITE_CONTENT } from '@/data/content';
 import { useAnimationContext } from '@/providers';
@@ -26,7 +26,7 @@ const CountdownUnit = memo(function CountdownUnit({
   label: string;
 }) {
   return (
-    <div className="flex min-w-[54px] flex-col items-center px-2.5 sm:min-w-[68px] sm:px-4">
+    <div className="flex min-w-[56px] flex-col items-center px-2.5 sm:min-w-[70px] sm:px-4">
       <span className="font-display text-2xl leading-none font-semibold text-[#FFF9EE] tabular-nums sm:text-3xl">
         {String(value).padStart(2, '0')}
       </span>
@@ -75,30 +75,44 @@ export default function HeroSection() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(210,183,126,0.14)_0%,transparent_62%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(210,183,126,0.16)_0%,transparent_64%)]"
       />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-1.5 border border-[#C7AA73]/40 sm:inset-3"
       />
+      <SectionCorners tone="light" />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 z-10 h-2 zari-rail opacity-80"
       />
 
       <div className="relative z-10 mx-auto flex w-full max-w-[560px] flex-col items-center text-center">
-        {/* Subtle temple-inspired ornamental divider above artwork */}
+        {/* Subtle temple-inspired ornamental divider above quote & artwork */}
         <motion.div
           aria-hidden="true"
           initial={prefersReducedMotion ? false : { opacity: 0, scaleX: 0.85 }}
           animate={{ opacity: 1, scaleX: 1 }}
           transition={{ duration: prefersReducedMotion ? 0 : 0.9, ease: CINEMATIC_EASE }}
-          className="mb-3 flex items-center justify-center gap-3"
+          className="mb-2 flex items-center justify-center gap-3"
         >
           <span className="h-px w-10 bg-gradient-to-r from-transparent to-[#D2B77E]/75 sm:w-16" />
-          <span className="text-[11px] leading-none text-[#E4C78D]">❖</span>
+          <svg width="20" height="12" viewBox="0 0 24 14" fill="none" className="text-[#E4C78D]">
+            <path d="M2 7L5 4L8 7L5 10Z" stroke="currentColor" strokeWidth="1" />
+            <path d="M12 1.5C13.8 4 13.8 6.5 12 8.5C10.2 6.5 10.2 4 12 1.5Z" stroke="currentColor" strokeWidth="1" />
+            <path d="M16 7L19 4L22 7L19 10Z" stroke="currentColor" strokeWidth="1" />
+          </svg>
           <span className="h-px w-10 bg-gradient-to-l from-transparent to-[#D2B77E]/75 sm:w-16" />
         </motion.div>
+
+        <motion.p
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.9, delay: 0.1, ease: CINEMATIC_EASE }}
+          className="mb-3 max-w-[340px] font-display text-sm italic tracking-[0.08em] text-[#E4D1A8] sm:max-w-[420px] sm:text-base"
+        >
+          Two hearts. One promise. A lifetime together.
+        </motion.p>
 
         <motion.figure
           initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.985 }}
@@ -107,18 +121,18 @@ export default function HeroSection() {
             duration: prefersReducedMotion ? 0 : 1.1,
             ease: CINEMATIC_EASE,
           }}
-          className="relative mx-auto aspect-[1200/2133] w-[min(93vw,calc(78svh*0.5625))] max-w-[490px] overflow-hidden border border-[#C7AA73]/65 bg-[#F7F1E5] shadow-[0_22px_54px_rgba(20,5,9,0.4),0_0_32px_rgba(210,183,126,0.12)]"
+          className="relative mx-auto aspect-[1200/1820] w-[min(95vw,calc(74svh*0.659))] max-w-[520px] overflow-hidden border border-[#C7AA73]/65 bg-[#F7F1E5] shadow-[0_22px_54px_rgba(20,5,9,0.42),0_0_36px_rgba(210,183,126,0.14)]"
         >
           <picture className="block h-full w-full">
             <source
               type="image/avif"
               srcSet={templeArch.avifSrcSet}
-              sizes="(min-width: 768px) 490px, 93vw"
+              sizes="(min-width: 768px) 520px, 95vw"
             />
             <source
               type="image/webp"
               srcSet={templeArch.webpSrcSet}
-              sizes="(min-width: 768px) 490px, 93vw"
+              sizes="(min-width: 768px) 520px, 95vw"
             />
             <img
               src={templeArch.src}
@@ -127,11 +141,11 @@ export default function HeroSection() {
               alt={templeArch.alt}
               fetchPriority="high"
               decoding="async"
-              className="h-full w-full object-contain"
+              className="h-full w-full scale-[1.09] object-cover object-[50%_58%]"
             />
           </picture>
 
-          <div className="pointer-events-none absolute inset-x-0 top-[44.5%] flex -translate-y-1/2 items-center justify-center px-6">
+          <div className="pointer-events-none absolute inset-x-0 top-[42.5%] flex -translate-y-1/2 items-center justify-center px-6">
             <h1 className="flex flex-col items-center justify-center text-center font-hero-names leading-[1.02] tracking-[0.015em] text-[#4A121D] [text-shadow:0_1px_12px_rgba(255,248,236,0.92)]">
               <motion.span
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
@@ -182,7 +196,7 @@ export default function HeroSection() {
             delay: prefersReducedMotion ? 0 : 0.65,
             ease: CINEMATIC_EASE,
           }}
-          className="mt-3.5 flex flex-col items-center gap-1 text-center"
+          className="mt-3 flex flex-col items-center gap-0.5 text-center"
         >
           <p className="font-sans text-sm font-semibold tracking-[0.14em] text-[#FFF9EE] uppercase sm:text-base">
             18 February 2027
@@ -200,16 +214,37 @@ export default function HeroSection() {
             delay: prefersReducedMotion ? 0 : 0.78,
             ease: CINEMATIC_EASE,
           }}
-          className="mt-4 flex flex-col items-center text-center"
+          className="mt-3.5 flex flex-col items-center text-center"
         >
           <p className="font-sans text-[11px] font-medium tracking-[0.26em] text-[#DFC99B] uppercase">
             Our Celebration Begins In
           </p>
-          <div
+
+          <motion.div
+            animate={
+              prefersReducedMotion
+                ? undefined
+                : {
+                    boxShadow: [
+                      '0 14px 38px rgba(20,5,9,0.3), 0 0 18px rgba(210,183,126,0.1)',
+                      '0 14px 38px rgba(20,5,9,0.3), 0 0 32px rgba(210,183,126,0.22)',
+                      '0 14px 38px rgba(20,5,9,0.3), 0 0 18px rgba(210,183,126,0.1)',
+                    ],
+                  }
+            }
+            transition={
+              prefersReducedMotion
+                ? undefined
+                : { duration: 5.5, repeat: Infinity, ease: 'easeInOut' }
+            }
             role="timer"
             aria-label={countdown.timerAriaLabel}
-            className="mt-2.5 flex items-center justify-center border border-[#C7AA73]/50 bg-[#2B0D14]/65 px-2 py-3 shadow-[0_14px_38px_rgba(20,5,9,0.28),0_0_24px_rgba(210,183,126,0.12)]"
+            className="relative mt-2 flex items-center justify-center border border-[#C7AA73]/55 bg-[#2B0D14]/70 px-2.5 py-3"
           >
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-1 border border-[#C7AA73]/20"
+            />
             {units.map((unit, index) => (
               <Fragment key={unit.label}>
                 <CountdownUnit value={unit.value} label={unit.label} />
@@ -218,7 +253,7 @@ export default function HeroSection() {
                 )}
               </Fragment>
             ))}
-          </div>
+          </motion.div>
         </motion.div>
       </div>
     </section>

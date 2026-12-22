@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { CinematicReveal, HairlineDivider, useScrubParallax } from '@/components';
+import { CinematicReveal, HairlineDivider, SectionCorners, SectionEmbellishment, useScrubParallax } from '@/components';
 import { INVITATION_ASSETS } from '@/data/assets';
 import { SITE_CONTENT } from '@/data/content';
 
@@ -35,6 +35,8 @@ export default function FamiliesSection() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-3 border border-[#C7AA73]/65 sm:inset-5"
       />
+      <SectionCorners tone="light" />
+      <SectionEmbellishment theme="lotus" tone="light" />
       <div className="relative z-10 mx-auto flex w-full max-w-[1120px] flex-col items-center justify-center text-center">
         <CinematicReveal>
           <p className="font-sans text-[11px] font-semibold tracking-[0.3em] text-[#E3C994] uppercase">

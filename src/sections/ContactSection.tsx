@@ -1,4 +1,4 @@
-import { CinematicReveal, HairlineDivider } from '@/components';
+import { CinematicReveal, HairlineDivider, SectionCorners, SectionEmbellishment } from '@/components';
 import { SITE_CONTENT } from '@/data/content';
 
 export default function ContactSection() {
@@ -20,6 +20,8 @@ export default function ContactSection() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-3 border border-[#C7AA73]/35 sm:inset-5"
       />
+      <SectionCorners tone="light" />
+      <SectionEmbellishment theme="border" tone="light" />
 
       <div className="relative mx-auto w-full max-w-[980px]">
         <CinematicReveal className="flex flex-col items-center text-center">

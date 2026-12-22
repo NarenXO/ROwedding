@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll } from 'framer-motion';
-import { CinematicReveal, HairlineDivider } from '@/components';
+import { CinematicReveal, HairlineDivider, SectionCorners, SectionEmbellishment } from '@/components';
 import { SITE_CONTENT } from '@/data/content';
 import { useAnimationContext } from '@/providers';
 
@@ -72,6 +72,8 @@ export default function EventsSection() {
       />
       <div aria-hidden="true" className="pointer-events-none absolute inset-y-10 left-2 w-2 zari-rail opacity-45 sm:left-4" />
       <div aria-hidden="true" className="pointer-events-none absolute inset-y-10 right-2 w-2 zari-rail opacity-45 sm:right-4" />
+      <SectionCorners tone="gold" />
+      <SectionEmbellishment theme="pillars" tone="gold" />
       <div className="relative z-10 mx-auto w-full max-w-[920px]">
         <CinematicReveal className="flex flex-col items-center text-center">
           <p className="font-sans text-[11px] font-medium tracking-[0.28em] text-accent-hover uppercase">

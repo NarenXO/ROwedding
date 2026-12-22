@@ -1,4 +1,4 @@
-import { CinematicReveal, HairlineDivider } from '@/components';
+import { CinematicReveal, HairlineDivider, SectionCorners, SectionEmbellishment } from '@/components';
 import { SITE_CONTENT } from '@/data/content';
 
 export default function ThankYouSection() {
@@ -18,6 +18,8 @@ export default function ThankYouSection() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-[14vh] bg-gradient-to-b from-[#FBF4E4] to-transparent"
       />
+      <SectionCorners tone="gold" />
+      <SectionEmbellishment theme="wreath" tone="gold" />
       <div className="relative z-10 mx-auto flex w-full max-w-[760px] flex-col items-center border-y border-accent-primary/20 px-5 py-7 text-center sm:px-12 sm:py-8">
         <CinematicReveal>
           <span aria-hidden="true" className="text-xl text-accent-primary">

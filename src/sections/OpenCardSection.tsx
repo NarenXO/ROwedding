@@ -1,4 +1,4 @@
-import { CinematicReveal } from '@/components';
+import { CinematicReveal, SectionCorners, SectionEmbellishment } from '@/components';
 import { INVITATION_ASSETS } from '@/data/assets';
 import { SITE_CONTENT } from '@/data/content';
 
@@ -23,6 +23,8 @@ export default function OpenCardSection() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-3 z-10 border border-accent-primary/25 sm:inset-5"
       />
+      <SectionCorners tone="gold" />
+      <SectionEmbellishment theme="vines" tone="gold" />
       <div className="relative z-10 mx-auto flex w-full max-w-[920px] flex-col items-center justify-center">
         <CinematicReveal className="w-full max-w-[780px]">
           <article className="grid w-full overflow-hidden border border-accent-primary/60 bg-[#FFFCF5] shadow-[0_26px_64px_rgba(74,18,29,0.22)] md:grid-cols-[0.82fr_1.18fr]">

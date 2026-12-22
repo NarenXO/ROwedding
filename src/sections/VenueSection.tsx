@@ -1,4 +1,4 @@
-import { HairlineDivider } from '@/components';
+import { HairlineDivider, SectionCorners, SectionEmbellishment } from '@/components';
 import { SITE_CONTENT } from '@/data/content';
 
 export default function VenueSection() {
@@ -22,6 +22,8 @@ export default function VenueSection() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-3 border border-accent-primary/20 sm:inset-5"
       />
+      <SectionCorners tone="gold" />
+      <SectionEmbellishment theme="compass" tone="gold" />
 
       <div className="relative z-10 mx-auto w-full max-w-[820px]">
         <div className="flex flex-col items-center text-center">
