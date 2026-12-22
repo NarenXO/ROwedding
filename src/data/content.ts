@@ -193,7 +193,7 @@ export const SITE_CONTENT = {
     events: [
       {
         id: 'engagement',
-        title: 'Engagement',
+        title: 'Engagement / Reception',
         date: '17 February 2027',
         time: '6:30 PM onwards',
         venueLines: ['Sam Mahal', 'Ambattur', 'Chennai'],

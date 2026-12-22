@@ -132,30 +132,30 @@ export default function EventsSection() {
                         : 'sm:col-start-1 sm:text-right'
                     } ${
                       isActive
-                        ? 'border-accent-primary/50 bg-[#FFFCF5] shadow-[var(--shadow-medium)]'
-                        : 'border-accent-primary/20 bg-[#FFFCF5]/55 shadow-[var(--shadow-soft)]'
+                        ? 'border-accent-primary/60 bg-[#FFFCF5] shadow-[var(--shadow-medium)]'
+                        : 'border-accent-primary/35 bg-[#FFFCF5]/92 shadow-[var(--shadow-soft)]'
                     }`}
                   >
-                    <p className="font-sans text-[9px] font-medium tracking-[0.25em] text-accent-hover uppercase">
+                    <p className="font-sans text-[11px] font-semibold tracking-[0.25em] text-[#765523] uppercase">
                       Event {String(index + 1).padStart(2, '0')}
                     </p>
                     <h3
                       id={`journey-event-${event.id}`}
-                      className={`mt-1 font-display text-3xl leading-tight font-semibold tracking-[-0.02em] transition-colors duration-500 sm:text-4xl ${
-                        isActive ? 'text-maroon-primary' : 'text-text-primary'
+                      className={`mt-1 font-display text-[2rem] leading-tight font-semibold tracking-[-0.02em] [text-shadow:0_1px_1px_rgba(255,252,245,0.85)] transition-colors duration-500 sm:text-[2.5rem] ${
+                        isActive ? 'text-maroon-primary' : 'text-[#4A121D]'
                       }`}
                     >
                       {event.title}
                     </h3>
-                    <p className="mt-3 font-sans text-sm font-semibold tracking-[0.1em] text-text-primary uppercase sm:text-base">
+                    <p className="mt-3 font-sans text-base font-semibold tracking-[0.08em] text-[#4A121D] uppercase sm:text-lg">
                       {event.date}
                     </p>
                     {event.time && (
-                      <p className="mt-1 font-sans text-sm font-medium tracking-[0.06em] text-text-secondary sm:text-base">
+                      <p className="mt-1 font-sans text-base font-medium tracking-[0.04em] text-[#5C222C] sm:text-lg">
                         {event.time}
                       </p>
                     )}
-                    <div className="mt-4 font-display text-base leading-relaxed text-text-secondary sm:text-lg">
+                    <div className="mt-4 font-display text-lg leading-relaxed font-medium text-[#4A121D]/90 sm:text-xl">
                       {event.venueLines.map((line) => (
                         <p key={line}>{line}</p>
                       ))}
