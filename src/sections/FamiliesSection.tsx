@@ -12,7 +12,7 @@ export default function FamiliesSection() {
     <section
       id="families"
       aria-labelledby="families-heading"
-      className="relative flex min-h-[100svh] w-full justify-center overflow-hidden bg-[#3A171D] px-5 py-20 text-[#FBF4E4] sm:px-8 sm:py-24"
+      className="relative flex w-full justify-center overflow-x-clip bg-[#3A171D] px-5 py-16 text-[#FBF4E4] sm:px-8 sm:py-20"
     >
       <div
         ref={rangoliRef}
@@ -33,7 +33,7 @@ export default function FamiliesSection() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-3 border border-[#C7AA73]/65 sm:inset-6"
+        className="pointer-events-none absolute inset-3 border border-[#C7AA73]/65 sm:inset-5"
       />
       <div className="relative z-10 mx-auto flex w-full max-w-[1120px] flex-col items-center justify-center text-center">
         <CinematicReveal>
@@ -50,7 +50,7 @@ export default function FamiliesSection() {
 
         <HairlineDivider
           variant="ornament"
-          className="my-8 [&_span]:bg-[#C7AA73]/55 [&_span]:text-[#E3C994]"
+          className="my-6 [&_span]:bg-[#C7AA73]/55 [&_span]:text-[#E3C994]"
         />
 
         <div className="grid w-full grid-cols-1 items-stretch gap-4 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:items-center md:gap-6">
@@ -87,7 +87,7 @@ export default function FamiliesSection() {
           </CinematicReveal>
         </div>
 
-        <p className="mt-10 font-display text-sm italic tracking-[0.08em] text-[#FBF4E4]/85">
+        <p className="mt-8 font-display text-sm italic tracking-[0.08em] text-[#FBF4E4]/85">
           {couple.groomFull} {couple.connector} {couple.brideFull}
         </p>
       </div>

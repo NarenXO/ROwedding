@@ -8,7 +8,7 @@ export default function ThankYouSection() {
     <footer
       id="thank-you"
       aria-label="Thank You"
-      className="relative flex w-full justify-center overflow-hidden bg-[#F8F1E3] px-4 pt-16 pb-20"
+      className="relative flex w-full justify-center overflow-x-clip bg-[#F8F1E3] px-4 pt-12 pb-14 sm:pt-14 sm:pb-16"
     >
       <div
         aria-hidden="true"
@@ -18,7 +18,7 @@ export default function ThankYouSection() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-[14vh] bg-gradient-to-b from-[#FBF4E4] to-transparent"
       />
-      <div className="relative z-10 mx-auto flex w-full max-w-[760px] flex-col items-center border-y border-accent-primary/20 px-5 py-10 text-center sm:px-12">
+      <div className="relative z-10 mx-auto flex w-full max-w-[760px] flex-col items-center border-y border-accent-primary/20 px-5 py-8 text-center sm:px-12 sm:py-10">
         <CinematicReveal>
           <span aria-hidden="true" className="text-xl text-accent-primary">
             {couple.heartSymbol}
@@ -30,7 +30,7 @@ export default function ThankYouSection() {
           <p className="mt-4 font-script text-3xl text-maroon-primary">{thankYou.signOff}</p>
         </CinematicReveal>
 
-        <HairlineDivider variant="short" className="my-8" />
+        <HairlineDivider variant="short" className="my-6" />
 
         <p className="font-sans text-[9px] tracking-[0.24em] text-text-muted uppercase">
           {thankYou.credit}

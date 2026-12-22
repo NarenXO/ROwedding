@@ -8,7 +8,7 @@ export default function ContactSection() {
     <section
       id="contacts"
       aria-labelledby="contacts-heading"
-      className="relative w-full overflow-hidden bg-[#2B0D16] px-5 py-20 text-[#FBF4E4] sm:px-8 sm:py-28"
+      className="relative w-full overflow-x-clip bg-[#2B0D16] px-5 py-14 text-[#FBF4E4] sm:px-8 sm:py-20"
     >
       <div
         aria-hidden="true"
@@ -18,7 +18,7 @@ export default function ContactSection() {
       <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-2 zari-rail opacity-50 sm:w-3" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-4 border border-[#C7AA73]/35 sm:inset-7"
+        className="pointer-events-none absolute inset-3 border border-[#C7AA73]/35 sm:inset-5"
       />
 
       <div className="relative mx-auto w-full max-w-[980px]">
@@ -32,10 +32,10 @@ export default function ContactSection() {
           >
             {contacts.heading}
           </h2>
-          <HairlineDivider variant="ornament" className="mt-6 [&_span]:bg-[#C7AA73]/45 [&_span]:text-[#D8C297]" />
+          <HairlineDivider variant="ornament" className="mt-5 [&_span]:bg-[#C7AA73]/45 [&_span]:text-[#D8C297]" />
         </CinematicReveal>
 
-        <div className="mt-10 grid grid-cols-1 gap-5 md:mt-14 md:grid-cols-2 md:gap-7">
+        <div className="mt-8 grid grid-cols-1 gap-5 md:mt-10 md:grid-cols-2 md:gap-7">
           {contacts.groups.map((group, index) => (
             <CinematicReveal key={group.id} delay={0.08 * index}>
               <article className="h-full border border-[#C7AA73]/40 bg-[#431821]/90 p-5 shadow-[0_20px_48px_rgba(0,0,0,0.24)] backdrop-blur-sm sm:p-7">

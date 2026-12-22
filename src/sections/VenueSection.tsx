@@ -8,15 +8,19 @@ export default function VenueSection() {
     <section
       id="venues"
       aria-labelledby="venues-heading"
-      className="relative w-full overflow-x-clip bg-[#F3E9D7] px-5 py-20 sm:px-8 sm:py-28"
+      className="relative w-full overflow-x-clip bg-[#F3E9D7] px-5 py-14 sm:px-8 sm:py-20"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#FBF4E4] to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#FBF4E4] to-transparent"
       />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-2 zari-rail opacity-50"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-3 border border-accent-primary/20 sm:inset-5"
       />
 
       <div className="relative z-10 mx-auto w-full max-w-[820px]">
@@ -27,14 +31,14 @@ export default function VenueSection() {
           >
             Venue Details
           </h2>
-          <HairlineDivider variant="ornament" className="mt-6" />
+          <HairlineDivider variant="ornament" className="mt-5" />
         </div>
 
-        <div className="mt-12 divide-y divide-accent-primary/25 border-y border-accent-primary/25 sm:mt-16">
+        <div className="mt-9 divide-y divide-accent-primary/25 border-y border-accent-primary/25 sm:mt-12">
           {venue.destinations.map((destination) => (
             <article
               key={destination.id}
-              className="grid grid-cols-1 items-center gap-6 py-10 sm:grid-cols-[200px_minmax(0,1fr)] sm:gap-10 sm:py-12"
+              className="grid grid-cols-1 items-center gap-6 py-8 sm:grid-cols-[200px_minmax(0,1fr)] sm:gap-10 sm:py-10"
             >
               <div className="mx-auto h-[156px] w-[156px] shrink-0 overflow-hidden rounded-2xl border border-accent-primary/40 bg-[#FFFCF5] p-1 shadow-[var(--shadow-soft)] [contain:layout_paint] sm:mx-0 sm:h-[200px] sm:w-[200px]">
                 <iframe
