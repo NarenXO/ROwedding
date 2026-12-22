@@ -8,7 +8,7 @@ export default function VenueSection() {
     <section
       id="venues"
       aria-labelledby="venues-heading"
-      className="relative w-full overflow-x-clip bg-[#F3E9D7] px-5 py-14 sm:px-8 sm:py-20"
+      className="relative w-full overflow-x-clip bg-[#F3E9D7] px-4 py-11 sm:px-8 sm:py-16"
     >
       <div
         aria-hidden="true"
@@ -27,18 +27,18 @@ export default function VenueSection() {
         <div className="flex flex-col items-center text-center">
           <h2
             id="venues-heading"
-            className="font-display text-[clamp(2.2rem,6vw,3.4rem)] leading-tight font-semibold tracking-[-0.02em] text-text-primary"
+            className="font-display text-[clamp(2.4rem,6.2vw,3.6rem)] leading-tight font-semibold tracking-[-0.02em] text-text-primary"
           >
             Venue Details
           </h2>
           <HairlineDivider variant="ornament" className="mt-5" />
         </div>
 
-        <div className="mt-9 divide-y divide-accent-primary/25 border-y border-accent-primary/25 sm:mt-12">
+        <div className="mt-7 divide-y divide-accent-primary/25 border-y border-accent-primary/25 sm:mt-10">
           {venue.destinations.map((destination) => (
             <article
               key={destination.id}
-              className="grid grid-cols-1 items-center gap-6 py-8 sm:grid-cols-[200px_minmax(0,1fr)] sm:gap-10 sm:py-10"
+              className="grid grid-cols-1 items-center gap-5 py-6 sm:grid-cols-[200px_minmax(0,1fr)] sm:gap-9 sm:py-8"
             >
               <div className="mx-auto h-[156px] w-[156px] shrink-0 overflow-hidden rounded-2xl border border-accent-primary/40 bg-[#FFFCF5] p-1 shadow-[var(--shadow-soft)] [contain:layout_paint] sm:mx-0 sm:h-[200px] sm:w-[200px]">
                 <iframe
@@ -53,23 +53,23 @@ export default function VenueSection() {
               </div>
 
               <div className="flex flex-col items-center text-center sm:items-start sm:text-left">
-                <h3 className="font-display text-[clamp(1.75rem,5vw,2.35rem)] leading-tight font-semibold tracking-[-0.02em] text-text-primary">
+                <h3 className="font-display text-[clamp(1.85rem,5.2vw,2.5rem)] leading-tight font-semibold tracking-[-0.02em] text-text-primary">
                   {destination.name}
                 </h3>
-                <p className="mt-1.5 font-sans text-sm font-medium tracking-[0.1em] text-text-secondary uppercase">
+                <p className="mt-1 font-sans text-[0.9375rem] font-medium tracking-[0.1em] text-text-secondary uppercase sm:text-base">
                   {destination.location}
                 </p>
 
-                <div className="mt-5 w-full space-y-3 border-t border-accent-primary/20 pt-4">
+                <div className="mt-4 w-full space-y-2.5 border-t border-accent-primary/20 pt-3.5">
                   {destination.events.map((event) => (
                     <div
                       key={event.title}
                       className="flex flex-col items-center gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
                     >
-                      <p className="font-display text-lg font-semibold text-maroon-primary sm:text-xl">
+                      <p className="font-display text-xl font-semibold text-maroon-primary sm:text-[1.375rem]">
                         {event.title}
                       </p>
-                      <p className="font-sans text-sm font-medium tracking-[0.04em] text-text-primary">
+                      <p className="font-sans text-[0.9375rem] font-medium tracking-[0.04em] text-text-primary sm:text-base">
                         {event.date}{' '}
                         <span aria-hidden="true" className="mx-1.5 text-accent-primary">
                           ·

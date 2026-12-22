@@ -1,7 +1,7 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { AppProviders } from '@/providers';
 import { GlobalLayout, MainLayout } from '@/layouts';
-import { EnvelopeIntro, LoadingScreen } from '@/components';
+import { EnvelopeIntro, FlowerShower, LoadingScreen } from '@/components';
 
 const HeroSection = lazy(() => import('@/sections/HeroSection'));
 const OpenCardSection = lazy(() => import('@/sections/OpenCardSection'));
@@ -22,11 +22,13 @@ const isRootPath = (): boolean => {
 
 export function App() {
   const showHome = isRootPath();
+  const [showFlowerShower, setShowFlowerShower] = useState(false);
 
   return (
     <AppProviders>
       <GlobalLayout loadingScreen={showHome ? <LoadingScreen /> : undefined}>
-        {showHome && <EnvelopeIntro />}
+        {showHome && <EnvelopeIntro onComplete={() => setShowFlowerShower(true)} />}
+        {showHome && <FlowerShower active={showFlowerShower} />}
         <MainLayout>
           {showHome ? (
             <>

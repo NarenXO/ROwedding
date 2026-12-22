@@ -12,7 +12,7 @@ export default function FamiliesSection() {
     <section
       id="families"
       aria-labelledby="families-heading"
-      className="relative flex w-full justify-center overflow-x-clip bg-[#3A171D] px-5 py-16 text-[#FBF4E4] sm:px-8 sm:py-20"
+      className="relative flex w-full justify-center overflow-x-clip bg-[#3A171D] px-4 py-12 text-[#FBF4E4] sm:px-8 sm:py-16"
     >
       <div
         ref={rangoliRef}
@@ -37,12 +37,12 @@ export default function FamiliesSection() {
       />
       <div className="relative z-10 mx-auto flex w-full max-w-[1120px] flex-col items-center justify-center text-center">
         <CinematicReveal>
-          <p className="font-sans text-[10px] font-semibold tracking-[0.3em] text-[#E3C994] uppercase">
+          <p className="font-sans text-[11px] font-semibold tracking-[0.3em] text-[#E3C994] uppercase">
             {families.eyebrow}
           </p>
           <h2
             id="families-heading"
-            className="mt-2 font-display text-[clamp(2.4rem,6vw,3.8rem)] font-semibold tracking-[-0.02em] text-[#FBF4E4]"
+            className="mt-2 font-display text-[clamp(2.5rem,6.5vw,4rem)] font-semibold tracking-[-0.02em] text-[#FBF4E4]"
           >
             {families.heading}
           </h2>
@@ -50,19 +50,19 @@ export default function FamiliesSection() {
 
         <HairlineDivider
           variant="ornament"
-          className="my-6 [&_span]:bg-[#C7AA73]/55 [&_span]:text-[#E3C994]"
+          className="my-5 [&_span]:bg-[#C7AA73]/55 [&_span]:text-[#E3C994]"
         />
 
         <div className="grid w-full grid-cols-1 items-stretch gap-4 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:items-center md:gap-6">
           <CinematicReveal delay={0.06}>
-            <article className="h-full border border-[#C7AA73]/55 bg-[#261018]/85 px-5 py-7 shadow-[0_18px_42px_rgba(12,4,8,0.34)] backdrop-blur-sm sm:px-8 sm:py-9">
-              <p className="font-sans text-[9px] font-semibold tracking-[0.28em] text-[#E3C994] uppercase">
+            <article className="h-full border border-[#C7AA73]/55 bg-[#261018]/85 px-5 py-6 shadow-[0_18px_42px_rgba(12,4,8,0.34)] backdrop-blur-sm sm:px-8 sm:py-7">
+              <p className="font-sans text-[11px] font-semibold tracking-[0.28em] text-[#E3C994] uppercase">
                 {families.groomLabel}
               </p>
-              <p className="mt-4 font-display text-lg leading-relaxed text-[#FBF4E4] sm:text-xl">
+              <p className="mt-3 font-display text-[1.25rem] leading-relaxed text-[#FBF4E4] sm:text-[1.375rem]">
                 {families.groom.parents}
               </p>
-              <p className="mt-2 font-sans text-xs font-medium tracking-[0.16em] text-[#E3C994] uppercase">
+              <p className="mt-2 font-sans text-sm font-medium tracking-[0.16em] text-[#E3C994] uppercase">
                 {families.groom.place}
               </p>
             </article>
@@ -73,21 +73,21 @@ export default function FamiliesSection() {
           </CinematicReveal>
 
           <CinematicReveal delay={0.18}>
-            <article className="h-full border border-[#C7AA73]/55 bg-[#261018]/85 px-5 py-7 shadow-[0_18px_42px_rgba(12,4,8,0.34)] backdrop-blur-sm sm:px-8 sm:py-9">
-              <p className="font-sans text-[9px] font-semibold tracking-[0.28em] text-[#E3C994] uppercase">
+            <article className="h-full border border-[#C7AA73]/55 bg-[#261018]/85 px-5 py-6 shadow-[0_18px_42px_rgba(12,4,8,0.34)] backdrop-blur-sm sm:px-8 sm:py-7">
+              <p className="font-sans text-[11px] font-semibold tracking-[0.28em] text-[#E3C994] uppercase">
                 {families.brideLabel}
               </p>
-              <p className="mt-4 font-display text-lg leading-relaxed text-[#FBF4E4] sm:text-xl">
+              <p className="mt-3 font-display text-[1.25rem] leading-relaxed text-[#FBF4E4] sm:text-[1.375rem]">
                 {families.bride.parents}
               </p>
-              <p className="mt-2 font-sans text-xs font-medium tracking-[0.16em] text-[#E3C994] uppercase">
+              <p className="mt-2 font-sans text-sm font-medium tracking-[0.16em] text-[#E3C994] uppercase">
                 {families.bride.place}
               </p>
             </article>
           </CinematicReveal>
         </div>
 
-        <p className="mt-8 font-display text-sm italic tracking-[0.08em] text-[#FBF4E4]/85">
+        <p className="mt-6 font-display text-base italic tracking-[0.08em] text-[#FBF4E4]/85 sm:text-lg">
           {couple.groomFull} {couple.connector} {couple.brideFull}
         </p>
       </div>

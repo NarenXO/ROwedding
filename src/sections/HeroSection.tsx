@@ -13,7 +13,7 @@ export default function HeroSection() {
     <section
       id="hero"
       aria-label="Wedding Hero"
-      className="relative flex min-h-[100svh] w-full flex-col items-center justify-center overflow-x-clip bg-[#38111B] px-3 py-6 text-[#F8F1E4] sm:px-6 sm:py-8"
+      className="relative flex min-h-[100svh] w-full flex-col items-center justify-center overflow-x-clip bg-[#38111B] px-2 py-4 text-[#F8F1E4] sm:px-5 sm:py-6"
     >
       <div
         aria-hidden="true"
@@ -25,14 +25,14 @@ export default function HeroSection() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-2 border border-[#C7AA73]/45 sm:inset-4"
+        className="pointer-events-none absolute inset-1.5 border border-[#C7AA73]/40 sm:inset-3"
       />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 z-10 h-2 zari-rail opacity-80"
       />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-[540px] flex-col items-center text-center">
+      <div className="relative z-10 mx-auto flex w-full max-w-[560px] flex-col items-center text-center">
         <motion.figure
           initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.98 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -40,18 +40,18 @@ export default function HeroSection() {
             duration: prefersReducedMotion ? 0 : 1.1,
             ease: CINEMATIC_EASE,
           }}
-          className="relative mx-auto aspect-[1200/2133] w-[min(84vw,calc(78svh*0.5625))] max-w-[460px] overflow-hidden border border-[#C7AA73]/70 bg-[#F7F1E5] p-1.5 shadow-[0_22px_54px_rgba(20,5,9,0.38)] sm:w-[min(78vw,calc(78svh*0.5625))] sm:max-w-[480px] sm:p-2"
+          className="relative mx-auto aspect-[1200/2133] w-[min(93vw,calc(82svh*0.5625))] max-w-[500px] overflow-hidden border border-[#C7AA73]/65 bg-[#F7F1E5] shadow-[0_22px_54px_rgba(20,5,9,0.38)]"
         >
-          <picture className="block h-full w-full border border-[#C7AA73]/35 bg-[#F7F1E5] p-0.5">
+          <picture className="block h-full w-full">
             <source
               type="image/avif"
               srcSet={templeArch.avifSrcSet}
-              sizes="(min-width: 768px) 480px, 84vw"
+              sizes="(min-width: 768px) 500px, 93vw"
             />
             <source
               type="image/webp"
               srcSet={templeArch.webpSrcSet}
-              sizes="(min-width: 768px) 480px, 84vw"
+              sizes="(min-width: 768px) 500px, 93vw"
             />
             <img
               src={templeArch.src}
@@ -64,17 +64,17 @@ export default function HeroSection() {
             />
           </picture>
 
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-4">
-            <h1 className="flex flex-col items-center justify-center text-center font-display leading-[0.95] tracking-[0.01em] text-[#FFF9EE] [text-shadow:0_2px_14px_rgba(28,7,12,0.82),0_1px_3px_rgba(28,7,12,0.9)]">
+          <div className="pointer-events-none absolute inset-x-0 top-[40.5%] flex -translate-y-1/2 items-center justify-center px-6">
+            <h1 className="flex flex-col items-center justify-center text-center font-hero-names leading-[1.02] tracking-[0.015em] text-[#4A121D] [text-shadow:0_1px_12px_rgba(255,248,236,0.92)]">
               <motion.span
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{
                   duration: prefersReducedMotion ? 0 : 0.9,
                   delay: prefersReducedMotion ? 0 : 0.25,
                   ease: CINEMATIC_EASE,
                 }}
-                className="text-[clamp(2.2rem,8vw,3.6rem)] font-semibold"
+                className="text-[clamp(1.65rem,6vw,2.65rem)] font-semibold"
               >
                 {couple.groomFull}
               </motion.span>
@@ -87,19 +87,19 @@ export default function HeroSection() {
                   delay: prefersReducedMotion ? 0 : 0.4,
                   ease: CINEMATIC_EASE,
                 }}
-                className="my-2 text-[clamp(1.25rem,3.5vw,1.75rem)] leading-none text-[#E8CF99]"
+                className="my-1 text-[clamp(1rem,3vw,1.35rem)] leading-none text-[#8F6526]"
               >
                 ♡
               </motion.span>
               <motion.span
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{
                   duration: prefersReducedMotion ? 0 : 0.9,
                   delay: prefersReducedMotion ? 0 : 0.52,
                   ease: CINEMATIC_EASE,
                 }}
-                className="text-[clamp(2.2rem,8vw,3.6rem)] font-semibold"
+                className="text-[clamp(1.65rem,6vw,2.65rem)] font-semibold"
               >
                 {couple.brideFull}
               </motion.span>
@@ -108,14 +108,14 @@ export default function HeroSection() {
         </motion.figure>
 
         <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{
             duration: prefersReducedMotion ? 0 : 0.9,
             delay: prefersReducedMotion ? 0 : 0.65,
             ease: CINEMATIC_EASE,
           }}
-          className="mt-4 flex flex-col items-center gap-1 text-center"
+          className="mt-3.5 flex flex-col items-center gap-1 text-center"
         >
           <p className="font-sans text-sm font-semibold tracking-[0.14em] text-[#FFF9EE] uppercase sm:text-base">
             18 February 2027

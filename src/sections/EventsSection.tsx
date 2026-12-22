@@ -60,7 +60,7 @@ export default function EventsSection() {
     <section
       id="events"
       aria-labelledby="wedding-journey-heading"
-      className="relative w-full overflow-x-clip bg-[#FBF4E4] px-5 py-14 sm:px-8 sm:py-20"
+      className="relative w-full overflow-x-clip bg-[#FBF4E4] px-4 py-11 sm:px-8 sm:py-16"
     >
       <div
         aria-hidden="true"
@@ -74,22 +74,22 @@ export default function EventsSection() {
       <div aria-hidden="true" className="pointer-events-none absolute inset-y-10 right-2 w-2 zari-rail opacity-45 sm:right-4" />
       <div className="relative z-10 mx-auto w-full max-w-[920px]">
         <CinematicReveal className="flex flex-col items-center text-center">
-          <p className="font-sans text-[10px] font-medium tracking-[0.28em] text-accent-hover uppercase">
+          <p className="font-sans text-[11px] font-medium tracking-[0.28em] text-accent-hover uppercase">
             A celebration in three moments
           </p>
           <h2
             id="wedding-journey-heading"
-            className="mt-2.5 font-display text-[clamp(2.2rem,6vw,3.5rem)] leading-tight font-semibold tracking-[-0.02em] text-text-primary"
+            className="mt-2 font-display text-[clamp(2.4rem,6.2vw,3.75rem)] leading-tight font-semibold tracking-[-0.02em] text-text-primary"
           >
             {journey.heading}
           </h2>
-          <p className="mt-3 font-display text-base leading-relaxed italic text-text-secondary sm:text-lg">
+          <p className="mt-2.5 font-display text-lg leading-relaxed italic text-text-secondary sm:text-xl">
             {journey.subtitleLines.join(' ')}
           </p>
           <HairlineDivider variant="ornament" className="mt-5" />
         </CinematicReveal>
 
-        <div ref={timelineRef} className="relative mt-10 sm:mt-14">
+        <div ref={timelineRef} className="relative mt-8 sm:mt-11">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute top-7 bottom-7 left-[17px] w-px bg-accent-primary/25 sm:left-1/2 sm:-translate-x-1/2"

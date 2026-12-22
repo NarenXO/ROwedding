@@ -8,7 +8,7 @@ export default function ThankYouSection() {
     <footer
       id="thank-you"
       aria-label="Thank You"
-      className="relative flex w-full justify-center overflow-x-clip bg-[#F8F1E3] px-4 pt-12 pb-14 sm:pt-14 sm:pb-16"
+      className="relative flex w-full justify-center overflow-x-clip bg-[#F8F1E3] px-4 pt-10 pb-12 sm:pt-12 sm:pb-14"
     >
       <div
         aria-hidden="true"
@@ -18,21 +18,21 @@ export default function ThankYouSection() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-[14vh] bg-gradient-to-b from-[#FBF4E4] to-transparent"
       />
-      <div className="relative z-10 mx-auto flex w-full max-w-[760px] flex-col items-center border-y border-accent-primary/20 px-5 py-8 text-center sm:px-12 sm:py-10">
+      <div className="relative z-10 mx-auto flex w-full max-w-[760px] flex-col items-center border-y border-accent-primary/20 px-5 py-7 text-center sm:px-12 sm:py-8">
         <CinematicReveal>
           <span aria-hidden="true" className="text-xl text-accent-primary">
             {couple.heartSymbol}
           </span>
-          <h2 className="mt-3 font-display text-4xl font-semibold tracking-[-0.02em] text-text-primary">
+          <h2 className="mt-2.5 font-display text-[2.5rem] font-semibold tracking-[-0.02em] text-text-primary sm:text-[2.85rem]">
             {thankYou.title}
           </h2>
-          <p className="mt-2 font-sans text-xs text-text-secondary">{thankYou.line}</p>
-          <p className="mt-4 font-script text-3xl text-maroon-primary">{thankYou.signOff}</p>
+          <p className="mt-2 font-sans text-sm text-text-secondary sm:text-base">{thankYou.line}</p>
+          <p className="mt-3.5 font-script text-[2.125rem] text-maroon-primary sm:text-[2.375rem]">{thankYou.signOff}</p>
         </CinematicReveal>
 
-        <HairlineDivider variant="short" className="my-6" />
+        <HairlineDivider variant="short" className="my-5" />
 
-        <p className="font-sans text-[9px] tracking-[0.24em] text-text-muted uppercase">
+        <p className="font-sans text-[10px] tracking-[0.24em] text-text-muted uppercase">
           {thankYou.credit}
         </p>
       </div>

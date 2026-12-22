@@ -9,7 +9,7 @@ export default function OpenCardSection() {
     <section
       id="open-card"
       aria-labelledby="revealed-invitation-heading"
-      className="relative flex w-full justify-center overflow-x-clip bg-[#F3E9D7] px-5 py-14 sm:px-8 sm:py-16"
+      className="relative flex w-full justify-center overflow-x-clip bg-[#F3E9D7] px-4 py-10 sm:px-8 sm:py-12"
     >
       <div
         aria-hidden="true"
@@ -48,36 +48,36 @@ export default function OpenCardSection() {
                 aria-hidden="true"
                 className="absolute inset-3 border border-accent-primary/25 sm:inset-4"
               />
-              <p className="font-sans text-[9px] font-medium tracking-[0.27em] text-accent-hover uppercase">
+              <p className="font-sans text-[11px] font-medium tracking-[0.27em] text-accent-hover uppercase">
                 {openCard.eyebrow}
               </p>
               <h2
                 id="revealed-invitation-heading"
-                className="mt-2 font-display text-3xl font-semibold tracking-[-0.02em] text-text-primary sm:text-4xl"
+                className="mt-2 font-display text-[2.1rem] font-semibold tracking-[-0.02em] text-text-primary sm:text-[2.6rem]"
               >
                 {invitation.heading}
               </h2>
-              <p className="mt-4 font-display text-base italic text-text-secondary sm:text-lg">
+              <p className="mt-3.5 font-display text-[1.125rem] italic text-text-secondary sm:text-[1.25rem]">
                 {invitation.familiesLine}
               </p>
-              <p className="mt-3 font-display text-base leading-relaxed text-text-secondary sm:text-lg">
+              <p className="mt-2.5 font-display text-[1.125rem] leading-relaxed text-text-secondary sm:text-[1.25rem]">
                 {invitation.traditionalLines.join(' ')}
               </p>
 
-              <div className="mt-5 font-display text-[clamp(1.8rem,5vw,2.45rem)] leading-tight font-semibold text-maroon-primary">
+              <div className="mt-4 font-display text-[clamp(2rem,5.5vw,2.65rem)] leading-tight font-semibold text-maroon-primary">
                 <p>{couple.groomFull}</p>
-                <span className="my-1 block font-script text-2xl text-accent-hover">
+                <span className="my-1 block font-script text-3xl text-accent-hover">
                   {couple.connector}
                 </span>
                 <p>{couple.brideFull}</p>
               </div>
 
-              <p className="mt-4 font-sans text-[10px] font-medium tracking-[0.2em] text-text-muted uppercase">
+              <p className="mt-4 font-sans text-xs font-medium tracking-[0.2em] text-text-muted uppercase">
                 17, 18 &amp; 21 February 2027
               </p>
               <a
                 href="#events"
-                className="relative z-10 mt-5 inline-flex min-h-[44px] items-center border-b border-accent-primary/60 px-2 font-sans text-[10px] font-medium tracking-[0.2em] text-maroon-primary uppercase transition-colors hover:text-accent-hover"
+                className="relative z-10 mt-4 inline-flex min-h-[44px] items-center border-b border-accent-primary/60 px-2 font-sans text-xs font-medium tracking-[0.2em] text-maroon-primary uppercase transition-colors hover:text-accent-hover"
               >
                 View the celebrations <span aria-hidden="true" className="ml-2">→</span>
               </a>
