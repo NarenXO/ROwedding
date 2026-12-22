@@ -60,8 +60,8 @@ export const SITE_CONTENT = {
   families: {
     eyebrow: 'WITH THE BLESSINGS OF',
     heading: 'Our Families',
-    groomLabel: "Groom's Side",
-    brideLabel: "Bride's Side",
+    groomLabel: 'Son of',
+    brideLabel: 'Daughter of',
     groom: {
       role: 'Son of',
       parents: 'Mr. Ramesh & Mrs. Preetha Ramesh',
@@ -267,9 +267,9 @@ export const SITE_CONTENT = {
         id: 'sri-rama-kalyana-mandapam',
         name: 'Sri Rama Kalyana Mandapam',
         location: 'Coimbatore',
-        mapsUrl: 'https://maps.app.goo.gl/95FHtJkUTVFVq3BeA',
+        mapsUrl: 'https://maps.app.goo.gl/YaPLPSHsffMfQt947?g_st=iw',
         embedUrl:
-          'https://www.google.com/maps?q=Sri+Rama+Kalyana+Mandapam%2C+Coimbatore&output=embed',
+          'https://www.google.com/maps?q=Royal+Palms+Rama+Kalyanamandapam+Kuppakonam+Pudur+Coimbatore+Tamil+Nadu+641043&output=embed',
         events: [{ title: 'Reception', date: '21 February 2027', time: '6:30 PM onwards' }],
       },
     ] satisfies readonly VenueDetails[],

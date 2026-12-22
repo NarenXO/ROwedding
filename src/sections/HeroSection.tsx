@@ -75,11 +75,16 @@ export default function HeroSection() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(210,183,126,0.16)_0%,transparent_64%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_46%,rgba(210,183,126,0.14)_0%,rgba(210,183,126,0.04)_44%,transparent_72%)]"
+      />
+      {/* Thin champagne-gold outer frame + subtle inner ivory keyline */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-1.5 border border-[#C7AA73]/45 sm:inset-3"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-1.5 border border-[#C7AA73]/40 sm:inset-3"
+        className="pointer-events-none absolute inset-2.5 border border-[#FBF4E4]/18 sm:inset-4"
       />
       <SectionCorners tone="light" />
       <div
@@ -109,30 +114,37 @@ export default function HeroSection() {
           initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: prefersReducedMotion ? 0 : 0.9, delay: 0.1, ease: CINEMATIC_EASE }}
-          className="mb-3 max-w-[340px] font-display text-sm italic tracking-[0.08em] text-[#E4D1A8] sm:max-w-[420px] sm:text-base"
+          className="mb-2.5 max-w-[340px] font-display text-sm italic tracking-[0.08em] text-[#E4D1A8] sm:max-w-[420px] sm:text-base"
         >
           Two hearts. One promise. A lifetime together.
         </motion.p>
 
+        {/* Integrated printed-invitation temple artwork (full crown, pillars, and base visible) */}
         <motion.figure
-          initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.985 }}
-          animate={{ opacity: 1, scale: 1 }}
+          initial={prefersReducedMotion ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
           transition={{
             duration: prefersReducedMotion ? 0 : 1.1,
             ease: CINEMATIC_EASE,
           }}
-          className="relative mx-auto aspect-[1200/1820] w-[min(95vw,calc(74svh*0.659))] max-w-[520px] overflow-hidden border border-[#C7AA73]/65 bg-[#F7F1E5] shadow-[0_22px_54px_rgba(20,5,9,0.42),0_0_36px_rgba(210,183,126,0.14)]"
+          className="relative mx-auto aspect-[1200/2133] w-[min(93vw,calc(76svh*0.5625))] max-w-[490px] overflow-hidden border border-[#C7AA73]/35"
         >
-          <picture className="block h-full w-full">
+          {/* Thin inner ivory keyline */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-1 z-10 border border-[#FBF4E4]/25"
+          />
+
+          <picture className="block h-full w-full [mask-image:radial-gradient(ellipse_93%_95%_at_50%_50%,#000_78%,rgba(0,0,0,0.65)_90%,transparent_100%)]">
             <source
               type="image/avif"
               srcSet={templeArch.avifSrcSet}
-              sizes="(min-width: 768px) 520px, 95vw"
+              sizes="(min-width: 768px) 490px, 93vw"
             />
             <source
               type="image/webp"
               srcSet={templeArch.webpSrcSet}
-              sizes="(min-width: 768px) 520px, 95vw"
+              sizes="(min-width: 768px) 490px, 93vw"
             />
             <img
               src={templeArch.src}
@@ -141,11 +153,25 @@ export default function HeroSection() {
               alt={templeArch.alt}
               fetchPriority="high"
               decoding="async"
-              className="h-full w-full scale-[1.09] object-cover object-[50%_58%]"
+              className="h-full w-full object-contain"
             />
           </picture>
 
-          <div className="pointer-events-none absolute inset-x-0 top-[42.5%] flex -translate-y-1/2 items-center justify-center px-6">
+          {/* Subtle CSS-only parchment grain & soft edge vignette */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-[0.04] mix-blend-multiply"
+            style={{
+              backgroundImage:
+                'repeating-radial-gradient(circle at 20% 30%, rgba(74,18,29,0.5) 0, transparent 1.5px), repeating-linear-gradient(0deg, rgba(154,113,55,0.22) 0 1px, transparent 1px 3px)',
+            }}
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 shadow-[inset_0_0_26px_rgba(56,17,27,0.48)]"
+          />
+
+          <div className="pointer-events-none absolute inset-x-0 top-[44.5%] z-20 flex -translate-y-1/2 items-center justify-center px-6">
             <h1 className="flex flex-col items-center justify-center text-center font-hero-names leading-[1.02] tracking-[0.015em] text-[#4A121D] [text-shadow:0_1px_12px_rgba(255,248,236,0.92)]">
               <motion.span
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
