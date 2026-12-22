@@ -1,0 +1,37 @@
+diff --git a/src/data/assets.ts b/src/data/assets.ts
+index 901e35c..c65536d 100644
+--- a/src/data/assets.ts
++++ b/src/data/assets.ts
+@@ -1,10 +1,12 @@
+ export const INVITATION_ASSETS = {
+   templeArchFrame: {
+-    src: '/images/illustrations/arch.webp',
+-    webpSrcSet: '/images/illustrations/arch-640w.webp 640w, /images/illustrations/arch.webp 756w',
+-    avifSrcSet: '/images/illustrations/arch-640w.avif 640w, /images/illustrations/arch.avif 756w',
+-    alt: 'Ornately carved South Indian temple arch with an empty central opening',
+-    label: 'Temple Arch Frame',
++    src: '/images/illustrations/hero-temple.webp',
++    webpSrcSet:
++      '/images/illustrations/hero-temple-640w.webp 640w, /images/illustrations/hero-temple.webp 1200w',
++    avifSrcSet:
++      '/images/illustrations/hero-temple-640w.avif 640w, /images/illustrations/hero-temple.avif 1200w',
++    alt: 'Illustrated bride and groom seated by the sacred fire inside a carved temple arch with stone steps',
++    label: 'Temple Arch With Couple',
+   },
+ 
+   monogram: {
+diff --git a/src/sections/HeroSection.tsx b/src/sections/HeroSection.tsx
+index ffc3899..7e02a5c 100644
+--- a/src/sections/HeroSection.tsx
++++ b/src/sections/HeroSection.tsx
+@@ -168,8 +168,8 @@ export default function HeroSection() {
+             <source type="image/webp" srcSet={templeArch.webpSrcSet} sizes="(min-width: 768px) 42vw, 78vw" />
+             <img
+               src={templeArch.src}
+-              width={756}
+-              height={1344}
++              width={1200}
++              height={2133}
+               alt={templeArch.alt}
+               fetchPriority="high"
+               decoding="async"

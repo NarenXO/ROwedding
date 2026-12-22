@@ -1,10 +1,12 @@
 export const INVITATION_ASSETS = {
   templeArchFrame: {
-    src: '/images/illustrations/arch.webp',
-    webpSrcSet: '/images/illustrations/arch-640w.webp 640w, /images/illustrations/arch.webp 756w',
-    avifSrcSet: '/images/illustrations/arch-640w.avif 640w, /images/illustrations/arch.avif 756w',
-    alt: 'Ornately carved South Indian temple arch with an empty central opening',
-    label: 'Temple Arch Frame',
+    src: '/images/illustrations/hero-temple.webp',
+    webpSrcSet:
+      '/images/illustrations/hero-temple-640w.webp 640w, /images/illustrations/hero-temple.webp 1200w',
+    avifSrcSet:
+      '/images/illustrations/hero-temple-640w.avif 640w, /images/illustrations/hero-temple.avif 1200w',
+    alt: 'Illustrated bride and groom seated by the sacred fire inside a carved temple arch with stone steps',
+    label: 'Temple Arch With Couple',
   },
 
   monogram: {

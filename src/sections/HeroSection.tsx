@@ -168,8 +168,8 @@ export default function HeroSection() {
             <source type="image/webp" srcSet={templeArch.webpSrcSet} sizes="(min-width: 768px) 42vw, 78vw" />
             <img
               src={templeArch.src}
-              width={756}
-              height={1344}
+              width={1200}
+              height={2133}
               alt={templeArch.alt}
               fetchPriority="high"
               decoding="async"
