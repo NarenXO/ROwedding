@@ -60,7 +60,7 @@ export default function EventsSection() {
     <section
       id="events"
       aria-labelledby="wedding-journey-heading"
-      className="relative w-full overflow-x-clip bg-[#FBF4E4] px-4 py-11 sm:px-8 sm:py-16"
+      className="relative w-full overflow-x-clip bg-[#FBF4E4] px-4 py-9 sm:px-8 sm:py-14"
     >
       <div
         aria-hidden="true"
@@ -89,7 +89,7 @@ export default function EventsSection() {
           <HairlineDivider variant="ornament" className="mt-5" />
         </CinematicReveal>
 
-        <div ref={timelineRef} className="relative mt-8 sm:mt-11">
+        <div ref={timelineRef} className="relative mt-7 sm:mt-9">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute top-7 bottom-7 left-[17px] w-px bg-accent-primary/25 sm:left-1/2 sm:-translate-x-1/2"
@@ -112,7 +112,7 @@ export default function EventsSection() {
                   }}
                   aria-labelledby={`journey-event-${event.id}`}
                   aria-current={isActive ? 'step' : undefined}
-                  className="relative grid grid-cols-[36px_minmax(0,1fr)] items-start gap-4 pb-6 last:pb-0 sm:min-h-[200px] sm:grid-cols-2 sm:items-center sm:gap-12 sm:pb-6"
+                  className="relative grid grid-cols-[36px_minmax(0,1fr)] items-start gap-4 pb-5 last:pb-0 sm:min-h-[185px] sm:grid-cols-2 sm:items-center sm:gap-12 sm:pb-5"
                 >
                   <span
                     aria-hidden="true"

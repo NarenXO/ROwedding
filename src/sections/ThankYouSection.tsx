@@ -8,7 +8,7 @@ export default function ThankYouSection() {
     <footer
       id="thank-you"
       aria-label="Thank You"
-      className="relative flex w-full justify-center overflow-x-clip bg-[#F8F1E3] px-4 pt-10 pb-12 sm:pt-12 sm:pb-14"
+      className="relative flex w-full justify-center overflow-x-clip bg-[#F8F1E3] px-4 pt-8 pb-10 sm:pt-10 sm:pb-12"
     >
       <div
         aria-hidden="true"
@@ -26,7 +26,7 @@ export default function ThankYouSection() {
           <h2 className="mt-2.5 font-display text-[2.5rem] font-semibold tracking-[-0.02em] text-text-primary sm:text-[2.85rem]">
             {thankYou.title}
           </h2>
-          <p className="mt-2 font-sans text-sm text-text-secondary sm:text-base">{thankYou.line}</p>
+          <p className="mt-2 font-sans text-[0.9375rem] text-text-secondary sm:text-base">{thankYou.line}</p>
           <p className="mt-3.5 font-script text-[2.125rem] text-maroon-primary sm:text-[2.375rem]">{thankYou.signOff}</p>
         </CinematicReveal>
 

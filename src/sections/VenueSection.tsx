@@ -8,7 +8,7 @@ export default function VenueSection() {
     <section
       id="venues"
       aria-labelledby="venues-heading"
-      className="relative w-full overflow-x-clip bg-[#F3E9D7] px-4 py-11 sm:px-8 sm:py-16"
+      className="relative w-full overflow-x-clip bg-[#F3E9D7] px-4 py-9 sm:px-8 sm:py-14"
     >
       <div
         aria-hidden="true"
@@ -34,11 +34,11 @@ export default function VenueSection() {
           <HairlineDivider variant="ornament" className="mt-5" />
         </div>
 
-        <div className="mt-7 divide-y divide-accent-primary/25 border-y border-accent-primary/25 sm:mt-10">
+        <div className="mt-6 divide-y divide-accent-primary/25 border-y border-accent-primary/25 sm:mt-8">
           {venue.destinations.map((destination) => (
             <article
               key={destination.id}
-              className="grid grid-cols-1 items-center gap-5 py-6 sm:grid-cols-[200px_minmax(0,1fr)] sm:gap-9 sm:py-8"
+              className="grid grid-cols-1 items-center gap-5 py-5 sm:grid-cols-[200px_minmax(0,1fr)] sm:gap-9 sm:py-7"
             >
               <div className="mx-auto h-[156px] w-[156px] shrink-0 overflow-hidden rounded-2xl border border-accent-primary/40 bg-[#FFFCF5] p-1 shadow-[var(--shadow-soft)] [contain:layout_paint] sm:mx-0 sm:h-[200px] sm:w-[200px]">
                 <iframe
@@ -56,11 +56,11 @@ export default function VenueSection() {
                 <h3 className="font-display text-[clamp(1.85rem,5.2vw,2.5rem)] leading-tight font-semibold tracking-[-0.02em] text-text-primary">
                   {destination.name}
                 </h3>
-                <p className="mt-1 font-sans text-[0.9375rem] font-medium tracking-[0.1em] text-text-secondary uppercase sm:text-base">
+                <p className="mt-1 font-sans text-base font-medium tracking-[0.1em] text-text-secondary uppercase sm:text-[1.0625rem]">
                   {destination.location}
                 </p>
 
-                <div className="mt-4 w-full space-y-2.5 border-t border-accent-primary/20 pt-3.5">
+                <div className="mt-3.5 w-full space-y-2.5 border-t border-accent-primary/20 pt-3">
                   {destination.events.map((event) => (
                     <div
                       key={event.title}
@@ -69,7 +69,7 @@ export default function VenueSection() {
                       <p className="font-display text-xl font-semibold text-maroon-primary sm:text-[1.375rem]">
                         {event.title}
                       </p>
-                      <p className="font-sans text-[0.9375rem] font-medium tracking-[0.04em] text-text-primary sm:text-base">
+                      <p className="font-sans text-base font-medium tracking-[0.04em] text-text-primary sm:text-[1.0625rem]">
                         {event.date}{' '}
                         <span aria-hidden="true" className="mx-1.5 text-accent-primary">
                           ·

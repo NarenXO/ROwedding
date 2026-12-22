@@ -9,7 +9,7 @@ export default function OpenCardSection() {
     <section
       id="open-card"
       aria-labelledby="revealed-invitation-heading"
-      className="relative flex w-full justify-center overflow-x-clip bg-[#F3E9D7] px-4 py-10 sm:px-8 sm:py-12"
+      className="relative flex w-full justify-center overflow-x-clip bg-[#F3E9D7] px-4 py-8 sm:px-8 sm:py-10"
     >
       <div
         aria-hidden="true"
@@ -57,10 +57,10 @@ export default function OpenCardSection() {
               >
                 {invitation.heading}
               </h2>
-              <p className="mt-3.5 font-display text-[1.125rem] italic text-text-secondary sm:text-[1.25rem]">
+              <p className="mt-3.5 font-display text-[1.1875rem] italic text-text-secondary sm:text-[1.3125rem]">
                 {invitation.familiesLine}
               </p>
-              <p className="mt-2.5 font-display text-[1.125rem] leading-relaxed text-text-secondary sm:text-[1.25rem]">
+              <p className="mt-2.5 font-display text-[1.1875rem] leading-relaxed text-text-secondary sm:text-[1.3125rem]">
                 {invitation.traditionalLines.join(' ')}
               </p>
 

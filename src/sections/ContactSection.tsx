@@ -8,7 +8,7 @@ export default function ContactSection() {
     <section
       id="contacts"
       aria-labelledby="contacts-heading"
-      className="relative w-full overflow-x-clip bg-[#2B0D16] px-4 py-11 text-[#FBF4E4] sm:px-8 sm:py-16"
+      className="relative w-full overflow-x-clip bg-[#2B0D16] px-4 py-9 text-[#FBF4E4] sm:px-8 sm:py-14"
     >
       <div
         aria-hidden="true"
@@ -48,13 +48,13 @@ export default function ContactSection() {
                       key={person.phone}
                       className="flex flex-wrap items-center justify-between gap-3 py-3.5"
                     >
-                      <p className="font-display text-[1.375rem] text-[#FBF4E4] sm:text-[1.625rem]">
+                      <p className="font-display text-[1.4375rem] text-[#FBF4E4] sm:text-[1.6875rem]">
                         {person.name}
                       </p>
                       <a
                         href={`tel:${person.phone}`}
                         aria-label={`Call ${person.name} at ${person.phone}`}
-                        className="inline-flex min-h-[44px] items-center font-sans text-[0.9375rem] font-medium tracking-[0.06em] text-[#E4D1A8] underline decoration-[#E4D1A8]/50 underline-offset-4 transition-colors hover:text-white focus-visible:outline-[#C7AA73] sm:text-base"
+                        className="inline-flex min-h-[44px] items-center font-sans text-base font-medium tracking-[0.06em] text-[#E4D1A8] underline decoration-[#E4D1A8]/50 underline-offset-4 transition-colors hover:text-white focus-visible:outline-[#C7AA73] sm:text-[1.0625rem]"
                       >
                         {person.phone}
                       </a>
