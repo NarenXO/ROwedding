@@ -102,6 +102,31 @@
   filter: sepia(0.92) saturate(1.55) hue-rotate(352deg) brightness(0.95) contrast(1.08);
 }
 
+.envelope-intro-field {
+  background-color: #38111b;
+  background-image:
+    radial-gradient(circle at 50% 44%, rgba(202, 174, 119, 0.12), transparent 34%),
+    linear-gradient(145deg, #250912 0%, #38111b 48%, #4a1421 100%);
+}
+
+.hero-reveal-section {
+  transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-reveal-underlay {
+  opacity: 0;
+}
+
+.hero-reveal-visible {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-reveal-section {
+    transition-duration: 0.01ms;
+  }
+}
+
 @media (min-width: 768px) {
   .envelope-artwork {
     width: min(94vw, calc(94svh * 0.75));

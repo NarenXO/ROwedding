@@ -42,6 +42,19 @@ export default function HeroSection() {
   const { couple, countdown } = SITE_CONTENT;
   const templeArch = INVITATION_ASSETS.templeArchFrame;
   const [remaining, setRemaining] = useState(getTimeRemaining);
+  const [heroRevealStarted, setHeroRevealStarted] = useState(() => {
+    try {
+      return window.sessionStorage.getItem('ro-wedding-envelope-opened') === 'true';
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    const handleHeroReveal = () => setHeroRevealStarted(true);
+    document.addEventListener('ro-wedding-hero-reveal', handleHeroReveal);
+    return () => document.removeEventListener('ro-wedding-hero-reveal', handleHeroReveal);
+  }, []);
 
   useEffect(() => {
     const id = window.setInterval(() => {
@@ -63,7 +76,7 @@ export default function HeroSection() {
     <section
       id="hero"
       aria-label="Wedding Hero"
-      className="relative flex min-h-[100svh] w-full flex-col items-center justify-center overflow-x-clip bg-[#38111B] px-2 py-4 text-[#F8F1E4] sm:px-5 sm:py-6"
+      className={`hero-reveal-section relative flex min-h-[100svh] w-full flex-col items-center justify-center overflow-x-clip bg-[#38111B] px-2 py-4 text-[#F8F1E4] sm:px-5 sm:py-6 ${heroRevealStarted ? 'hero-reveal-visible' : 'hero-reveal-underlay'}`}
     >
       <div
         aria-hidden="true"

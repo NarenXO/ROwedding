@@ -77,6 +77,7 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
 
   const finishIntro = useCallback(() => {
     markOpenedInSession();
+    document.dispatchEvent(new CustomEvent('ro-wedding-hero-reveal'));
     start();
     setIsVisible(false);
     onComplete?.();
@@ -145,36 +146,39 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
     const tl = gsap.timeline({ onComplete: finishIntro });
     timelineRef.current = tl;
 
-    // Let the seal release first, then open the envelope as one held object.
+    // Build a theatrical sequence: anticipation, seal release, flap, folds, card lift, then hero handoff.
     tl.to(hint, { opacity: 0, y: 10, duration: 0.28, ease: 'power2.out' }, 0)
-      .to(seal, { y: -14, scale: 1.14, opacity: 0, duration: 0.62, ease: 'back.in(1.4)' }, 0)
-      .to(flap, { rotateX: -180, y: -14, duration: 1.12, ease: 'power4.inOut' }, 0.3)
-      .to(liner, { opacity: 1, duration: 0.5, ease: 'power2.out' }, 0.68)
-      .to(left, { rotateY: -36, xPercent: -18, duration: 0.82, ease: 'power3.inOut' }, 0.82)
-      .to(right, { rotateY: 36, xPercent: 18, duration: 0.82, ease: 'power3.inOut' }, 0.88)
-      .to(bottom, { rotateX: 26, yPercent: 20, duration: 0.82, ease: 'power3.inOut' }, 0.94)
-      .set(card, { zIndex: 60 }, 1.08)
+      .to(seal, { scale: 1.06, duration: 0.24, ease: 'sine.inOut' }, 0)
+      .to(seal, { y: -18, scale: 1.22, opacity: 0, duration: 0.7, ease: 'back.in(1.5)' }, 0.22)
+      .to(field, { backgroundColor: '#38111B', duration: 0.55, ease: 'sine.out' }, 0)
+      .to(flap, { rotateX: -180, y: -18, duration: 1.3, ease: 'power4.inOut' }, 0.42)
+      .to(liner, { opacity: 0.72, duration: 0.52, ease: 'power2.out' }, 0.92)
+      .to(left, { rotateY: -42, xPercent: -22, duration: 0.86, ease: 'power3.inOut' }, 1.02)
+      .to(right, { rotateY: 42, xPercent: 22, duration: 0.86, ease: 'power3.inOut' }, 1.12)
+      .to(bottom, { rotateX: 30, yPercent: 23, duration: 0.86, ease: 'power3.inOut' }, 1.22)
+      .set(card, { zIndex: 60 }, 1.34)
       .fromTo(
         card,
-        { yPercent: 18, scale: 0.86, opacity: 0.55, rotation: -1.5 },
-        { yPercent: -10, scale: 1.04, opacity: 1, rotation: 0, duration: 1.18, ease: 'power4.out' },
-        1.08,
+        { yPercent: 22, scale: 0.82, opacity: 0.45, rotation: -2.2 },
+        { yPercent: -8, scale: 1.06, opacity: 1, rotation: 0, duration: 1.5, ease: 'power4.out' },
+        1.34,
       )
       .to(
         card,
         {
-          scale: 1.28,
-          yPercent: -2,
-          rotation: 0.6,
-          duration: 0.95,
-          ease: 'power3.inOut',
+          scale: 1.12,
+          yPercent: -4,
+          rotation: 0.45,
+          duration: 0.7,
+          ease: 'back.out(1.4)',
         },
-        2.26,
+        2.84,
       )
-      .to(envelope, { y: '7vh', scale: 0.9, rotateZ: -1.5, opacity: 0, duration: 0.8, ease: 'power3.in' }, 2.35)
-      .to(card, { y: '-8vh', scale: 1.42, opacity: 0, duration: 0.9, ease: 'power3.in' }, 2.55)
-      .to(field, { backgroundColor: '#FBF4E4', duration: 0.85, ease: 'power3.inOut' }, 2.55)
-      .to(overlay, { opacity: 0, duration: 0.75, ease: 'power2.out' }, 3.05);
+      .call(() => document.dispatchEvent(new CustomEvent('ro-wedding-hero-reveal')), [], 3.18)
+      .to(envelope, { y: '7vh', scale: 0.88, rotateZ: -1.8, opacity: 0, duration: 0.92, ease: 'power3.in' }, 3.18)
+      .to(card, { y: '-13vh', scale: 1.58, rotation: 0, opacity: 0, duration: 1.15, ease: 'power3.inOut' }, 3.22)
+      .to(field, { backgroundColor: '#38111B', duration: 0.8, ease: 'power2.out' }, 3.2)
+      .to(overlay, { opacity: 0, duration: 0.92, ease: 'power2.out' }, 3.82);
   }, [finishIntro, isAnimating, layerError, prefersReducedMotion]);
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
@@ -195,7 +199,7 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
       <div
         ref={fieldRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[#38111B]"
+        className="envelope-intro-field pointer-events-none absolute inset-0"
       />
       <div
         aria-hidden="true"
