@@ -118,6 +118,8 @@
 }
 
 .temple-wedding-reveal {
+  opacity: 0;
+  transform: scale(1.04);
   overflow: hidden;
   background: #fbf4e4;
   color: #4a121d;
