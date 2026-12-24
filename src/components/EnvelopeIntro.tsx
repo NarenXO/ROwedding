@@ -146,33 +146,35 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
     timelineRef.current = tl;
 
     // Let the seal release first, then open the envelope as one held object.
-    tl.to(hint, { opacity: 0, duration: 0.35, ease: 'power2.out' }, 0)
-      .to(seal, { y: -10, scale: 0.94, opacity: 0, duration: 0.55, ease: 'power2.out' }, 0)
-      .to(flap, { rotateX: -168, y: -8, duration: 1.25, ease: 'power3.inOut' }, 0.38)
-      .to(liner, { opacity: 1, duration: 0.65, ease: 'power2.out' }, 0.72)
-      .to(left, { rotateY: -24, xPercent: -8, duration: 0.95, ease: 'power2.inOut' }, 0.92)
-      .to(right, { rotateY: 24, xPercent: 8, duration: 0.95, ease: 'power2.inOut' }, 0.98)
-      .to(bottom, { rotateX: 18, yPercent: 10, duration: 0.9, ease: 'power2.inOut' }, 1.02)
-      .set(card, { zIndex: 60 }, 1.18)
+    tl.to(hint, { opacity: 0, y: 10, duration: 0.28, ease: 'power2.out' }, 0)
+      .to(seal, { y: -14, scale: 1.14, opacity: 0, duration: 0.62, ease: 'back.in(1.4)' }, 0)
+      .to(flap, { rotateX: -180, y: -14, duration: 1.12, ease: 'power4.inOut' }, 0.3)
+      .to(liner, { opacity: 1, duration: 0.5, ease: 'power2.out' }, 0.68)
+      .to(left, { rotateY: -36, xPercent: -18, duration: 0.82, ease: 'power3.inOut' }, 0.82)
+      .to(right, { rotateY: 36, xPercent: 18, duration: 0.82, ease: 'power3.inOut' }, 0.88)
+      .to(bottom, { rotateX: 26, yPercent: 20, duration: 0.82, ease: 'power3.inOut' }, 0.94)
+      .set(card, { zIndex: 60 }, 1.08)
       .fromTo(
         card,
-        { yPercent: 14, scale: 0.92, opacity: 0.72 },
-        { yPercent: -8, scale: 1.04, opacity: 1, duration: 1.15, ease: 'power3.out' },
-        1.18,
+        { yPercent: 18, scale: 0.86, opacity: 0.55, rotation: -1.5 },
+        { yPercent: -10, scale: 1.04, opacity: 1, rotation: 0, duration: 1.18, ease: 'power4.out' },
+        1.08,
       )
       .to(
         card,
         {
-          scale: 1.35,
-          yPercent: -1,
-          duration: 1.05,
-          ease: 'power2.inOut',
+          scale: 1.28,
+          yPercent: -2,
+          rotation: 0.6,
+          duration: 0.95,
+          ease: 'power3.inOut',
         },
-        2.35,
+        2.26,
       )
-      .to(envelope, { y: '5vh', scale: 0.985, opacity: 0, duration: 0.85, ease: 'power2.in' }, 2.52)
-      .to(field, { backgroundColor: '#FBF4E4', duration: 0.9, ease: 'power2.inOut' }, 2.55)
-      .to(overlay, { opacity: 0, duration: 1.1, ease: 'power2.out' }, 3.15);
+      .to(envelope, { y: '7vh', scale: 0.9, rotateZ: -1.5, opacity: 0, duration: 0.8, ease: 'power3.in' }, 2.35)
+      .to(card, { y: '-8vh', scale: 1.42, opacity: 0, duration: 0.9, ease: 'power3.in' }, 2.55)
+      .to(field, { backgroundColor: '#FBF4E4', duration: 0.85, ease: 'power3.inOut' }, 2.55)
+      .to(overlay, { opacity: 0, duration: 0.75, ease: 'power2.out' }, 3.05);
   }, [finishIntro, isAnimating, layerError, prefersReducedMotion]);
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
@@ -296,7 +298,7 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
               ref={sealRef}
               src="/images/envelope/seal.png"
               alt=""
-              className="envelope-layer pointer-events-none absolute inset-0 z-[60] h-full w-full will-change-transform"
+              className="envelope-layer envelope-seal pointer-events-none absolute inset-0 z-[60] h-full w-full will-change-transform"
             />
           </div>
         </div>

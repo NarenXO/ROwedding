@@ -6,7 +6,11 @@ export interface MainLayoutProps {
 
 export function MainLayout({ children }: MainLayoutProps) {
   return (
-    <main id="main-content" tabIndex={-1} className="relative w-full focus:outline-none">
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className="envelope-border-pattern relative w-full focus:outline-none"
+    >
       {children}
     </main>
   );
