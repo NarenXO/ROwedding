@@ -109,6 +109,61 @@
     linear-gradient(145deg, #250912 0%, #38111b 48%, #4a1421 100%);
 }
 
+.envelope-reveal-glow {
+  opacity: 0;
+  transform: scale(0.35);
+  background: radial-gradient(circle at 50% 50%, rgba(255, 244, 201, 0.95) 0%, rgba(224, 190, 112, 0.42) 18%, rgba(115, 46, 45, 0.16) 42%, transparent 70%);
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+}
+
+.temple-wedding-reveal {
+  overflow: hidden;
+  background: #fbf4e4;
+  color: #4a121d;
+  will-change: transform, opacity;
+}
+
+.temple-wedding-reveal::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  content: '';
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 252, 242, 0.12) 0 18%, transparent 58%),
+    linear-gradient(180deg, rgba(251, 244, 228, 0.04), rgba(74, 18, 29, 0.12));
+}
+
+.temple-wedding-reveal-art {
+  z-index: 0;
+  width: min(94vw, 620px);
+  height: min(88svh, 920px);
+  object-fit: contain;
+  object-position: center;
+  filter: saturate(1.05) contrast(1.02);
+}
+
+.temple-wedding-reveal-copy,
+.temple-wedding-reveal-meta {
+  z-index: 2;
+}
+
+.temple-wedding-reveal-copy h1 {
+  text-shadow: 0 2px 18px rgba(255, 248, 236, 0.88);
+}
+
+@media (max-width: 420px) {
+  .temple-wedding-reveal-art {
+    width: 108vw;
+    height: 82svh;
+  }
+
+  .temple-wedding-reveal-copy {
+    top: 41%;
+  }
+}
+
 .hero-reveal-section {
   transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -127,7 +182,7 @@
   }
 
   .envelope-reveal-glow {
-    transition: none;
+    animation: none;
   }
 }
 

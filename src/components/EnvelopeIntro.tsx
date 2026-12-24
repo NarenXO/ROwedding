@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { useAnimationContext, useSmoothScroll } from '@/providers';
+import { SITE_CONTENT } from '@/data/content';
 
 const SESSION_KEY = 'ro-wedding-envelope-opened';
 
@@ -59,6 +60,9 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
   const cardRef = useRef<HTMLImageElement | null>(null);
   const hintRef = useRef<HTMLParagraphElement | null>(null);
   const glowRef = useRef<HTMLDivElement | null>(null);
+  const templeRevealRef = useRef<HTMLDivElement | null>(null);
+  const templeCopyRef = useRef<HTMLDivElement | null>(null);
+  const templeMetaRef = useRef<HTMLDivElement | null>(null);
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
 
   useEffect(() => {
@@ -119,6 +123,9 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
     const card = cardRef.current;
     const hint = hintRef.current;
     const glow = glowRef.current;
+    const templeReveal = templeRevealRef.current;
+    const templeCopy = templeCopyRef.current;
+    const templeMeta = templeMetaRef.current;
 
     if (
       prefersReducedMotion ||
@@ -134,7 +141,10 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
       !bottom ||
       !seal ||
       !card ||
-      !glow
+      !glow ||
+      !templeReveal ||
+      !templeCopy ||
+      !templeMeta
     ) {
       if (overlay) {
         gsap.to(overlay, {
@@ -152,25 +162,21 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
     const tl = gsap.timeline({ onComplete: finishIntro });
     timelineRef.current = tl;
 
-    // Completely different reveal: hold the envelope flat, burst the seal, dissolve the layers, then hand the card to the hero.
+    // Full-page temple reveal: the envelope dissolves into a sacred wedding scene instead of exposing the small printed card.
     tl.to(hint, { opacity: 0, y: 10, duration: 0.28, ease: 'power2.out' }, 0)
       .to(seal, { scale: 1.12, duration: 0.34, ease: 'sine.inOut' }, 0.06)
       .to(seal, { scale: 0.78, opacity: 0, duration: 0.32, ease: 'power2.in' }, 0.4)
       .to(glow, { opacity: 0.95, scale: 1.35, duration: 0.58, ease: 'power3.out' }, 0.34)
       .to(glow, { opacity: 0, scale: 2.2, duration: 0.72, ease: 'power2.in' }, 0.92)
-      .to([back, liner, left, right, bottom, flap], { opacity: 0, duration: 0.48, ease: 'power2.inOut' }, 0.78)
-      .set(card, { zIndex: 60 }, 0.8)
-      .fromTo(
-        card,
-        { yPercent: 2, scale: 0.88, opacity: 0.58, rotation: 0 },
-        { yPercent: -2, scale: 1.08, opacity: 1, rotation: 0, duration: 0.9, ease: 'power3.out' },
-        0.82,
-      )
-      .call(() => document.dispatchEvent(new CustomEvent('ro-wedding-hero-reveal')), [], 1.62)
-      .to(card, { y: '-9vh', scale: 1.48, opacity: 0, duration: 0.82, ease: 'power3.in' }, 1.7)
-      .to(envelope, { scale: 1.05, duration: 0.82, ease: 'power2.out' }, 1.7)
-      .to(field, { backgroundColor: '#38111B', duration: 0.7, ease: 'power2.out' }, 1.7)
-      .to(overlay, { opacity: 0, duration: 0.72, ease: 'power2.out' }, 2.08);
+      .to([back, liner, left, right, bottom, flap, seal, card], { opacity: 0, duration: 0.42, ease: 'power2.inOut' }, 0.72)
+      .fromTo(templeReveal, { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.7, ease: 'power3.out' }, 0.82)
+      .fromTo(templeCopy, { opacity: 0, y: 28, scale: 0.88 }, { opacity: 1, y: 0, scale: 1, duration: 0.95, ease: 'back.out(1.25)' }, 1.08)
+      .fromTo(templeMeta, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.72, ease: 'power2.out' }, 1.48)
+      .call(() => document.dispatchEvent(new CustomEvent('ro-wedding-hero-reveal')), [], 2.68)
+      .to(templeReveal, { opacity: 0, scale: 1.02, duration: 0.72, ease: 'power2.inOut' }, 3.02)
+      .to(envelope, { scale: 1.02, duration: 0.72, ease: 'power2.out' }, 3.02)
+      .to(field, { opacity: 0, duration: 0.72, ease: 'power2.out' }, 3.02)
+      .to(overlay, { opacity: 0, duration: 0.72, ease: 'power2.out' }, 3.18);
   }, [finishIntro, isAnimating, layerError, prefersReducedMotion]);
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
@@ -207,20 +213,6 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[#1D080E]/20"
       />
-      <div
-        aria-hidden="true"
-        className="envelope-frame pointer-events-none absolute inset-[8px] z-10 sm:inset-5"
-      >
-        <span aria-hidden="true" className="envelope-frame-knot envelope-frame-knot--top-left" />
-        <span aria-hidden="true" className="envelope-frame-knot envelope-frame-knot--top-right" />
-        <span aria-hidden="true" className="envelope-frame-knot envelope-frame-knot--bottom-left" />
-        <span aria-hidden="true" className="envelope-frame-knot envelope-frame-knot--bottom-right" />
-      </div>
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-[13px] z-10 border border-[#D8C297]/30 sm:inset-[28px]"
-      />
-
       {layerError ? (
         <button
           type="button"
@@ -302,6 +294,27 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
       )}
 
       <div ref={glowRef} aria-hidden="true" className="envelope-reveal-glow pointer-events-none absolute inset-0 z-20" />
+
+      <div ref={templeRevealRef} aria-hidden="true" className="temple-wedding-reveal pointer-events-none absolute inset-0 z-[70]">
+        <img
+          src="/images/illustrations/hero-temple.webp"
+          alt=""
+          className="temple-wedding-reveal-art absolute inset-1/2 -translate-x-1/2 -translate-y-1/2"
+        />
+        <div ref={templeCopyRef} className="temple-wedding-reveal-copy absolute inset-x-0 top-[43%] flex -translate-y-1/2 flex-col items-center text-center">
+          <p className="mb-1 font-sans text-[9px] font-medium tracking-[0.4em] text-[#8F6526] uppercase sm:text-xs">A sacred beginning</p>
+          <h1 className="font-script text-[clamp(4.4rem,18vw,10rem)] leading-[0.72] text-[#4A121D] drop-shadow-[0_2px_10px_rgba(255,248,236,0.92)]">
+            <span className="block">{SITE_CONTENT.couple.groomShort}</span>
+            <span className="my-3 block font-display text-[clamp(1.15rem,4vw,2rem)] italic leading-none text-[#9A7137]">{SITE_CONTENT.hero.scriptWord}</span>
+            <span className="block">{SITE_CONTENT.couple.brideShort}</span>
+          </h1>
+        </div>
+        <div ref={templeMetaRef} className="temple-wedding-reveal-meta absolute inset-x-0 bottom-[9%] flex flex-col items-center text-center">
+          <span className="mb-2 h-px w-16 bg-[#B99A66]/70" />
+          <p className="font-sans text-[10px] font-medium tracking-[0.32em] text-[#4A121D] uppercase sm:text-xs">18 February 2027</p>
+          <p className="mt-1 font-display text-sm italic text-[#8F6526] sm:text-base">With the blessings of our families</p>
+        </div>
+      </div>
 
       <p
         ref={hintRef}
