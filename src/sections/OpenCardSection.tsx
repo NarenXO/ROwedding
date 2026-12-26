@@ -180,36 +180,17 @@ export default function OpenCardSection() {
                 tone="gold"
               />
 
-              {/* Softly breathing diamond sikku kolam crest (absolute so it NEVER bloats the rectangle!) */}
-              <picture
-                aria-hidden="true"
-                className={`pointer-events-none absolute top-1/2 left-1/2 z-[2] block w-[136px] -translate-x-1/2 -translate-y-1/2 sm:w-[162px] md:w-[176px] ${
-                  prefersReducedMotion ? 'opacity-45' : 'kolam-breathe-centered'
-                }`}
-              >
-                <source type="image/avif" srcSet="/images/art/gold-kolam-crest.avif" />
-                <img
-                  src="/images/art/gold-kolam-crest.webp"
-                  alt=""
-                  width={560}
-                  height={617}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-auto w-full object-contain"
-                />
-              </picture>
-
-              {/* Warm golden radial aura directly behind R & O */}
+              {/* Warm subtle brass-gold radial glow directly behind R & O (clean background, no kolam behind R) */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 left-1/2 z-[2] h-28 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-45"
+                className="pointer-events-none absolute top-1/2 left-1/2 z-[2] h-28 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-40"
                 style={{
                   background:
-                    'radial-gradient(ellipse at center, rgba(232,196,120,0.48) 0%, rgba(232,196,120,0) 72%)',
+                    'radial-gradient(ellipse at center, rgba(207,169,92,0.42) 0%, rgba(207,169,92,0) 72%)',
                 }}
               />
 
-              {/* HUGE Centered Cursive R & O with Guaranteed Write-On Reveal + Shimmer + Traveling Nib Spark */}
+              {/* Enlarged Centered Cursive R & O matching border gold, subtle breathing space, guaranteed write-on */}
               <div className="relative z-[5] flex items-center justify-center px-6">
                 <div className="relative">
                   <motion.div
@@ -228,9 +209,9 @@ export default function OpenCardSection() {
                   >
                     <p
                       aria-label="R & O monogram"
-                      className="ro-foil-text select-none whitespace-nowrap text-center font-script text-[5.25rem] leading-none tracking-[0.02em] text-[#E9C97E] sm:text-[6.25rem] md:text-[6.8rem]"
+                      className="ro-foil-text select-none whitespace-nowrap text-center font-script text-[5.85rem] leading-none tracking-[0.045em] text-[#CFA95C] sm:text-[6.8rem] md:text-[7.3rem]"
                     >
-                      R<span className="mx-1.5 text-[0.74em] align-[0.06em]">&amp;</span>O
+                      R<span className="mx-2.5 text-[0.74em] align-[0.06em] sm:mx-3">&amp;</span>O
                     </p>
                   </motion.div>
 
