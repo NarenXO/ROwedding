@@ -124,7 +124,7 @@ function RealRedRoseBloom({ bloom }: { bloom: number }) {
       className="relative flex h-[56px] w-[56px] items-center justify-center sm:h-[66px] sm:w-[66px]"
       aria-hidden="true"
     >
-      {/* Tight deep-crimson velvet rosebud */}
+      {/* Tight deep-crimson watercolor rosebud */}
       <picture
         className="pointer-events-none absolute inset-0 flex items-center justify-center"
         style={{
@@ -137,13 +137,13 @@ function RealRedRoseBloom({ bloom }: { bloom: number }) {
           src="/images/art/rose-bud-red.webp"
           alt=""
           width={220}
-          height={221}
+          height={220}
           decoding="async"
-          className="h-full w-full object-contain drop-shadow-[0_3px_8px_rgba(92,16,24,0.28)]"
+          className="h-full w-full object-contain drop-shadow-[0_2px_5px_rgba(80,35,37,0.18)]"
         />
       </picture>
 
-      {/* Lush fully bloomed velvet ruby-red garden rose */}
+      {/* Lush fully bloomed watercolor ruby-red garden rose */}
       <picture
         className="pointer-events-none absolute inset-0 flex items-center justify-center"
         style={{
@@ -156,9 +156,9 @@ function RealRedRoseBloom({ bloom }: { bloom: number }) {
           src="/images/art/rose-bloom-red.webp"
           alt=""
           width={220}
-          height={213}
+          height={219}
           decoding="async"
-          className="h-full w-full object-contain drop-shadow-[0_5px_12px_rgba(92,16,24,0.34)]"
+          className="h-full w-full object-contain drop-shadow-[0_3px_7px_rgba(80,35,37,0.22)]"
         />
       </picture>
     </div>
