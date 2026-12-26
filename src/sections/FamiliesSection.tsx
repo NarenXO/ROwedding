@@ -193,13 +193,13 @@ export default function FamiliesSection() {
             transition={{ duration: prefersReducedMotion ? 0 : 0.9, delay: 0.12, ease: CINEMATIC_EASE }}
             className="flex flex-col items-center px-1 sm:px-3"
           >
-            <h3 className="font-hero-names text-[clamp(2.55rem,8vw,3.35rem)] leading-[1.08] font-semibold tracking-[0.015em] text-[#FCD497]">
+            <h3 className="py-1 font-script text-[clamp(2.8rem,9.2vw,3.95rem)] leading-[1.24] font-normal tracking-[0.01em] text-[#FCD497]">
               {couple.groomFull}
             </h3>
-            <p className="mt-2.5 font-display text-[0.98rem] italic tracking-[0.14em] text-[#F9CE8A]/90 sm:text-[1.05rem]">
+            <p className="mt-1.5 font-time text-[0.95rem] italic tracking-[0.14em] text-[#F9CE8A]/92 sm:text-[1.02rem]">
               {families.groomLabel}
             </p>
-            <p className="mt-3 whitespace-nowrap font-display text-[clamp(0.84rem,3.35vw,1.32rem)] leading-snug font-medium text-[#FBF4E4] sm:text-[1.24rem] lg:text-[1.34rem]">
+            <p className="mt-3 whitespace-nowrap font-time text-[clamp(0.82rem,3.2vw,1.24rem)] leading-snug font-medium text-[#FBF4E4] sm:text-[1.18rem] lg:text-[1.28rem]">
               {families.groom.parents}
             </p>
             <p className="mt-2.5 flex items-center gap-2 font-sans text-[11px] font-medium tracking-[0.24em] text-[#F9CE8A]/82 uppercase">
@@ -233,13 +233,13 @@ export default function FamiliesSection() {
             transition={{ duration: prefersReducedMotion ? 0 : 0.9, delay: 0.28, ease: CINEMATIC_EASE }}
             className="flex flex-col items-center px-1 sm:px-3"
           >
-            <h3 className="font-hero-names text-[clamp(2.55rem,8vw,3.35rem)] leading-[1.08] font-semibold tracking-[0.015em] text-[#FCD497]">
+            <h3 className="py-1 font-script text-[clamp(2.8rem,9.2vw,3.95rem)] leading-[1.24] font-normal tracking-[0.01em] text-[#FCD497]">
               {couple.brideFull}
             </h3>
-            <p className="mt-2.5 font-display text-[0.98rem] italic tracking-[0.14em] text-[#F9CE8A]/90 sm:text-[1.05rem]">
+            <p className="mt-1.5 font-time text-[0.95rem] italic tracking-[0.14em] text-[#F9CE8A]/92 sm:text-[1.02rem]">
               {families.brideLabel}
             </p>
-            <p className="mt-3 whitespace-nowrap font-display text-[clamp(0.84rem,3.35vw,1.32rem)] leading-snug font-medium text-[#FBF4E4] sm:text-[1.24rem] lg:text-[1.34rem]">
+            <p className="mt-3 whitespace-nowrap font-time text-[clamp(0.82rem,3.2vw,1.24rem)] leading-snug font-medium text-[#FBF4E4] sm:text-[1.18rem] lg:text-[1.28rem]">
               {families.bride.parents}
             </p>
             <p className="mt-2.5 flex items-center gap-2 font-sans text-[11px] font-medium tracking-[0.24em] text-[#F9CE8A]/82 uppercase">

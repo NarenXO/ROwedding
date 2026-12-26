@@ -220,19 +220,25 @@ function CardCornerOrnaments({ color }: { color: string }) {
  * Pure inline SVG — ultra-crisp, zero network fetch, zero GPU lag!
  */
 function CardInnerPattern({ color }: { color: string }) {
+  const pid = `j-lat-${color.replace('#', '')}`;
   return (
     <svg
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.06]"
+      className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.15]"
       preserveAspectRatio="none"
     >
       <defs>
-        <pattern id={`j-lat-${color.replace('#', '')}`} width="32" height="32" patternUnits="userSpaceOnUse">
-          <path d="M16 2L30 16L16 30L2 16Z" fill="none" stroke={color} strokeWidth="0.75" />
-          <circle cx="16" cy="16" r="1.4" fill={color} />
+        <pattern id={pid} width="44" height="44" patternUnits="userSpaceOnUse">
+          <path d="M22 2L42 22L22 42L2 22Z" fill="none" stroke={color} strokeWidth="0.9" />
+          <path d="M22 10L34 22L22 34L10 22Z" fill="none" stroke={color} strokeWidth="0.6" strokeOpacity="0.8" />
+          <circle cx="22" cy="22" r="1.9" fill={color} />
+          <circle cx="0" cy="0" r="1.4" fill={color} />
+          <circle cx="44" cy="0" r="1.4" fill={color} />
+          <circle cx="0" cy="44" r="1.4" fill={color} />
+          <circle cx="44" cy="44" r="1.4" fill={color} />
         </pattern>
       </defs>
-      <rect width="100%" height="100%" fill={`url(#j-lat-${color.replace('#', '')})`} />
+      <rect width="100%" height="100%" fill={`url(#${pid})`} />
     </svg>
   );
 }

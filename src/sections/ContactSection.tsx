@@ -48,13 +48,18 @@ function ContactCardPattern({ id }: { id: string }) {
   return (
     <svg
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.07]"
+      className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.15]"
       preserveAspectRatio="none"
     >
       <defs>
-        <pattern id={id} width="32" height="32" patternUnits="userSpaceOnUse">
-          <path d="M16 2L30 16L16 30L2 16Z" fill="none" stroke="#F9CE8A" strokeWidth="0.75" />
-          <circle cx="16" cy="16" r="1.4" fill="#F9CE8A" />
+        <pattern id={id} width="44" height="44" patternUnits="userSpaceOnUse">
+          <path d="M22 2L42 22L22 42L2 22Z" fill="none" stroke="#F9CE8A" strokeWidth="0.9" />
+          <path d="M22 10L34 22L22 34L10 22Z" fill="none" stroke="#F9CE8A" strokeWidth="0.55" strokeOpacity="0.8" />
+          <circle cx="22" cy="22" r="1.8" fill="#F9CE8A" />
+          <circle cx="0" cy="0" r="1.3" fill="#F9CE8A" />
+          <circle cx="44" cy="0" r="1.3" fill="#F9CE8A" />
+          <circle cx="0" cy="44" r="1.3" fill="#F9CE8A" />
+          <circle cx="44" cy="44" r="1.3" fill="#F9CE8A" />
         </pattern>
       </defs>
       <rect width="100%" height="100%" fill={`url(#${id})`} />
