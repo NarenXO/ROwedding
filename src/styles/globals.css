@@ -283,6 +283,7 @@
   .royal-initials-sheen,
   .ro-foil-text,
   .kolam-breathe,
+  .kolam-breathe-centered,
   .garland-sway-left,
   .garland-sway-right,
   .temple-petal,
@@ -640,6 +641,23 @@
   }
   50% {
     transform: scale(1.025);
+    opacity: 0.56;
+  }
+}
+
+/* Centered variant preserving translate(-50%, -50%) inside compact horizontal maroon rectangle */
+.kolam-breathe-centered {
+  animation: kolam-pulse-centered 6.2s ease-in-out infinite;
+}
+
+@keyframes kolam-pulse-centered {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(0.98);
+    opacity: 0.38;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.03);
     opacity: 0.56;
   }
 }
