@@ -83,7 +83,7 @@ export const SITE_CONTENT = {
     events: [
       {
         id: 'engagement',
-        time: '17 February · 6:30 PM onwards',
+        time: '17 February · 4:00 PM onwards',
         title: 'Engagement',
         icon: '❖',
       },
@@ -159,7 +159,7 @@ export const SITE_CONTENT = {
         id: 'engagement',
         title: 'Engagement',
         date: '17 February 2027',
-        time: '6:30 PM onwards',
+        time: '4:00 PM onwards',
         venueLines: ['Sam Mahal', 'Ambattur', 'Chennai'],
       },
       {
@@ -195,7 +195,7 @@ export const SITE_CONTENT = {
         id: 'engagement',
         title: 'Engagement / Reception',
         date: '17 February 2027',
-        time: '6:30 PM onwards',
+        time: '4:00 PM onwards',
         venueLines: ['Sam Mahal', 'Ambattur', 'Chennai'],
         hasDividerAfter: true,
       },
@@ -259,7 +259,7 @@ export const SITE_CONTENT = {
           'https://www.google.com/maps/dir/?api=1&destination=Sam+Mahal%2C+Ambattur%2C+Chennai',
         embedUrl: 'https://www.google.com/maps?q=Sam+Mahal%2C+Ambattur%2C+Chennai&output=embed',
         events: [
-          { title: 'Engagement / Reception', date: '17 February 2027', time: '6:30 PM onwards' },
+          { title: 'Engagement / Reception', date: '17 February 2027', time: '4:00 PM onwards' },
           { title: 'Wedding', date: '18 February 2027', time: '9:00 AM – 10:00 AM' },
         ],
       },
