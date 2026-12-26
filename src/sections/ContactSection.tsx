@@ -1,5 +1,120 @@
-import { CinematicReveal, HairlineDivider, SectionCorners, SectionEmbellishment } from '@/components';
 import { SITE_CONTENT } from '@/data/content';
+
+/**
+ * Pure inline SVG ornate L-shaped lotus-diamond corner brackets for the ivory Contacts page.
+ * Zero <img> tags anywhere in ContactSection for crispness, speed, and user directive compliance.
+ */
+function IvoryCornerOrnaments() {
+  const corners = [
+    { key: 'tl', cls: 'top-2.5 left-2.5 sm:top-4 sm:left-4' },
+    { key: 'tr', cls: 'top-2.5 right-2.5 sm:top-4 sm:right-4 -scale-x-100' },
+    { key: 'bl', cls: 'bottom-2.5 left-2.5 sm:bottom-4 sm:left-4 -scale-y-100' },
+    { key: 'br', cls: 'bottom-2.5 right-2.5 sm:bottom-4 sm:right-4 -scale-x-100 -scale-y-100' },
+  ] as const;
+
+  return (
+    <>
+      {corners.map((c) => (
+        <svg
+          key={c.key}
+          aria-hidden="true"
+          viewBox="0 0 88 88"
+          className={`pointer-events-none absolute z-[2] h-14 w-14 sm:h-20 sm:w-20 ${c.cls}`}
+          fill="none"
+        >
+          <path d="M4 82V14A10 10 0 0 1 14 4h68" stroke="#9E7432" strokeWidth="1.4" strokeOpacity="0.68" />
+          <path d="M10 74V18a8 8 0 0 1 8-8h56" stroke="#502325" strokeWidth="0.9" strokeOpacity="0.34" />
+          {/* Lotus corner jewel */}
+          <path
+            d="M16 16c4 0 9 2 11 7-5-2-7-7-7-11 0 4-2 9-7 11 2-5 7-7 11-7Z"
+            fill="#9E7432"
+            fillOpacity="0.32"
+            stroke="#9E7432"
+            strokeWidth="1"
+          />
+          <circle cx="16" cy="16" r="2.2" fill="#7B1F18" fillOpacity="0.82" />
+          <path d="M36 4l4 4-4 4-4-4 4-4Z" fill="#9E7432" fillOpacity="0.58" />
+          <path d="M4 36l4 4-4 4-4-4 4-4Z" fill="#9E7432" fillOpacity="0.58" />
+        </svg>
+      ))}
+    </>
+  );
+}
+
+/**
+ * Pure-SVG repeating subtle lotus-diamond geometric background lattice across the Contacts cards.
+ */
+function ContactCardPattern({ id }: { id: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.07]"
+      preserveAspectRatio="none"
+    >
+      <defs>
+        <pattern id={id} width="32" height="32" patternUnits="userSpaceOnUse">
+          <path d="M16 2L30 16L16 30L2 16Z" fill="none" stroke="#F9CE8A" strokeWidth="0.75" />
+          <circle cx="16" cy="16" r="1.4" fill="#F9CE8A" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill={`url(#${id})`} />
+    </svg>
+  );
+}
+
+/**
+ * Pure-SVG delicate crown flourish placed inside the top of each Family Contacts card.
+ */
+function ContactCardCrest() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 220 26"
+      className="mx-auto mb-2.5 h-5 w-44 text-[#F9CE8A]/75"
+      fill="none"
+    >
+      <path d="M8 13h72M140 13h72" stroke="currentColor" strokeWidth="1" strokeOpacity="0.65" />
+      <path
+        d="M94 13c6-7 10-7 16-7s10 0 16 7c-6 7-10 7-16 7s-10 0-16-7Z"
+        stroke="currentColor"
+        strokeWidth="1.15"
+      />
+      <path d="M110 8.5l4.2 4.5-4.2 4.5-4.2-4.5 4.2-4.5Z" fill="#FCD497" />
+      <circle cx="84" cy="13" r="1.6" fill="currentColor" />
+      <circle cx="136" cy="13" r="1.6" fill="currentColor" />
+    </svg>
+  );
+}
+
+/**
+ * Contrastive royal jewel-tone card pair on the warm ivory (#F6ECD8) Family Contacts section:
+ * - Groom's side: Deep Royal Maroon (#3D181A)
+ * - Bride's side: Deep Peacock Emerald (#193A34)
+ */
+const CONTACT_THEMES = [
+  {
+    id: 'maroon',
+    bg: 'bg-[#3D181A]',
+    outer: 'border-[#F9CE8A]/60',
+    inner: 'border-[#F9CE8A]/24',
+    divider: 'divide-[#F9CE8A]/20 border-[#F9CE8A]/28',
+    label: 'text-[#F9CE8A]',
+    name: 'text-[#FBF4E4]',
+    phone: 'text-[#FCD497] decoration-[#FCD497]/55 hover:text-[#FBF4E4]',
+    pill: 'border-[#F9CE8A]/35 bg-[#321215]/75 hover:border-[#FCD497]',
+  },
+  {
+    id: 'emerald',
+    bg: 'bg-[#193A34]',
+    outer: 'border-[#F9CE8A]/60',
+    inner: 'border-[#F9CE8A]/24',
+    divider: 'divide-[#F9CE8A]/20 border-[#F9CE8A]/28',
+    label: 'text-[#F9CE8A]',
+    name: 'text-[#FBF4E4]',
+    phone: 'text-[#FCD497] decoration-[#FCD497]/55 hover:text-[#FBF4E4]',
+    pill: 'border-[#F9CE8A]/35 bg-[#122B27]/80 hover:border-[#FCD497]',
+  },
+] as const;
 
 export default function ContactSection() {
   const { contacts } = SITE_CONTENT;
@@ -8,64 +123,140 @@ export default function ContactSection() {
     <section
       id="contacts"
       aria-labelledby="contacts-heading"
-      className="relative w-full overflow-x-clip bg-[#2B0D16] px-4 py-9 text-[#FBF4E4] sm:px-8 sm:py-14"
+      className="relative w-full overflow-x-clip bg-[#F6ECD8] px-4 py-16 text-[#502325] sm:px-10 sm:py-20 md:py-24"
     >
+      {/* Subtle antique-gold top seam transitioning from dark maroon Venue */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[#34121D]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-[#9E7432]/55"
       />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-2 zari-rail opacity-50 sm:w-3" />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-2 zari-rail opacity-50 sm:w-3" />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-3 border border-[#C7AA73]/35 sm:inset-5"
-      />
-      <SectionCorners tone="light" />
-      <SectionEmbellishment theme="border" tone="light" />
 
-      <div className="relative mx-auto w-full max-w-[980px]">
-        <CinematicReveal className="flex flex-col items-center text-center">
-          <p className="font-sans text-[11px] font-semibold tracking-[0.28em] text-[#D8C297] uppercase">
+      {/* Double antique-gold & maroon hairline borders */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-2 z-[1] border border-[#9E7432]/42 sm:inset-3.5"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-3 z-[1] border border-[#502325]/15 sm:inset-4.5"
+      />
+
+      {/* Pure-SVG faint diamond-lattice background texture (zero images, zero lag!) */}
+      <svg
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[1] h-full w-full opacity-[0.045]"
+        preserveAspectRatio="none"
+      >
+        <defs>
+          <pattern id="contacts-bg-grid" width="44" height="44" patternUnits="userSpaceOnUse">
+            <path d="M22 4L40 22L22 40L4 22Z" fill="none" stroke="#8B6225" strokeWidth="0.9" />
+            <circle cx="22" cy="22" r="1.5" fill="#502325" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#contacts-bg-grid)" />
+      </svg>
+
+      {/* Pure-SVG antique-gold lotus corner flourishes */}
+      <IvoryCornerOrnaments />
+
+      {/* Vertical dashed antique-gold meridian rails */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-24 left-4 z-[1] hidden border-l border-dashed border-[#9E7432]/40 sm:block"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-24 right-4 z-[1] hidden border-l border-dashed border-[#9E7432]/40 sm:block"
+      />
+
+      <div className="relative z-10 mx-auto w-full max-w-[1000px]">
+        {/* Editorial Heading */}
+        <div className="flex flex-col items-center text-center">
+          <p className="font-sans text-[10.5px] font-semibold tracking-[0.3em] text-[#8B6225] uppercase sm:text-[11px]">
             {contacts.eyebrow}
           </p>
           <h2
             id="contacts-heading"
-            className="mt-2 font-display text-[clamp(2.4rem,6.2vw,3.6rem)] leading-tight font-semibold tracking-[-0.02em] text-[#FBF4E4]"
+            className="mt-2 font-display text-[clamp(2.35rem,6.4vw,3.75rem)] leading-[1.08] font-semibold tracking-[-0.02em] text-[#502325]"
           >
             {contacts.heading}
           </h2>
-          <HairlineDivider variant="ornament" className="mt-5 [&_span]:bg-[#C7AA73]/45 [&_span]:text-[#D8C297]" />
-        </CinematicReveal>
+          <div aria-hidden="true" className="mt-4 flex items-center gap-3">
+            <span className="h-px w-14 bg-gradient-to-r from-transparent to-[#9E7432]/75 sm:w-20" />
+            <span className="text-[12px] text-[#7B1F18]">❖</span>
+            <span className="h-px w-14 bg-gradient-to-l from-transparent to-[#9E7432]/75 sm:w-20" />
+          </div>
+        </div>
 
-        <div className="mt-6 grid grid-cols-1 gap-5 md:mt-8 md:grid-cols-2 md:gap-7">
-          {contacts.groups.map((group, index) => (
-            <CinematicReveal key={group.id} delay={0.08 * index}>
-              <article className="h-full border border-[#C7AA73]/40 bg-[#431821]/90 p-5 shadow-[0_20px_48px_rgba(0,0,0,0.24)] backdrop-blur-sm sm:p-6">
-                <p className="text-center font-sans text-[11px] font-semibold tracking-[0.26em] text-[#D8C297] uppercase">
-                  {group.label}
-                </p>
-                <div className="mt-3.5 divide-y divide-[#C7AA73]/20 border-y border-[#C7AA73]/30">
-                  {group.people.map((person) => (
-                    <div
-                      key={person.phone}
-                      className="flex flex-wrap items-center justify-between gap-3 py-3.5"
+        {/* Two Contrastive Ornate Jewel-Tone Contact Cards (NO images!) */}
+        <div className="mt-10 grid grid-cols-1 gap-7 md:mt-12 md:grid-cols-2 md:gap-8 lg:gap-10">
+          {contacts.groups.map((group, index) => {
+            const theme = CONTACT_THEMES[index % CONTACT_THEMES.length]!;
+
+            return (
+              <article
+                key={group.id}
+                className={`relative overflow-hidden rounded-2xl border px-6 pt-8 pb-7 shadow-[0_14px_34px_rgba(61,24,26,0.18)] sm:px-8 sm:pt-9 sm:pb-8 ${theme.bg} ${theme.outer}`}
+              >
+                <ContactCardPattern id={`c-lat-${theme.id}`} />
+
+                {/* Double inner champagne-gold border */}
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-[7px] rounded-[11px] border ${theme.inner}`}
+                />
+
+                {/* Pure-SVG miniature gold corner brackets */}
+                {(['top-2.5 left-2.5', 'top-2.5 right-2.5 -scale-x-100', 'bottom-2.5 left-2.5 -scale-y-100', 'bottom-2.5 right-2.5 -scale-x-100 -scale-y-100'] as const).map(
+                  (cls) => (
+                    <svg
+                      key={cls}
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      className={`pointer-events-none absolute h-5 w-5 ${cls}`}
+                      fill="none"
                     >
-                      <p className="font-display text-[1.4375rem] text-[#FBF4E4] sm:text-[1.6875rem]">
-                        {person.name}
-                      </p>
-                      <a
-                        href={`tel:${person.phone}`}
-                        aria-label={`Call ${person.name} at ${person.phone}`}
-                        className="inline-flex min-h-[44px] items-center font-sans text-base font-medium tracking-[0.06em] text-[#E4D1A8] underline decoration-[#E4D1A8]/50 underline-offset-4 transition-colors hover:text-white focus-visible:outline-[#C7AA73] sm:text-[1.0625rem]"
+                      <path d="M2 20V5a3 3 0 0 1 3-3h15" stroke="#F9CE8A" strokeWidth="1.15" strokeOpacity="0.72" />
+                      <path d="M5.5 5.5l2.5 2.5-2.5 2.5L3 8l2.5-2.5Z" fill="#FCD497" fillOpacity="0.82" />
+                    </svg>
+                  ),
+                )}
+
+                <div className="relative z-10">
+                  <ContactCardCrest />
+
+                  <p
+                    className={`text-center font-sans text-[11px] font-semibold tracking-[0.26em] uppercase ${theme.label}`}
+                  >
+                    {group.label}
+                  </p>
+
+                  <div className={`mt-5 divide-y border-y ${theme.divider}`}>
+                    {group.people.map((person) => (
+                      <div
+                        key={person.phone}
+                        className="flex flex-wrap items-center justify-between gap-3 py-4"
                       >
-                        {person.phone}
-                      </a>
-                    </div>
-                  ))}
+                        <p className={`font-display text-[1.4rem] leading-snug font-medium sm:text-[1.6rem] ${theme.name}`}>
+                          {person.name}
+                        </p>
+                        <a
+                          href={`tel:${person.phone}`}
+                          aria-label={`Call ${person.name} at ${person.phone}`}
+                          className={`inline-flex min-h-[42px] items-center gap-2 rounded-full border px-4 py-1.5 font-sans text-[0.95rem] font-medium tracking-[0.06em] underline underline-offset-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F9CE8A] sm:text-[1rem] ${theme.pill} ${theme.phone}`}
+                        >
+                          <span aria-hidden="true" className="text-[0.8rem] no-underline">
+                            ☎
+                          </span>
+                          <span>{person.phone}</span>
+                        </a>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </article>
-            </CinematicReveal>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
