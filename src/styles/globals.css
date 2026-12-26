@@ -281,6 +281,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .royal-initials-sheen,
+  .ro-foil-text,
+  .kolam-breathe,
   .garland-sway-left,
   .garland-sway-right,
   .temple-petal,
@@ -594,6 +596,52 @@
 .homam-mote {
   opacity: 0;
   animation: mote-rise 5s ease-out infinite;
+}
+
+/* Royal gold foil shimmer across Slide 2's cursive R & O monogram */
+.ro-foil-text {
+  background: linear-gradient(
+    112deg,
+    #c69e54 0%,
+    #e9cf8f 28%,
+    #fff4d0 44%,
+    #d4b068 58%,
+    #b68a3e 78%,
+    #f2da9a 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 10px rgba(18, 4, 8, 0.58));
+  animation: ro-foil-sweep 6.5s ease-in-out infinite;
+}
+
+@keyframes ro-foil-sweep {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Gentle breathing radiance behind Slide 2's gold sikku kolam crest */
+.kolam-breathe {
+  animation: kolam-pulse 6.2s ease-in-out infinite;
+}
+
+@keyframes kolam-pulse {
+  0%,
+  100% {
+    transform: scale(0.985);
+    opacity: 0.36;
+  }
+  50% {
+    transform: scale(1.025);
+    opacity: 0.56;
+  }
 }
 
 @keyframes mote-rise {
