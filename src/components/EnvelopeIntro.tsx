@@ -5,8 +5,8 @@ import type { RoyalRevealStageRefs } from '@/components/RoyalRevealStage';
 import { useAnimationContext, useSmoothScroll } from '@/providers';
 
 const SESSION_KEY = 'ro-wedding-envelope-opened';
-// Comfortable hold after the calm usual-paced writing & warm invitation complete
-const REVEAL_HOLD_MS = 3200;
+// Comfortable hold after the calm usual-paced writing, connected art & red heart complete
+const REVEAL_HOLD_MS = 3400;
 
 const PRELOAD_URLS = [
   '/images/gatefold/petal-left.webp',
@@ -14,9 +14,7 @@ const PRELOAD_URLS = [
   '/images/gatefold/babys-breath-left.webp',
   '/images/gatefold/babys-breath-right.webp',
   '/images/gatefold/wax-seal-ro.webp',
-  '/images/reveal/mandapam-arch.webp',
-  '/images/reveal/lotus-lamp.webp',
-  '/images/reveal/jasmine-sprig.webp',
+  '/images/reveal/connected-suite.webp',
 ] as const;
 
 const hasOpenedInSession = (): boolean => {
@@ -99,9 +97,9 @@ function TopEyeletLaceTrim() {
  * - Warm ivory (#FBF4E4 -> #F3E8D1) visible inside BOTH top lace V-arch AND bottom curved triangle
  * - Exact #572A2C woven cotton paper texture with bespoke NON-REPEATING organic gold-foil botanical vines
  * - Smoothly dissolving sculpted ivory RO wax seal stamp (no bow tie, no rope)
- * - 2-line "TAP THE SEAL / TO OPEN" centered cleanly inside the bottom ivory triangle; hides completely on open
- * - Real-world 3D hinged doors swing outward directly onto our bespoke hand-inked <RoyalRevealStage />
- * - Calm, usual-paced fountain-pen calligraphy writing ("Rahul / Weds / Oviya") + warm invite
+ * - 2-line "TAP THE SEAL / TO OPEN" centered cleanly inside the bottom ivory triangle; unmounts on open
+ * - Real-world 3D hinged doors swing outward directly onto our connected <RoyalRevealStage />
+ *   with a live hand-drawn red line heart cradling calm usual-paced "Rahul / Weds / Oviya" calligraphy
  */
 export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
   const { prefersReducedMotion } = useAnimationContext();
@@ -121,12 +119,12 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
   const sealBtnRef = useRef<HTMLButtonElement | null>(null);
   const sealGlowRef = useRef<HTMLSpanElement | null>(null);
 
-  // Refs for the bespoke fine-art RoyalRevealStage
-  const outerFrameRef = useRef<SVGRectElement | null>(null);
-  const innerFrameRef = useRef<SVGRectElement | null>(null);
-  const topSketchRef = useRef<HTMLDivElement | null>(null);
-  const sideSketchRef = useRef<HTMLDivElement | null>(null);
-  const bottomSketchRef = useRef<HTMLDivElement | null>(null);
+  // Refs for the connected fine-art RoyalRevealStage + live red line heart
+  const connectedFrameRef = useRef<HTMLDivElement | null>(null);
+  const redHeartWrapRef = useRef<HTMLDivElement | null>(null);
+  const redHeartRef = useRef<SVGPathElement | null>(null);
+  const redHeartEchoRef = useRef<SVGPathElement | null>(null);
+  const redHeartTintRef = useRef<SVGEllipseElement | null>(null);
   const paperLightRef = useRef<HTMLDivElement | null>(null);
   const eyebrowRef = useRef<HTMLParagraphElement | null>(null);
   const groomRef = useRef<HTMLSpanElement | null>(null);
@@ -134,16 +132,15 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
   const wedsRuleRightRef = useRef<SVGPathElement | null>(null);
   const wedsRef = useRef<HTMLSpanElement | null>(null);
   const brideRef = useRef<HTMLSpanElement | null>(null);
-  const flourishRef = useRef<SVGPathElement | null>(null);
   const metaRef = useRef<HTMLDivElement | null>(null);
 
   const stageRefs = useMemo<RoyalRevealStageRefs>(
     () => ({
-      outerFrameRef,
-      innerFrameRef,
-      topSketchRef,
-      sideSketchRef,
-      bottomSketchRef,
+      connectedFrameRef,
+      redHeartWrapRef,
+      redHeartRef,
+      redHeartEchoRef,
+      redHeartTintRef,
       paperLightRef,
       eyebrowRef,
       groomRef,
@@ -151,7 +148,6 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
       wedsRuleRightRef,
       wedsRef,
       brideRef,
-      flourishRef,
       metaRef,
     }),
     [],
@@ -258,13 +254,12 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
       return;
     }
 
-    // Prepare stroke-draw SVG paths for smooth hand-inked drawing animation
+    // Prepare stroke-draw lengths for the red line heart + delicate echo + Weds ink scrolls
     const strokeEls: (SVGGeometryElement | null)[] = [
-      outerFrameRef.current,
-      innerFrameRef.current,
+      redHeartRef.current,
+      redHeartEchoRef.current,
       wedsRuleLeftRef.current,
       wedsRuleRightRef.current,
-      flourishRef.current,
     ];
     strokeEls.forEach((el) => {
       if (!el) return;
@@ -309,7 +304,7 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
       tl.fromTo(
         revealSheetRef.current,
         { opacity: 0 },
-        { opacity: 1, duration: 0.8, ease: 'power2.out' },
+        { opacity: 1, duration: 0.75, ease: 'power2.out' },
         0.35,
       );
     }
@@ -325,39 +320,48 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
       tl.to(rightShadeRef.current, { opacity: 0.52, duration: 1.3, ease: 'power2.in' }, 0.4);
     }
 
-    // ── Beat 3 (0.55–2.80s): Fine-line stationery borders draw & top mandapam sketch unfurls ──
-    if (outerFrameRef.current) {
-      tl.to(outerFrameRef.current, { strokeDashoffset: 0, duration: 1.75, ease: 'power1.inOut' }, 0.55);
-    }
-    if (innerFrameRef.current) {
-      tl.to(innerFrameRef.current, { strokeDashoffset: 0, duration: 1.65, ease: 'power1.inOut' }, 0.72);
-    }
-    if (topSketchRef.current) {
+    // ── Beat 3 (0.55–3.45s): Connected peacock arch -> shaded vines -> lit bottom lamps & kalash unfurl continuously ──
+    if (connectedFrameRef.current) {
       tl.fromTo(
-        topSketchRef.current,
-        { opacity: 0, y: 8, clipPath: 'inset(0% 50% 0% 50%)' },
-        { opacity: 1, y: 0, clipPath: 'inset(0% 0% 0% 0%)', duration: 1.85, ease: 'power2.out' },
-        0.78,
+        connectedFrameRef.current,
+        { clipPath: 'inset(0% 0% 100% 0%)', opacity: 0.9 },
+        { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1, duration: 2.85, ease: 'power1.inOut' },
+        0.55,
       );
     }
 
-    // Soft lazy diagonal afternoon light drifting across the cotton paper
+    // Live hand-drawn continuous crimson-red line heart draws right in the middle
+    if (redHeartRef.current) {
+      tl.to(redHeartRef.current, { strokeDashoffset: 0, duration: 2.3, ease: 'power1.inOut' }, 0.95);
+    }
+    if (redHeartEchoRef.current) {
+      tl.to(
+        redHeartEchoRef.current,
+        { strokeDashoffset: 0, duration: 2.05, ease: 'power1.inOut' },
+        1.25,
+      );
+    }
+    if (redHeartTintRef.current) {
+      tl.to(redHeartTintRef.current, { opacity: 1, duration: 1.4, ease: 'power1.out' }, 2.2);
+    }
+
+    // Lazy diagonal afternoon light drifting gently across the cotton paper
     if (paperLightRef.current) {
       tl.fromTo(
         paperLightRef.current,
         { xPercent: -120, opacity: 0 },
-        { xPercent: 180, opacity: 0.45, duration: 3.8, ease: 'sine.inOut' },
-        1.1,
-      ).to(paperLightRef.current, { opacity: 0, duration: 0.7, ease: 'power1.out' }, 4.2);
+        { xPercent: 180, opacity: 0.42, duration: 3.9, ease: 'sine.inOut' },
+        1.3,
+      ).to(paperLightRef.current, { opacity: 0, duration: 0.7, ease: 'power1.out' }, 4.5);
     }
 
-    // ── Beat 4 (1.00–6.20s): Calm, natural usual-paced fountain-pen calligraphy writing ──
+    // ── Beat 4 (1.25–6.05s): Calm, natural usual-paced fountain-pen calligraphy writing inside the red heart ──
     if (eyebrowRef.current) {
       tl.fromTo(
         eyebrowRef.current,
-        { opacity: 0, y: 8 },
-        { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' },
-        0.95,
+        { opacity: 0, y: 7 },
+        { opacity: 1, y: 0, duration: 0.85, ease: 'power2.out' },
+        1.2,
       );
     }
     if (groomRef.current) {
@@ -369,22 +373,14 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
           duration: 1.55,
           ease: 'power1.inOut',
         },
-        1.15,
-      );
-    }
-    if (sideSketchRef.current) {
-      tl.fromTo(
-        sideSketchRef.current,
-        { opacity: 0, clipPath: 'inset(100% 0% 0% 0%)' },
-        { opacity: 1, clipPath: 'inset(0% 0% 0% 0%)', duration: 2.1, ease: 'power2.out' },
-        2.1,
+        1.45,
       );
     }
     if (wedsRuleLeftRef.current) {
-      tl.to(wedsRuleLeftRef.current, { strokeDashoffset: 0, duration: 0.75, ease: 'power2.out' }, 2.55);
+      tl.to(wedsRuleLeftRef.current, { strokeDashoffset: 0, duration: 0.75, ease: 'power2.out' }, 2.8);
     }
     if (wedsRuleRightRef.current) {
-      tl.to(wedsRuleRightRef.current, { strokeDashoffset: 0, duration: 0.75, ease: 'power2.out' }, 2.55);
+      tl.to(wedsRuleRightRef.current, { strokeDashoffset: 0, duration: 0.75, ease: 'power2.out' }, 2.8);
     }
     if (wedsRef.current) {
       tl.to(
@@ -395,7 +391,7 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
           duration: 0.95,
           ease: 'power1.inOut',
         },
-        2.7,
+        2.95,
       );
     }
     if (brideRef.current) {
@@ -407,32 +403,17 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
           duration: 1.55,
           ease: 'power1.inOut',
         },
-        3.6,
+        3.85,
       );
     }
 
-    // Bottom lotus & slender kuthuvilakku fine-line sketch settles softly onto the paper
-    if (bottomSketchRef.current) {
-      tl.fromTo(
-        bottomSketchRef.current,
-        { opacity: 0, y: 12 },
-        { opacity: 1, y: 0, duration: 1.65, ease: 'power2.out' },
-        4.15,
-      );
-    }
-
-    // Calligraphic ink flourish underline sweeps smoothly below Oviya
-    if (flourishRef.current) {
-      tl.to(flourishRef.current, { strokeDashoffset: 0, duration: 1.05, ease: 'power2.inOut' }, 4.95);
-    }
-
-    // Warm personal invitation message settles softly beneath
+    // Warm personal invitation message settles softly below the red heart tip
     if (metaRef.current) {
       tl.fromTo(
         metaRef.current,
         { opacity: 0, y: 10 },
         { opacity: 1, y: 0, duration: 1.0, ease: 'power2.out' },
-        5.35,
+        5.05,
       );
     }
   }, [finishAll, isVisible, prefersReducedMotion, transitionToHeroPage]);
@@ -473,7 +454,7 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
         }}
       />
 
-      {/* ── Bespoke Fine-Art Wedding Stationery Reveal Stage ── */}
+      {/* ── Connected Watercolor-Pencil Wedding Frame + Red Line Heart Reveal Stage ── */}
       <div
         ref={revealSheetRef}
         className="pointer-events-none fixed inset-0 z-[4] overflow-hidden opacity-0 will-change-[opacity]"
@@ -699,7 +680,7 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
         </button>
       </div>
 
-      {/* Crisp royal-burgundy 2-line tap hint centered cleanly inside the bottom ivory triangle; completely removed once opened */}
+      {/* Crisp royal-burgundy 2-line tap hint centered cleanly inside the bottom ivory triangle; unmounts cleanly on open */}
       {stage === 'closed' && (
         <div className="pointer-events-none fixed inset-x-0 bottom-[2.2%] z-30 flex justify-center sm:bottom-[3%]">
           <p className="animate-pulse text-center font-sans text-[8.5px] leading-[1.35] font-semibold tracking-[0.18em] text-[#4A121D] uppercase motion-reduce:animate-none sm:text-[9.5px]">
