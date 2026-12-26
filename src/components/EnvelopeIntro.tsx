@@ -385,26 +385,26 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
       );
     }
     if (brideRef.current) {
-      // Noticeably slower, lingering romantic stroke for "Oviya"
+      // Slightly brisker graceful stroke for "Oviya" (1.75s instead of 2.25s)
       tl.to(
         brideRef.current,
         {
           clipPath: 'inset(-18% -6% -24% -6%)',
           opacity: 1,
-          duration: 2.25,
+          duration: 1.75,
           ease: 'power1.inOut',
         },
         3.45,
       );
     }
 
-    // Warm personal invitation message settles softly below the red heart tip
+    // Warm personal invitation message settles softly below the red heart tip as Oviya completes
     if (metaRef.current) {
       tl.fromTo(
         metaRef.current,
         { opacity: 0, y: 10 },
         { opacity: 1, y: 0, duration: 0.9, ease: 'power2.out' },
-        5.1,
+        4.75,
       );
     }
   }, [finishAll, isVisible, prefersReducedMotion, transitionToHeroPage]);
