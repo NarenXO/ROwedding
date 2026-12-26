@@ -38,7 +38,6 @@ function VenueGoldCorners() {
 
 /**
  * Slender antique-gold dotted meridian edge borders with diamond medallions.
- * Zero CSS masks or blend modes so scrolling remains silky smooth on mobile.
  */
 function VenueGoldRails() {
   return (
@@ -64,9 +63,9 @@ function VenueGoldRails() {
 }
 
 /**
- * Champagne-gold L-shaped corner brackets decorating each separated Venue card.
+ * Corner brackets matching each contrastive Venue card theme.
  */
-function VenueCardBrackets() {
+function VenueCardBrackets({ color }: { color: string }) {
   const corners = [
     'top-2.5 left-2.5',
     'top-2.5 right-2.5 -scale-x-100',
@@ -84,13 +83,90 @@ function VenueCardBrackets() {
           className={`pointer-events-none absolute h-6 w-6 sm:h-7 sm:w-7 ${cls}`}
           fill="none"
         >
-          <path d="M2 28V7a5 5 0 0 1 5-5h21" stroke="#F9CE8A" strokeWidth="1.2" strokeOpacity="0.68" />
-          <path d="M7.5 4.5l3 3-3 3-3-3 3-3Z" fill="#FCD497" fillOpacity="0.8" />
+          <path d="M2 28V7a5 5 0 0 1 5-5h21" stroke={color} strokeWidth="1.25" strokeOpacity="0.72" />
+          <path d="M7.5 4.5l3 3-3 3-3-3 3-3Z" fill={color} fillOpacity="0.82" />
         </svg>
       ))}
     </>
   );
 }
+
+/**
+ * Pure-SVG subtle lotus-diamond geometric watermark background inside each Venue card.
+ */
+function VenueInnerPattern({ id, color }: { id: string; color: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.06]"
+      preserveAspectRatio="none"
+    >
+      <defs>
+        <pattern id={id} width="34" height="34" patternUnits="userSpaceOnUse">
+          <path d="M17 2L32 17L17 32L2 17Z" fill="none" stroke={color} strokeWidth="0.8" />
+          <circle cx="17" cy="17" r="1.4" fill={color} />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill={`url(#${id})`} />
+    </svg>
+  );
+}
+
+/**
+ * Contrastive complementary silk card themes on the dark maroon (#3D181A) Venue background:
+ * - Sam Mahal: Luminous Sandalwood Ivory (#FCF6E9)
+ * - Sri Rama Kalyana Mandapam: Royal Peacock Emerald (#193A34)
+ */
+const VENUE_CARD_THEMES = [
+  {
+    id: 'ivory',
+    cardBg: 'bg-[#FCF6E9]',
+    outerBorder: 'border-[#F9CE8A]/75',
+    innerBorder: 'border-[#9E7432]/30',
+    bracketColor: '#9E7432',
+    patternColor: '#8B6225',
+    crestAvif: '/images/art/journey-card-filigree.avif',
+    crestWebp: '/images/art/journey-card-filigree.webp',
+    crestOpacity: 'opacity-[0.28]',
+    title: 'text-[#502325]',
+    location: 'text-[#8B6225]',
+    dividerLine: 'bg-[#9E7432]/50',
+    dividerStar: 'text-[#7B1F18]',
+    eventBox: 'border-[#9E7432]/32 bg-[#F3E6CC]/72',
+    eventTitle: 'text-[#502325]',
+    eventDate: 'text-[#8B6225]',
+    timeLabel: 'text-[#502325]',
+    timeDot: 'text-[#9E7432]',
+    timeText: 'text-[#7B1F18]',
+    mapFrame: 'border-[#9E7432]/55 bg-[#EFE4CF]',
+    button:
+      'border-[#3D181A] bg-[#3D181A] text-[#FBF4E4] hover:border-[#7B1F18] hover:bg-[#7B1F18] focus-visible:outline-[#9E7432]',
+  },
+  {
+    id: 'emerald',
+    cardBg: 'bg-[#193A34]',
+    outerBorder: 'border-[#F9CE8A]/62',
+    innerBorder: 'border-[#F9CE8A]/24',
+    bracketColor: '#F9CE8A',
+    patternColor: '#F9CE8A',
+    crestAvif: '/images/art/venue-card-crest.avif',
+    crestWebp: '/images/art/venue-card-crest.webp',
+    crestOpacity: 'opacity-[0.32]',
+    title: 'text-[#FCD497]',
+    location: 'text-[#F9CE8A]/88',
+    dividerLine: 'bg-[#F9CE8A]/45',
+    dividerStar: 'text-[#FCD497]',
+    eventBox: 'border-[#F9CE8A]/28 bg-[#122B27]/80',
+    eventTitle: 'text-[#FBF4E4]',
+    eventDate: 'text-[#F9CE8A]/90',
+    timeLabel: 'text-[#FBF4E4]/92',
+    timeDot: 'text-[#F9CE8A]/65',
+    timeText: 'text-[#FCD497]',
+    mapFrame: 'border-[#F9CE8A]/50 bg-[#0F2421]',
+    button:
+      'border-[#FCD497] bg-[#FCD497] text-[#193A34] hover:border-[#FBF4E4] hover:bg-[#FBF4E4] focus-visible:outline-[#F9CE8A]',
+  },
+] as const;
 
 export default function VenueSection() {
   const { venue } = SITE_CONTENT;
@@ -124,7 +200,7 @@ export default function VenueSection() {
       {/* Grand symmetrical champagne-gold peacock palace-arch background engraving */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-8 z-[1] flex justify-center px-3 opacity-[0.18] sm:top-10 sm:px-8 sm:opacity-[0.21]"
+        className="pointer-events-none absolute inset-x-0 top-8 z-[1] flex justify-center px-3 opacity-[0.20] sm:top-10 sm:px-8 sm:opacity-[0.22]"
       >
         <picture className="block w-full max-w-[1060px]">
           <source type="image/avif" srcSet="/images/art/venue-maroon-bg.avif" />
@@ -160,7 +236,7 @@ export default function VenueSection() {
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-[1040px]">
-        {/* Editorial Heading (clean, no Destination/route labels) */}
+        {/* Editorial Heading */}
         <div className="flex flex-col items-center text-center">
           <h2
             id="venues-heading"
@@ -178,129 +254,150 @@ export default function VenueSection() {
           </div>
         </div>
 
-        {/* Two Distinct Ornate Framed Dark-Maroon Text Boxes Separating Both Venues */}
+        {/* Contrastive Complementary Venue Text Boxes (Ivory + Peacock Emerald on Dark Maroon) */}
         <div className="mt-11 grid grid-cols-1 gap-8 md:mt-14 md:grid-cols-2 md:items-stretch md:gap-8 lg:gap-10">
-          {venue.destinations.map((destination) => (
-            <article
-              key={destination.id}
-              className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#F9CE8A]/55 bg-[#321215] px-6 pt-8 pb-7 text-center shadow-[0_14px_34px_rgba(18,4,6,0.34)] sm:px-8 sm:pt-10 sm:pb-8"
-            >
-              {/* Double inner antique-gold hairline border */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-[7px] rounded-[11px] border border-[#F9CE8A]/24"
-              />
+          {venue.destinations.map((destination, index) => {
+            const theme = VENUE_CARD_THEMES[index % VENUE_CARD_THEMES.length]!;
 
-              {/* Ornate champagne-gold L-shaped corner flourishes */}
-              <VenueCardBrackets />
-
-              {/* Delicate gold lotus-temple crest inside top of each card */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-2 flex justify-center px-8 opacity-[0.32]"
+            return (
+              <article
+                key={destination.id}
+                className={`relative flex flex-col justify-between overflow-hidden rounded-2xl border px-6 pt-8 pb-7 text-center shadow-[0_16px_38px_rgba(18,4,6,0.34)] sm:px-8 sm:pt-10 sm:pb-8 ${theme.cardBg} ${theme.outerBorder}`}
               >
-                <picture className="block w-full max-w-[260px] sm:max-w-[300px]">
-                  <source type="image/avif" srcSet="/images/art/venue-card-crest.avif" />
-                  <img
-                    src="/images/art/venue-card-crest.webp"
-                    alt=""
-                    width={760}
-                    height={380}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-auto w-full object-contain"
-                  />
-                </picture>
-              </div>
+                {/* Delicate repeating geometric background pattern inside each text box */}
+                <VenueInnerPattern id={`v-lat-${theme.id}`} color={theme.patternColor} />
 
-              {/* Card Body */}
-              <div className="relative z-10 flex flex-col items-center">
-                <h3 className="mt-2 font-display text-[clamp(1.7rem,4.6vw,2.28rem)] leading-[1.12] font-semibold tracking-[-0.02em] text-[#FCD497]">
-                  {destination.name}
-                </h3>
-                <p className="mt-1.5 font-sans text-[0.84rem] font-medium tracking-[0.2em] text-[#F9CE8A]/85 uppercase sm:text-[0.9rem]">
-                  {destination.location}
-                </p>
+                {/* Double inner hairline border */}
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-[7px] rounded-[11px] border ${theme.innerBorder}`}
+                />
 
-                <div aria-hidden="true" className="my-5 flex items-center gap-2.5">
-                  <span className="h-px w-12 bg-[#F9CE8A]/45" />
-                  <span className="text-[10px] text-[#FCD497]">✦</span>
-                  <span className="h-px w-12 bg-[#F9CE8A]/45" />
-                </div>
+                {/* Ornate L-shaped corner flourishes */}
+                <VenueCardBrackets color={theme.bracketColor} />
 
-                {/* Event Schedule & Dual Timings (Engagement + Reception) */}
-                <div className="w-full space-y-4">
-                  {destination.events.map((event) => (
-                    <div
-                      key={event.title}
-                      className="rounded-xl border border-[#F9CE8A]/24 bg-[#3D181A]/65 px-4 py-3.5"
-                    >
-                      <p className="font-display text-[1.35rem] leading-snug font-semibold text-[#FBF4E4]">
-                        {event.title}
-                      </p>
-                      <p className="mt-1 font-sans text-[0.78rem] font-semibold tracking-[0.16em] text-[#F9CE8A]/85 uppercase">
-                        {event.date}
-                      </p>
-
-                      {'timings' in event && event.timings ? (
-                        <div className="mt-2.5 flex flex-col items-center gap-1">
-                          {event.timings.map((item) => (
-                            <p
-                              key={item.label ?? item.time}
-                              className="font-time text-[1.04rem] font-semibold tracking-[0.02em] text-[#FCD497] sm:text-[1.12rem]"
-                            >
-                              {item.label ? (
-                                <>
-                                  <span className="font-sans text-[0.68rem] font-semibold tracking-[0.18em] text-[#FBF4E4]/90 uppercase">
-                                    {item.label}
-                                  </span>
-                                  <span className="mx-2 text-[#F9CE8A]/65">·</span>
-                                </>
-                              ) : null}
-                              {item.time}
-                            </p>
-                          ))}
-                        </div>
-                      ) : (
-                        'time' in event &&
-                        event.time && (
-                          <p className="mt-2 font-time text-[1.06rem] font-semibold tracking-[0.02em] text-[#FCD497] sm:text-[1.14rem]">
-                            {event.time}
-                          </p>
-                        )
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Card Footer: Gilded Map Frame + Luminous Gold Get Directions CTA */}
-              <div className="relative z-10 mt-6 flex flex-col items-center gap-4 pt-1">
-                <div className="h-[168px] w-full max-w-[340px] overflow-hidden rounded-xl border border-[#F9CE8A]/48 bg-[#250C0E] p-1 shadow-[0_8px_22px_rgba(0,0,0,0.28)] [contain:layout_paint]">
-                  <iframe
-                    title={`Google Map showing ${destination.name}, ${destination.location}`}
-                    src={destination.embedUrl}
-                    width={340}
-                    height={168}
-                    loading="lazy"
-                    allowFullScreen
-                    referrerPolicy="no-referrer-when-downgrade"
-                    className="h-full w-full rounded-[8px] border-0"
-                  />
-                </div>
-
-                <a
-                  href={destination.mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center gap-2.5 rounded-full border border-[#FCD497] bg-[#FCD497] px-7 py-2.5 font-sans text-[11px] font-semibold tracking-[0.22em] text-[#3D181A] uppercase shadow-[0_6px_18px_rgba(12,3,5,0.32)] transition-colors duration-200 hover:border-[#FBF4E4] hover:bg-[#FBF4E4] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#F9CE8A]"
+                {/* Delicate lotus-temple watermark crown inside top of each card */}
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-x-0 top-2 flex justify-center px-8 ${theme.crestOpacity}`}
                 >
-                  <span>{venue.actions.directions}</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </article>
-          ))}
+                  <picture className="block w-full max-w-[260px] sm:max-w-[300px]">
+                    <source type="image/avif" srcSet={theme.crestAvif} />
+                    <img
+                      src={theme.crestWebp}
+                      alt=""
+                      width={760}
+                      height={380}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-auto w-full object-contain"
+                    />
+                  </picture>
+                </div>
+
+                {/* Card Body */}
+                <div className="relative z-10 flex flex-col items-center">
+                  <h3
+                    className={`mt-2 font-display text-[clamp(1.7rem,4.6vw,2.28rem)] leading-[1.12] font-semibold tracking-[-0.02em] ${theme.title}`}
+                  >
+                    {destination.name}
+                  </h3>
+                  <p
+                    className={`mt-1.5 font-sans text-[0.84rem] font-semibold tracking-[0.2em] uppercase sm:text-[0.9rem] ${theme.location}`}
+                  >
+                    {destination.location}
+                  </p>
+
+                  <div aria-hidden="true" className="my-5 flex items-center gap-2.5">
+                    <span className={`h-px w-12 ${theme.dividerLine}`} />
+                    <span className={`text-[10px] ${theme.dividerStar}`}>✦</span>
+                    <span className={`h-px w-12 ${theme.dividerLine}`} />
+                  </div>
+
+                  {/* Event Schedule & Dual Timings */}
+                  <div className="w-full space-y-4">
+                    {destination.events.map((event) => (
+                      <div
+                        key={event.title}
+                        className={`rounded-xl border px-4 py-3.5 ${theme.eventBox}`}
+                      >
+                        <p
+                          className={`font-display text-[1.35rem] leading-snug font-semibold ${theme.eventTitle}`}
+                        >
+                          {event.title}
+                        </p>
+                        <p
+                          className={`mt-1 font-sans text-[0.78rem] font-semibold tracking-[0.16em] uppercase ${theme.eventDate}`}
+                        >
+                          {event.date}
+                        </p>
+
+                        {'timings' in event && event.timings ? (
+                          <div className="mt-2.5 flex flex-col items-center gap-1">
+                            {event.timings.map((item) => (
+                              <p
+                                key={item.label ?? item.time}
+                                className={`font-time text-[1.04rem] font-semibold tracking-[0.02em] sm:text-[1.12rem] ${theme.timeText}`}
+                              >
+                                {item.label ? (
+                                  <>
+                                    <span
+                                      className={`font-sans text-[0.68rem] font-semibold tracking-[0.18em] uppercase ${theme.timeLabel}`}
+                                    >
+                                      {item.label}
+                                    </span>
+                                    <span className={`mx-2 ${theme.timeDot}`}>·</span>
+                                  </>
+                                ) : null}
+                                {item.time}
+                              </p>
+                            ))}
+                          </div>
+                        ) : (
+                          'time' in event &&
+                          event.time && (
+                            <p
+                              className={`mt-2 font-time text-[1.06rem] font-semibold tracking-[0.02em] sm:text-[1.14rem] ${theme.timeText}`}
+                            >
+                              {event.time}
+                            </p>
+                          )
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Card Footer: Gilded Map Frame + Directions CTA */}
+                <div className="relative z-10 mt-6 flex flex-col items-center gap-4 pt-1">
+                  <div
+                    className={`h-[168px] w-full max-w-[340px] overflow-hidden rounded-xl border p-1 shadow-[0_8px_22px_rgba(0,0,0,0.22)] [contain:layout_paint] ${theme.mapFrame}`}
+                  >
+                    <iframe
+                      title={`Google Map showing ${destination.name}, ${destination.location}`}
+                      src={destination.embedUrl}
+                      width={340}
+                      height={168}
+                      loading="lazy"
+                      allowFullScreen
+                      referrerPolicy="no-referrer-when-downgrade"
+                      className="h-full w-full rounded-[8px] border-0"
+                    />
+                  </div>
+
+                  <a
+                    href={destination.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex min-h-[44px] items-center gap-2.5 rounded-full border px-7 py-2.5 font-sans text-[11px] font-semibold tracking-[0.22em] uppercase shadow-[0_6px_18px_rgba(12,3,5,0.24)] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-3 ${theme.button}`}
+                  >
+                    <span>{venue.actions.directions}</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
