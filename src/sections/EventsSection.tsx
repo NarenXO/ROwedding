@@ -1,6 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, useScroll, useSpring } from 'framer-motion';
-import { CINEMATIC_EASE } from '@/components';
 import { SITE_CONTENT } from '@/data/content';
 import { useAnimationContext } from '@/providers';
 
@@ -10,16 +8,16 @@ const EVENT_ART = {
     webp: '/images/art/journey-sketch-engagement.webp',
     width: 720,
     height: 398,
-    alt: 'Hand-drawn South Indian engagement thaambulam brass plate with rings, betel leaves, coconut, and jasmine flowers',
+    alt: 'Hand-tinted South Indian engagement thaambulam brass plate with rings, betel leaves, coconut, and blush lotus flowers',
     chapter: 'Chapter I · The Promise',
-    timeBadge: 'Evening Vows',
+    timeBadge: 'Chennai',
   },
   marriage: {
     avif: '/images/art/journey-sketch-marriage.avif',
     webp: '/images/art/journey-sketch-marriage.webp',
     width: 760,
     height: 710,
-    alt: 'Hand-drawn sacred South Indian wedding mandapam with Ganesha arch, Agni homam fire, peacock lamps, and garlands',
+    alt: 'Hand-tinted sacred South Indian wedding mandapam with Ganesha arch, Agni homam fire, peacock lamps, and garlands',
     chapter: 'Chapter II · The Sacred Union',
     timeBadge: 'Muhurtham',
   },
@@ -28,15 +26,24 @@ const EVENT_ART = {
     webp: '/images/art/journey-sketch-reception.webp',
     width: 760,
     height: 571,
-    alt: 'Hand-drawn grand South Indian evening reception pavilion with crystal chandelier, temple pillars, lanterns, and garlands',
+    alt: 'Hand-tinted grand South Indian evening reception pavilion with crystal chandelier, temple pillars, lanterns, and garlands',
     chapter: 'Chapter III · The Grand Celebration',
     timeBadge: 'Evening Gala',
   },
 } as const;
 
 /**
- * Distinct carved burgundy-and-gold South Indian temple pillar L-shaped corner brackets
- * unique to Slide 4 (Our Wedding Journey).
+ * Clamp helper keeping scroll progress strictly deterministic between 0 and 1.
+ */
+const clamp01 = (v: number): number => (v < 0 ? 0 : v > 1 ? 1 : v);
+
+/**
+ * Smooth cubic ease-out for silky rose petal unfurling without overshoot or jitter.
+ */
+const easeOutCubic = (t: number): number => 1 - (1 - t) ** 3;
+
+/**
+ * Distinct carved burgundy-and-gold South Indian temple pillar L-shaped corner brackets.
  */
 function JourneyTempleCorners() {
   const corners = [
@@ -71,14 +78,14 @@ function JourneyTempleCorners() {
 }
 
 /**
- * Slender vertical repeating Kanchipuram kalasam & lotus-chevron borders framing Slide 4.
+ * Slender vertical repeating Kanchipuram kalasam & lotus-chevron borders.
  */
 function JourneyKalasamBorders() {
   return (
     <>
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 z-[1] mx-2 my-20 w-[14px] opacity-55 mix-blend-multiply sm:mx-3.5 sm:my-28 sm:w-[19px] md:w-[23px]"
+        className="pointer-events-none absolute inset-y-0 left-0 z-[1] mx-2 my-20 w-[14px] opacity-52 mix-blend-multiply sm:mx-3.5 sm:my-28 sm:w-[19px] md:w-[23px]"
         style={{
           backgroundImage: 'url(/images/art/journey-border.webp)',
           backgroundRepeat: 'repeat-y',
@@ -91,7 +98,7 @@ function JourneyKalasamBorders() {
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 z-[1] mx-2 my-20 w-[14px] -scale-x-100 opacity-55 mix-blend-multiply sm:mx-3.5 sm:my-28 sm:w-[19px] md:w-[23px]"
+        className="pointer-events-none absolute inset-y-0 right-0 z-[1] mx-2 my-20 w-[14px] -scale-x-100 opacity-52 mix-blend-multiply sm:mx-3.5 sm:my-28 sm:w-[19px] md:w-[23px]"
         style={{
           backgroundImage: 'url(/images/art/journey-border.webp)',
           backgroundRepeat: 'repeat-y',
@@ -107,102 +114,251 @@ function JourneyKalasamBorders() {
 }
 
 /**
- * Ornate hand-drawn sacred lotus medallion node sitting on each event milestone.
+ * Medium-sized layered garden rose bloom checkpoint.
+ * Driven deterministically by continuous scroll bloom value [0..1] — 100% reversible scrolling up/down!
  */
-function LotusMilestoneNode({ isActive, index }: { isActive: boolean; index: number }) {
+function RoseBloomNode({ bloom, index }: { bloom: number; index: number }) {
+  const b = easeOutCubic(clamp01(bloom));
+  const outerScale = 0.42 + b * 0.62;
+  const outerRot = -24 + b * 24;
+  const midScale = 0.36 + b * 0.64;
+  const midRot = 28 - b * 28;
+  const coreScale = 0.48 + b * 0.56;
+  const leafSpread = 0.25 + b * 0.78;
+  const glowOpacity = Math.max(0, (b - 0.2) * 0.55);
+
+  const outerAngles = [0, 72, 144, 216, 288];
+  const midAngles = [36, 108, 180, 252, 324];
+
   return (
-    <div className="relative flex h-11 w-11 items-center justify-center sm:h-12 sm:w-12">
-      {isActive && (
-        <span
-          aria-hidden="true"
-          className="journey-node-pulse absolute inset-0 rounded-full border border-[#9E7432]/65 bg-[#FCD497]/28"
-        />
-      )}
-      <div
-        className={`relative flex h-9 w-9 items-center justify-center rounded-full border transition-all duration-500 sm:h-10 sm:w-10 ${
-          isActive
-            ? 'scale-110 border-[#502325] bg-[#502325] text-[#FCD497] shadow-[0_6px_18px_rgba(80,35,37,0.28)]'
-            : 'border-[#9E7432]/55 bg-[#F6ECD8] text-[#7A5622]'
-        }`}
+    <div
+      className="relative flex h-[62px] w-[62px] items-center justify-center sm:h-[68px] sm:w-[68px]"
+      aria-hidden="true"
+    >
+      {/* Warm golden-rose radial aura intensifying smoothly at full bloom */}
+      <span
+        className="pointer-events-none absolute -inset-2 rounded-full"
+        style={{
+          opacity: glowOpacity,
+          background:
+            'radial-gradient(circle, rgba(232,166,170,0.52) 0%, rgba(252,212,151,0.28) 46%, transparent 74%)',
+        }}
+      />
+
+      {/* Parchment backing ring keeping rose silhouette crisp above the botanical stem */}
+      <span className="pointer-events-none absolute inset-1.5 rounded-full bg-[#F6ECD8]/92 shadow-[0_3px_12px_rgba(80,35,37,0.14)] ring-1 ring-[#9E7432]/35" />
+
+      <svg
+        viewBox="0 0 80 80"
+        className="relative h-[58px] w-[58px] sm:h-[64px] sm:w-[64px]"
+        fill="none"
       >
-        <svg viewBox="0 0 32 32" className="h-5 w-5" fill="none" aria-hidden="true">
+        <defs>
+          <radialGradient id={`roseOuter-${index}`} cx="50%" cy="35%" r="65%">
+            <stop offset="0%" stopColor="#F5CDD1" />
+            <stop offset="68%" stopColor="#D7808A" />
+            <stop offset="100%" stopColor="#A64250" />
+          </radialGradient>
+          <radialGradient id={`roseMid-${index}`} cx="50%" cy="40%" r="62%">
+            <stop offset="0%" stopColor="#D97380" />
+            <stop offset="65%" stopColor="#9C2E3F" />
+            <stop offset="100%" stopColor="#611824" />
+          </radialGradient>
+        </defs>
+
+        {/* Sage-emerald calyx leaves unfurling gently from beneath the rose */}
+        <g
+          style={{
+            transformOrigin: '40px 40px',
+            transform: `scale(${leafSpread})`,
+            opacity: 0.35 + b * 0.65,
+          }}
+        >
           <path
-            d="M16 4C18.8 8.4 18.8 12.6 16 16C13.2 12.6 13.2 8.4 16 4Z"
-            stroke="currentColor"
-            strokeWidth="1.25"
-            fill={isActive ? 'rgba(252,212,151,0.22)' : 'none'}
+            d="M40 42 C24 44, 14 54, 12 64 C24 62, 34 54, 40 44 Z"
+            fill="#6D8A6B"
+            stroke="#465D45"
+            strokeWidth="0.8"
           />
           <path
-            d="M16 16C12.2 13.6 8.2 13.2 5 15C7.6 18 11.4 19.6 16 18.8C20.6 19.6 24.4 18 27 15C23.8 13.2 19.8 13.6 16 16Z"
-            stroke="currentColor"
-            strokeWidth="1.2"
-            fill={isActive ? 'rgba(252,212,151,0.16)' : 'none'}
+            d="M40 42 C56 44, 66 54, 68 64 C56 62, 46 54, 40 44 Z"
+            fill="#7B9878"
+            stroke="#465D45"
+            strokeWidth="0.8"
           />
-          <circle cx="16" cy="23.5" r="2.2" fill="currentColor" />
-        </svg>
-        <span className="sr-only">Milestone {index + 1}</span>
-      </div>
+          <path
+            d="M40 38 C28 24, 24 14, 26 6 C34 14, 38 26, 40 36 Z"
+            fill="#739070"
+            stroke="#465D45"
+            strokeWidth="0.7"
+            opacity="0.8"
+          />
+        </g>
+
+        {/* Outer blush-rose petal whorl blooming outward */}
+        <g
+          style={{
+            transformOrigin: '40px 40px',
+            transform: `rotate(${outerRot}deg) scale(${outerScale})`,
+          }}
+        >
+          {outerAngles.map((deg) => (
+            <path
+              key={deg}
+              d="M40 40 C27 32, 23 18, 40 12 C57 18, 53 32, 40 40 Z"
+              transform={`rotate(${deg} 40 40)`}
+              fill={`url(#roseOuter-${index})`}
+              stroke="#7A2A35"
+              strokeWidth="0.65"
+            />
+          ))}
+        </g>
+
+        {/* Middle dusty-crimson petal whorl counter-rotating open */}
+        <g
+          style={{
+            transformOrigin: '40px 40px',
+            transform: `rotate(${midRot}deg) scale(${midScale})`,
+          }}
+        >
+          {midAngles.map((deg) => (
+            <path
+              key={deg}
+              d="M40 40 C30 33, 28 23, 40 19 C52 23, 50 33, 40 40 Z"
+              transform={`rotate(${deg} 40 40)`}
+              fill={`url(#roseMid-${index})`}
+              stroke="#521520"
+              strokeWidth="0.6"
+            />
+          ))}
+        </g>
+
+        {/* Deep burgundy spiral rose heart + glowing antique-gold stamen flecks */}
+        <g
+          style={{
+            transformOrigin: '40px 40px',
+            transform: `scale(${coreScale})`,
+          }}
+        >
+          <circle cx="40" cy="40" r="8.5" fill="#5B1622" />
+          <path
+            d="M40 34 C44.5 34, 46 39.5, 42.5 43 C38.5 46, 33.5 42.5, 34.5 38 C35.5 34.5, 39 34, 40 36"
+            stroke="#E7B7BC"
+            strokeWidth="1.05"
+            strokeLinecap="round"
+            fill="none"
+            opacity="0.82"
+          />
+          <circle cx="40" cy="40" r="2.2" fill="#FCD497" />
+          <circle cx="37.2" cy="38.2" r="0.9" fill="#FFF1CF" opacity={0.5 + b * 0.5} />
+          <circle cx="42.8" cy="38.8" r="0.9" fill="#FFF1CF" opacity={0.5 + b * 0.5} />
+          <circle cx="40.3" cy="43.1" r="0.9" fill="#FFF1CF" opacity={0.5 + b * 0.5} />
+        </g>
+      </svg>
     </div>
   );
 }
+
+/**
+ * Scroll-linked leaf sprigs unfurling cleanly along the desktop S-curve rose vine.
+ */
+const VINE_LEAVES = [
+  { t: 0.14, x: 76, y: 126, rot: 42, flip: 1 },
+  { t: 0.24, x: 86, y: 216, rot: 14, flip: -1 },
+  { t: 0.36, x: 72, y: 324, rot: 56, flip: 1 },
+  { t: 0.58, x: 44, y: 522, rot: -48, flip: -1 },
+  { t: 0.72, x: 34, y: 648, rot: -16, flip: 1 },
+  { t: 0.86, x: 48, y: 774, rot: -52, flip: -1 },
+] as const;
+
+const MOBILE_LEAVES = [
+  { t: 0.16, y: '16%', side: 1 },
+  { t: 0.34, y: '34%', side: -1 },
+  { t: 0.54, y: '54%', side: 1 },
+  { t: 0.74, y: '74%', side: -1 },
+  { t: 0.90, y: '90%', side: 1 },
+] as const;
 
 export default function EventsSection() {
   const { journey } = SITE_CONTENT;
   const { prefersReducedMotion } = useAnimationContext();
   const timelineRef = useRef<HTMLDivElement | null>(null);
-  const eventRefs = useRef<Array<HTMLElement | null>>([]);
-  const visibleEvents = useRef(new Map<HTMLElement, number>());
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  const { scrollYProgress } = useScroll({
-    target: timelineRef,
-    offset: ['start 62%', 'end 52%'],
-  });
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 95,
-    damping: 22,
-    restDelta: 0.001,
-  });
+  const nodeRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const [scrollState, setScrollState] = useState<{
+    progress: number;
+    blooms: number[];
+    activeIndex: number;
+  }>(() => ({
+    progress: prefersReducedMotion ? 1 : 0.1,
+    blooms: prefersReducedMotion ? [1, 1, 1] : [0.85, 0, 0],
+    activeIndex: 0,
+  }));
 
   useEffect(() => {
-    const timeline = timelineRef.current;
-    if (!timeline || typeof IntersectionObserver === 'undefined') return;
+    if (prefersReducedMotion) {
+      setScrollState({ progress: 1, blooms: [1, 1, 1], activeIndex: 0 });
+      return;
+    }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            visibleEvents.current.set(entry.target as HTMLElement, entry.intersectionRatio);
-          } else {
-            visibleEvents.current.delete(entry.target as HTMLElement);
-          }
-        });
+    let rafId = 0;
 
-        const mostVisible = [...visibleEvents.current.entries()].sort(
-          (a, b) => b[1] - a[1],
-        )[0]?.[0];
-        const index = eventRefs.current.indexOf(mostVisible ?? null);
-        if (index >= 0) setActiveIndex(index);
-      },
-      {
-        rootMargin: '-38% 0px -38% 0px',
-        threshold: [0, 0.12, 0.3, 0.5, 0.75],
-      },
-    );
+    const update = () => {
+      rafId = 0;
+      const timeline = timelineRef.current;
+      if (!timeline) return;
 
-    eventRefs.current.forEach((el) => {
-      if (el) observer.observe(el);
-    });
+      const vh = window.innerHeight || 720;
+      const triggerY = vh * 0.62;
+      const rect = timeline.getBoundingClientRect();
+      const progress = clamp01((triggerY - rect.top) / Math.max(1, rect.height));
+
+      const blooms = nodeRefs.current.map((node, idx) => {
+        if (!node) return idx === 0 ? 1 : 0;
+        const nr = node.getBoundingClientRect();
+        const centerY = nr.top + nr.height / 2;
+        // Smooth bloom window: starts opening at 88% viewport height, fully open by 54%
+        const raw = clamp01((vh * 0.88 - centerY) / Math.max(1, vh * 0.34));
+        return raw;
+      });
+
+      let active = 0;
+      let bestDist = Infinity;
+      nodeRefs.current.forEach((node, idx) => {
+        if (!node) return;
+        const nr = node.getBoundingClientRect();
+        const dist = Math.abs(nr.top + nr.height / 2 - vh * 0.5);
+        if (dist < bestDist) {
+          bestDist = dist;
+          active = idx;
+        }
+      });
+
+      setScrollState((prev) => {
+        const sameProgress = Math.abs(prev.progress - progress) < 0.002;
+        const sameBlooms = prev.blooms.every((b, i) => Math.abs(b - (blooms[i] ?? 0)) < 0.004);
+        if (sameProgress && sameBlooms && prev.activeIndex === active) return prev;
+        return { progress, blooms, activeIndex: active };
+      });
+    };
+
+    const onScrollOrResize = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(update);
+    };
+
+    // Initial deterministic measure
+    update();
+
+    window.addEventListener('scroll', onScrollOrResize, { passive: true });
+    window.addEventListener('resize', onScrollOrResize, { passive: true });
 
     return () => {
-      observer.disconnect();
-      visibleEvents.current.clear();
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScrollOrResize);
+      window.removeEventListener('resize', onScrollOrResize);
     };
-  }, []);
+  }, [prefersReducedMotion]);
 
-  const lineProgress = prefersReducedMotion
-    ? activeIndex / Math.max(1, journey.events.length - 1)
-    : smoothProgress;
+  const { progress, blooms, activeIndex } = scrollState;
 
   return (
     <section
@@ -210,13 +366,13 @@ export default function EventsSection() {
       aria-labelledby="wedding-journey-heading"
       className="relative w-full overflow-x-clip bg-[#F6ECD8] px-4 pt-16 pb-20 text-[#502325] sm:px-10 sm:pt-20 sm:pb-24 md:pb-28"
     >
-      {/* Smooth warm transition band from Slide 3 (#502325 velvet edge hairline) */}
+      {/* Subtle antique-gold top seam separating from Slide 3 */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-[#9E7432]/55"
       />
 
-      {/* Double antique-gold hairline border inside the carved temple pillars */}
+      {/* Double antique-gold hairline border inside carved temple pillars */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-2 z-[1] border border-[#9E7432]/40 sm:inset-3.5"
@@ -249,10 +405,10 @@ export default function EventsSection() {
         </picture>
       </div>
 
-      {/* Sprawling delicate Dravidian temple skyline reflected on water anchoring the bottom */}
+      {/* Sprawling Dravidian temple skyline reflected on water anchoring the bottom */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-2 z-[1] flex justify-center px-4 opacity-[0.44] mix-blend-multiply sm:bottom-3 sm:px-10 sm:opacity-[0.52]"
+        className="pointer-events-none absolute inset-x-0 bottom-2 z-[1] flex justify-center px-4 opacity-[0.44] mix-blend-multiply sm:bottom-3 sm:px-10 sm:opacity-[0.50]"
       >
         <picture className="block w-full max-w-[1160px]">
           <source type="image/avif" srcSet="/images/art/journey-bg-heritage.avif" />
@@ -270,13 +426,7 @@ export default function EventsSection() {
 
       <div className="relative z-10 mx-auto w-full max-w-[1040px]">
         {/* Editorial Heading */}
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: prefersReducedMotion ? 0 : 0.85, ease: CINEMATIC_EASE }}
-          className="flex flex-col items-center text-center"
-        >
+        <div className="flex flex-col items-center text-center">
           <p className="font-sans text-[10.5px] font-semibold tracking-[0.32em] text-[#8B6225] uppercase sm:text-[11px]">
             A celebration in three sacred moments
           </p>
@@ -294,115 +444,148 @@ export default function EventsSection() {
             <span className="text-[12px] text-[#502325]">❖</span>
             <span className="h-px w-14 bg-gradient-to-l from-transparent to-[#9E7432]/75 sm:w-20" />
           </div>
-        </motion.div>
+        </div>
 
-        {/* ── Scroll-Driven Animated Journey Timeline ── */}
+        {/* ── Deterministic Scroll-Driven Rose Vine Timeline (ZERO glitches, 100% reversible!) ── */}
         <div ref={timelineRef} className="relative mt-10 sm:mt-14">
-          {/* Desktop: Winding hand-crafted golden S-curve SVG scroll spline hitting all 3 lotus nodes dead-center */}
+          {/* Desktop: Winding hand-crafted golden & burgundy rose-vine SVG spline hitting all 3 rose nodes dead-center */}
           <svg
             aria-hidden="true"
             viewBox="0 0 120 900"
             preserveAspectRatio="none"
-            className="pointer-events-none absolute top-[14%] bottom-[14%] left-1/2 hidden h-[72%] w-[120px] -translate-x-1/2 md:block"
+            className="pointer-events-none absolute top-[13%] bottom-[13%] left-1/2 hidden h-[74%] w-[120px] -translate-x-1/2 md:block"
             fill="none"
           >
-            {/* Dashed delicate guide track */}
-            <path
-              d="M60 0 C106 105, 106 345, 60 450 C14 555, 14 795, 60 900"
-              stroke="rgba(158,116,50,0.38)"
-              strokeWidth="2"
-              strokeDasharray="6 7"
-            />
-            {/* Secondary hairline outer echo */}
-            <path
-              d="M60 0 C110 105, 110 345, 60 450 C10 555, 10 795, 60 900"
-              stroke="rgba(80,35,37,0.12)"
-              strokeWidth="1"
-            />
-            {/* Animated scroll-drawn royal burgundy-gold ribbon */}
-            <motion.path
-              d="M60 0 C106 105, 106 345, 60 450 C14 555, 14 795, 60 900"
-              stroke="url(#journeySplineGrad)"
-              strokeWidth="3.2"
-              strokeLinecap="round"
-              pathLength={
-                prefersReducedMotion
-                  ? activeIndex / Math.max(1, journey.events.length - 1)
-                  : undefined
-              }
-              style={prefersReducedMotion ? undefined : { pathLength: smoothProgress }}
-            />
             <defs>
-              <linearGradient id="journeySplineGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#9E7432" />
-                <stop offset="48%" stopColor="#502325" />
+              <linearGradient id="roseVineGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#6D8A6B" />
+                <stop offset="48%" stopColor="#8F4C54" />
                 <stop offset="100%" stopColor="#9E7432" />
               </linearGradient>
             </defs>
+
+            {/* Delicate dashed antique-gold guide stem */}
+            <path
+              d="M60 0 C106 105, 106 345, 60 450 C14 555, 14 795, 60 900"
+              stroke="rgba(158,116,50,0.34)"
+              strokeWidth="2"
+              strokeDasharray="5 7"
+            />
+
+            {/* Continuously scroll-drawn rose vine stem (exact deterministic pathLength) */}
+            <path
+              d="M60 0 C106 105, 106 345, 60 450 C14 555, 14 795, 60 900"
+              stroke="url(#roseVineGrad)"
+              strokeWidth="3.2"
+              strokeLinecap="round"
+              pathLength={1}
+              strokeDasharray={1}
+              strokeDashoffset={1 - progress}
+            />
+
+            {/* Sage-emerald & antique-gold leaves unfurling progressively along the stem */}
+            {VINE_LEAVES.map((leaf, idx) => {
+              const show = clamp01((progress - leaf.t + 0.08) / 0.14);
+              const s = easeOutCubic(show);
+              return (
+                <g
+                  key={idx}
+                  transform={`translate(${leaf.x} ${leaf.y}) rotate(${leaf.rot}) scale(${leaf.flip * s} ${s})`}
+                  opacity={s * 0.9}
+                >
+                  <path
+                    d="M0 0 C8 -10, 18 -10, 24 -2 C18 6, 8 8, 0 0 Z"
+                    fill="#739070"
+                    stroke="#465D45"
+                    strokeWidth="0.9"
+                  />
+                  <path d="M0 0 L19 -2" stroke="#DCE3CF" strokeWidth="0.7" />
+                </g>
+              );
+            })}
           </svg>
 
-          {/* Mobile: Ornamental left-rail dashed track + smooth scroll-drawn burgundy/gold vine */}
+          {/* Mobile: Ornamental left-rail botanical stem with unfurling sage leaves */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-10 bottom-14 left-[22px] w-px border-l border-dashed border-[#9E7432]/45 md:hidden"
+            className="pointer-events-none absolute top-10 bottom-12 left-[31px] w-px border-l border-dashed border-[#9E7432]/45 md:hidden"
           />
-          <motion.div
+          <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-10 bottom-14 left-[21.5px] w-[2px] origin-top rounded-full bg-gradient-to-b from-[#9E7432] via-[#502325] to-[#9E7432] md:hidden"
-            style={{ scaleY: lineProgress }}
-          />
+            className="pointer-events-none absolute top-10 bottom-12 left-[30px] w-[3px] origin-top rounded-full bg-gradient-to-b from-[#6D8A6B] via-[#8F4C54] to-[#9E7432] md:hidden"
+            style={{ transform: `scaleY(${progress})` }}
+          >
+            {MOBILE_LEAVES.map((leaf, idx) => {
+              const show = easeOutCubic(clamp01((progress - leaf.t + 0.08) / 0.14));
+              return (
+                <svg
+                  key={idx}
+                  viewBox="0 0 20 14"
+                  className="pointer-events-none absolute h-3.5 w-5"
+                  style={{
+                    top: leaf.y,
+                    left: leaf.side > 0 ? '2px' : '-19px',
+                    opacity: show * 0.92,
+                    transform: `scaleX(${leaf.side * show}) scaleY(${show})`,
+                    transformOrigin: leaf.side > 0 ? 'left center' : 'right center',
+                  }}
+                >
+                  <path
+                    d="M0 7 C6 1, 14 1, 19 7 C14 13, 6 13, 0 7 Z"
+                    fill="#739070"
+                    stroke="#465D45"
+                    strokeWidth="0.8"
+                  />
+                </svg>
+              );
+            })}
+          </div>
 
           <div className="relative space-y-12 sm:space-y-16 md:space-y-20">
             {journey.events.map((event, index) => {
               const isActive = index === activeIndex;
               const isEven = index % 2 === 0;
+              const bloom = blooms[index] ?? 0;
               const art = EVENT_ART[event.id as keyof typeof EVENT_ART] ?? EVENT_ART.engagement;
 
               return (
                 <article
                   key={event.id}
-                  ref={(el) => {
-                    eventRefs.current[index] = el;
-                  }}
                   aria-labelledby={`journey-event-${event.id}`}
                   aria-current={isActive ? 'step' : undefined}
-                  className="relative grid grid-cols-[44px_minmax(0,1fr)] items-start gap-3 sm:gap-5 md:grid-cols-[minmax(0,1fr)_92px_minmax(0,1fr)] md:items-center md:gap-4"
+                  className="relative grid grid-cols-[62px_minmax(0,1fr)] items-start gap-2.5 sm:grid-cols-[68px_minmax(0,1fr)] sm:gap-5 md:grid-cols-[minmax(0,1fr)_96px_minmax(0,1fr)] md:items-center md:gap-4"
                 >
-                  {/* Milestone Lotus Medallion Node */}
-                  <div className="relative z-20 col-start-1 row-start-1 flex justify-center pt-5 md:col-start-2 md:pt-0">
-                    <LotusMilestoneNode isActive={isActive} index={index} />
+                  {/* Medium-Sized Layered Garden Rose Bloom Checkpoint Node */}
+                  <div
+                    ref={(el) => {
+                      nodeRefs.current[index] = el;
+                    }}
+                    className="relative z-20 col-start-1 row-start-1 flex justify-center pt-3 md:col-start-2 md:pt-0"
+                  >
+                    <RoseBloomNode bloom={bloom} index={index} />
                   </div>
 
-                  {/* Hand-Drawn Detailed Event Illustration Sketch (alternating sides on desktop, stacked above copy on mobile!) */}
-                  <motion.div
-                    initial={prefersReducedMotion ? false : { opacity: 0, y: 22, scale: 0.95 }}
-                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                    viewport={{ once: true, amount: 0.18 }}
-                    transition={{
-                      duration: prefersReducedMotion ? 0 : 0.95,
-                      delay: 0.08,
-                      ease: CINEMATIC_EASE,
-                    }}
+                  {/* Hand-Tinted Vintage Watercolor Event Illustration (seamless multiply blend, zero stuck opacity!) */}
+                  <div
                     className={`col-start-2 row-start-1 flex flex-col items-center px-1 md:row-start-1 md:px-4 ${
                       isEven ? 'md:col-start-1' : 'md:col-start-3'
                     }`}
                   >
-                    <div className="relative flex w-full max-w-[330px] items-center justify-center sm:max-w-[390px]">
-                      {/* Soft warm parchment halo behind active sketch */}
+                    <div className="relative flex w-full max-w-[330px] items-center justify-center sm:max-w-[395px]">
                       <span
                         aria-hidden="true"
-                        className={`pointer-events-none absolute inset-3 rounded-full transition-opacity duration-700 ${
-                          isActive ? 'opacity-100' : 'opacity-0'
-                        }`}
+                        className="pointer-events-none absolute inset-3 rounded-full transition-opacity duration-500"
                         style={{
+                          opacity: bloom * 0.72,
                           background:
-                            'radial-gradient(ellipse 68% 60% at 50% 52%, rgba(252,212,151,0.42) 0%, rgba(158,116,50,0.12) 48%, transparent 78%)',
+                            'radial-gradient(ellipse 68% 60% at 50% 52%, rgba(252,212,151,0.42) 0%, rgba(215,128,138,0.14) 48%, transparent 78%)',
                         }}
                       />
                       <picture
-                        className={`relative block w-full mix-blend-multiply transition-all duration-700 ${
-                          isActive ? 'journey-sketch-float scale-[1.03] opacity-100' : 'scale-100 opacity-85'
-                        }`}
+                        className="relative block w-full mix-blend-multiply transition-transform duration-500"
+                        style={{
+                          transform: `scale(${0.97 + easeOutCubic(bloom) * 0.05})`,
+                        }}
                       >
                         <source type="image/avif" srcSet={art.avif} />
                         <img
@@ -416,19 +599,11 @@ export default function EventsSection() {
                         />
                       </picture>
                     </div>
-                  </motion.div>
+                  </div>
 
-                  {/* Open Editorial Event Typography (NO heavy box!) */}
-                  <motion.div
-                    initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.18 }}
-                    transition={{
-                      duration: prefersReducedMotion ? 0 : 0.85,
-                      delay: 0.16,
-                      ease: CINEMATIC_EASE,
-                    }}
-                    className={`col-start-2 row-start-2 flex flex-col px-2 pt-2 text-left md:row-start-1 md:px-6 md:pt-0 ${
+                  {/* Open Editorial Event Typography (ALWAYS crisp, visible & readable!) */}
+                  <div
+                    className={`col-start-2 row-start-2 flex flex-col px-1.5 pt-2 text-left md:row-start-1 md:px-6 md:pt-0 ${
                       isEven
                         ? 'md:col-start-3 md:items-start md:text-left'
                         : 'md:col-start-1 md:items-end md:text-right'
@@ -447,19 +622,19 @@ export default function EventsSection() {
 
                     <h3
                       id={`journey-event-${event.id}`}
-                      className={`mt-2 font-display text-[clamp(2rem,7.2vw,2.75rem)] leading-[1.08] font-semibold tracking-[-0.02em] transition-colors duration-500 ${
-                        isActive ? 'text-[#502325]' : 'text-[#502325]/80'
+                      className={`mt-2 font-display text-[clamp(1.95rem,7vw,2.75rem)] leading-[1.08] font-semibold tracking-[-0.02em] transition-colors duration-300 ${
+                        isActive ? 'text-[#502325]' : 'text-[#502325]/82'
                       }`}
                     >
                       {event.title}
                     </h3>
 
                     <div
-                      className={`mt-3 flex flex-wrap items-center gap-2.5 ${
+                      className={`mt-3 flex flex-wrap items-center gap-2 ${
                         isEven ? '' : 'md:justify-end'
                       }`}
                     >
-                      <span className="font-sans text-[0.95rem] font-semibold tracking-[0.12em] text-[#502325] uppercase sm:text-[1.02rem]">
+                      <span className="font-sans text-[0.94rem] font-semibold tracking-[0.12em] text-[#502325] uppercase sm:text-[1.02rem]">
                         {event.date}
                       </span>
                       <span
@@ -471,19 +646,45 @@ export default function EventsSection() {
                       </span>
                     </div>
 
-                    {event.time && (
-                      <p className="mt-1.5 font-time text-[1.18rem] font-semibold tracking-[0.02em] text-[#7B1F18] sm:text-[1.32rem]">
-                        {event.time}
-                      </p>
+                    {/* Explicit dual timings for Chapter I (Engagement 4:00 PM & Reception 6:30 PM) OR single time */}
+                    {'timings' in event && event.timings ? (
+                      <div
+                        className={`mt-2.5 flex flex-col gap-1.5 ${
+                          isEven ? 'md:items-start' : 'md:items-end'
+                        }`}
+                      >
+                        {event.timings.map((item) => (
+                          <p
+                            key={item.label ?? item.time}
+                            className="font-time text-[1.1rem] leading-snug font-semibold tracking-[0.02em] text-[#7B1F18] sm:text-[1.24rem]"
+                          >
+                            {item.label ? (
+                              <>
+                                <span className="font-sans text-[0.72rem] font-semibold tracking-[0.18em] text-[#502325] uppercase sm:text-[0.78rem]">
+                                  {item.label}
+                                </span>
+                                <span className="mx-2 text-[#9E7432]">·</span>
+                              </>
+                            ) : null}
+                            {item.time}
+                          </p>
+                        ))}
+                      </div>
+                    ) : (
+                      'time' in event &&
+                      event.time && (
+                        <p className="mt-1.5 font-time text-[1.18rem] font-semibold tracking-[0.02em] text-[#7B1F18] sm:text-[1.32rem]">
+                          {event.time}
+                        </p>
+                      )
                     )}
 
-                    <div className="mt-3.5 font-display text-[1.15rem] leading-relaxed font-medium text-[#502325]/88 sm:text-[1.26rem]">
+                    <div className="mt-3.5 font-display text-[1.15rem] leading-relaxed font-medium text-[#502325]/90 sm:text-[1.26rem]">
                       {event.venueLines.map((line) => (
                         <p key={line}>{line}</p>
                       ))}
                     </div>
 
-                    {/* Subtle open antique-gold flourish rule below event details */}
                     <div
                       aria-hidden="true"
                       className={`mt-4 flex items-center gap-2 text-[#9E7432] ${
@@ -491,13 +692,12 @@ export default function EventsSection() {
                       }`}
                     >
                       <span
-                        className={`h-px w-12 transition-all duration-500 ${
-                          isActive ? 'w-20 bg-[#502325]/65' : 'bg-[#9E7432]/45'
-                        }`}
+                        className="h-px bg-[#502325]/55 transition-all duration-300"
+                        style={{ width: `${38 + easeOutCubic(bloom) * 44}px` }}
                       />
-                      <span className="text-[10px]">{isActive ? '✦' : '◇'}</span>
+                      <span className="text-[11px] text-[#9C2E3F]">✿</span>
                     </div>
-                  </motion.div>
+                  </div>
                 </article>
               );
             })}

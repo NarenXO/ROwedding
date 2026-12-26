@@ -11,7 +11,9 @@ const LAYER_URLS = [
   '/images/envelope/pocket-hinged.webp',
   '/images/envelope/flap-hinged.webp',
   '/images/envelope/flap-liner.webp',
-  '/images/art/envelope-halo.webp',
+  '/images/art/journey-corner.webp',
+  '/images/art/journey-border.webp',
+  '/images/art/journey-bg-heritage.webp',
   '/images/art/gopuram.webp',
   '/images/art/mandapam.webp',
   '/images/art/leaves.webp',
@@ -374,96 +376,122 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
         className="envelope-intro-field pointer-events-none absolute inset-0 will-change-[opacity]"
       />
 
-      {/* Rich royal sanctuary backdrop highlighting the floating envelope (fades cleanly on GPU opacity) */}
+      {/* Rich royal champagne-ivory silk sanctuary framing ALL 4 visible open margins around the envelope */}
       <div
         ref={sanctuaryRef}
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden will-change-[opacity]"
       >
-        {/* Soft woven embroidery watermark */}
-        <div
-          className="absolute inset-0 opacity-[0.09]"
+        {/* Subtle fine gold & burgundy frame around the viewport */}
+        <div className="absolute inset-2.5 border border-[#9E7432]/40 sm:inset-4" />
+        <div className="absolute inset-3.5 border border-[#502325]/18 sm:inset-5.5" />
+
+        {/* Carved burgundy-and-gold temple pillar corners cleanly visible on all 4 sides */}
+        <picture className="absolute top-2 left-2 block w-[74px] opacity-90 sm:top-3.5 sm:left-3.5 sm:w-[122px]">
+          <source type="image/avif" srcSet="/images/art/journey-corner.avif" />
+          <img
+            src="/images/art/journey-corner.webp"
+            alt=""
+            width={520}
+            height={502}
+            decoding="async"
+            className="h-auto w-full object-contain"
+          />
+        </picture>
+        <picture className="absolute top-2 right-2 block w-[74px] -scale-x-100 opacity-90 sm:top-3.5 sm:right-3.5 sm:w-[122px]">
+          <source type="image/avif" srcSet="/images/art/journey-corner.avif" />
+          <img
+            src="/images/art/journey-corner.webp"
+            alt=""
+            width={520}
+            height={502}
+            decoding="async"
+            className="h-auto w-full object-contain"
+          />
+        </picture>
+        <picture className="absolute bottom-2 left-2 block w-[74px] -scale-y-100 opacity-90 sm:bottom-3.5 sm:left-3.5 sm:w-[122px]">
+          <source type="image/avif" srcSet="/images/art/journey-corner.avif" />
+          <img
+            src="/images/art/journey-corner.webp"
+            alt=""
+            width={520}
+            height={502}
+            decoding="async"
+            className="h-auto w-full object-contain"
+          />
+        </picture>
+        <picture className="absolute right-2 bottom-2 block w-[74px] -scale-x-100 -scale-y-100 opacity-90 sm:right-3.5 sm:bottom-3.5 sm:w-[122px]">
+          <source type="image/avif" srcSet="/images/art/journey-corner.avif" />
+          <img
+            src="/images/art/journey-corner.webp"
+            alt=""
+            width={520}
+            height={502}
+            decoding="async"
+            className="h-auto w-full object-contain"
+          />
+        </picture>
+
+        {/* Slender repeating vertical kalasam temple borders along the left & right edges */}
+        <span
+          className="absolute inset-y-0 left-0 mx-2 my-20 w-[13px] opacity-45 mix-blend-multiply sm:mx-3.5 sm:my-28 sm:w-[20px]"
           style={{
-            backgroundImage: 'url(/images/art/embroidery-pattern.svg)',
-            backgroundSize: 'min(100vw, 720px) auto',
-            backgroundPosition: 'center',
-            backgroundRepeat: 'repeat',
+            backgroundImage: 'url(/images/art/journey-border.webp)',
+            backgroundRepeat: 'repeat-y',
+            backgroundPosition: 'center top',
+            backgroundSize: '100% auto',
+            maskImage: 'linear-gradient(180deg, transparent 0%, #000 10%, #000 90%, transparent 100%)',
+            WebkitMaskImage:
+              'linear-gradient(180deg, transparent 0%, #000 10%, #000 90%, transparent 100%)',
+          }}
+        />
+        <span
+          className="absolute inset-y-0 right-0 mx-2 my-20 w-[13px] -scale-x-100 opacity-45 mix-blend-multiply sm:mx-3.5 sm:my-28 sm:w-[20px]"
+          style={{
+            backgroundImage: 'url(/images/art/journey-border.webp)',
+            backgroundRepeat: 'repeat-y',
+            backgroundPosition: 'center top',
+            backgroundSize: '100% auto',
+            maskImage: 'linear-gradient(180deg, transparent 0%, #000 10%, #000 90%, transparent 100%)',
+            WebkitMaskImage:
+              'linear-gradient(180deg, transparent 0%, #000 10%, #000 90%, transparent 100%)',
           }}
         />
 
-        {/* Subtle fine gold frame around the viewport */}
-        <div className="absolute inset-3 border border-[#F9CE8A]/22 sm:inset-5" />
-        <div className="absolute inset-4.5 border border-[#F9CE8A]/10 sm:inset-7" />
-
-        {/* Corner antique-gold flourishes framing the envelope sanctuary */}
-        <picture className="absolute top-2 left-2 block w-[68px] opacity-[0.34] sm:top-4 sm:left-4 sm:w-[116px]">
-          <source type="image/avif" srcSet="/images/art/families-paisley-corner.avif" />
-          <img
-            src="/images/art/families-paisley-corner.webp"
-            alt=""
-            width={560}
-            height={600}
-            decoding="async"
-            className="h-auto w-full object-contain"
-          />
-        </picture>
-        <picture className="absolute top-2 right-2 block w-[68px] -scale-x-100 opacity-[0.34] sm:top-4 sm:right-4 sm:w-[116px]">
-          <source type="image/avif" srcSet="/images/art/families-paisley-corner.avif" />
-          <img
-            src="/images/art/families-paisley-corner.webp"
-            alt=""
-            width={560}
-            height={600}
-            decoding="async"
-            className="h-auto w-full object-contain"
-          />
-        </picture>
-        <picture className="absolute bottom-2 left-2 block w-[68px] -scale-y-100 opacity-[0.34] sm:bottom-4 sm:left-4 sm:w-[116px]">
-          <source type="image/avif" srcSet="/images/art/families-paisley-corner.avif" />
-          <img
-            src="/images/art/families-paisley-corner.webp"
-            alt=""
-            width={560}
-            height={600}
-            decoding="async"
-            className="h-auto w-full object-contain"
-          />
-        </picture>
-        <picture className="absolute right-2 bottom-2 block w-[68px] -scale-x-100 -scale-y-100 opacity-[0.34] sm:right-4 sm:bottom-4 sm:w-[116px]">
-          <source type="image/avif" srcSet="/images/art/families-paisley-corner.avif" />
-          <img
-            src="/images/art/families-paisley-corner.webp"
-            alt=""
-            width={560}
-            height={600}
-            decoding="async"
-            className="h-auto w-full object-contain"
-          />
-        </picture>
-
-        {/* Grand radiant lotus-paisley starburst halo encircling the floating envelope */}
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="relative h-[min(96vw,780px)] w-[min(96vw,780px)] opacity-[0.28] sm:h-[min(86svh,840px)] sm:w-[min(86svh,840px)]">
-            <picture className="envelope-halo-ring block h-full w-full">
-              <source type="image/avif" srcSet="/images/art/envelope-halo.avif" />
-              <img
-                src="/images/art/envelope-halo.webp"
-                alt=""
-                width={720}
-                height={721}
-                decoding="async"
-                draggable={false}
-                className="h-full w-full object-contain"
-              />
-            </picture>
+        {/* Top margin royal eyebrow sitting visibly above the floating envelope */}
+        <div className="absolute inset-x-0 top-[6.5%] flex flex-col items-center text-center sm:top-[6%]">
+          <p className="font-sans text-[10px] font-semibold tracking-[0.34em] text-[#7A5421] uppercase sm:text-[11px]">
+            With the blessings of our families
+          </p>
+          <div className="mt-2 flex items-center gap-2.5 text-[#9E7432]">
+            <span className="h-px w-10 bg-gradient-to-r from-transparent to-[#9E7432]/70 sm:w-14" />
+            <span className="font-display text-sm italic tracking-[0.14em] text-[#502325]">
+              Rahul &amp; Oviya
+            </span>
+            <span className="h-px w-10 bg-gradient-to-l from-transparent to-[#9E7432]/70 sm:w-14" />
           </div>
         </div>
 
-        {/* Soft floating golden dust motes around the sanctum */}
+        {/* Sprawling delicate Dravidian temple skyline reflected on water anchoring the visible bottom margin */}
+        <div className="absolute inset-x-0 bottom-2 flex justify-center px-4 opacity-50 mix-blend-multiply sm:bottom-3 sm:px-10">
+          <picture className="block w-full max-w-[1160px]">
+            <source type="image/avif" srcSet="/images/art/journey-bg-heritage.avif" />
+            <img
+              src="/images/art/journey-bg-heritage.webp"
+              alt=""
+              width={1100}
+              height={412}
+              decoding="async"
+              className="h-auto w-full object-contain"
+            />
+          </picture>
+        </div>
+
+        {/* Visible floating warm-rose & antique-gold dust sparkles in the open side margins */}
         {GOLDEN_MOTES.map((mote, idx) => (
           <span
             key={idx}
-            className="envelope-mote absolute rounded-full bg-[#FCD497]"
+            className="envelope-mote absolute rounded-full bg-[#B47E38]"
             style={{
               top: mote.top,
               left: mote.left,
@@ -674,10 +702,10 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
         </div>
       </div>
 
-      {/* Tap hint positioned cleanly below the envelope frame */}
+      {/* Tap hint positioned cleanly below the envelope frame (crisp burgundy on warm ivory silk) */}
       <p
         ref={hintRef}
-        className="envelope-tap-hint fixed left-1/2 z-40 -translate-x-1/2 animate-pulse whitespace-nowrap font-sans text-[10px] font-light tracking-[0.3em] text-[#FBF4E4]/90 uppercase motion-reduce:animate-none"
+        className="envelope-tap-hint fixed left-1/2 z-40 -translate-x-1/2 animate-pulse whitespace-nowrap font-sans text-[10.5px] font-semibold tracking-[0.3em] text-[#502325] uppercase motion-reduce:animate-none"
       >
         Tap the initials to open
       </p>
@@ -687,7 +715,7 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
         <button
           type="button"
           onClick={handleSkip}
-          className="fixed bottom-4 left-1/2 z-[60] -translate-x-1/2 cursor-pointer px-4 py-2 font-sans text-[10px] tracking-[0.26em] text-[#E4D1A8]/85 uppercase transition-colors hover:text-[#FFF5C6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFD86A]"
+          className="fixed bottom-4 left-1/2 z-[60] -translate-x-1/2 cursor-pointer px-4 py-2 font-sans text-[10px] font-medium tracking-[0.26em] text-[#7A5421] uppercase transition-colors hover:text-[#502325] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9E7432]"
         >
           Skip
         </button>
