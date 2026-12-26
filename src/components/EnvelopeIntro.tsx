@@ -5,7 +5,7 @@ import { SITE_CONTENT } from '@/data/content';
 import { useAnimationContext, useSmoothScroll } from '@/providers';
 
 const SESSION_KEY = 'ro-wedding-envelope-opened';
-const REVEAL_HOLD_MS = 5000;
+const REVEAL_HOLD_MS = 1800;
 
 const PRELOAD_URLS = [
   '/images/gatefold/petal-left.webp',
@@ -18,6 +18,35 @@ const PRELOAD_URLS = [
   '/images/art/leaves.webp',
   '/images/art/lamp-kolam.webp',
   '/images/art/palms.webp',
+] as const;
+
+// Varied marigold, jasmine & crimson petals with negative delays so they are ALREADY mid-air as doors open!
+const REVEAL_PETALS = [
+  { left: '6%', size: 10, delay: '-2.1s', duration: '11s', drift: '28px', color: '#E08229', rotate: '140deg' },
+  { left: '14%', size: 8, delay: '-6.4s', duration: '13s', drift: '-20px', color: '#FFF6E0', rotate: '-120deg' },
+  { left: '24%', size: 9, delay: '-4.2s', duration: '12s', drift: '24px', color: '#C8483E', rotate: '165deg' },
+  { left: '34%', size: 7, delay: '-8.7s', duration: '14s', drift: '-18px', color: '#E8A43C', rotate: '-150deg' },
+  { left: '44%', size: 8, delay: '-1.3s', duration: '11.5s', drift: '22px', color: '#FFF8E7', rotate: '130deg' },
+  { left: '54%', size: 9, delay: '-5.5s', duration: '12.5s', drift: '-26px', color: '#D4752F', rotate: '-140deg' },
+  { left: '63%', size: 7, delay: '-9.1s', duration: '13.5s', drift: '18px', color: '#B4383F', rotate: '155deg' },
+  { left: '72%', size: 10, delay: '-3.0s', duration: '11.8s', drift: '-24px', color: '#E89B35', rotate: '-125deg' },
+  { left: '81%', size: 8, delay: '-7.3s', duration: '13.2s', drift: '20px', color: '#FFF4DA', rotate: '145deg' },
+  { left: '89%', size: 9, delay: '-0.8s', duration: '12.2s', drift: '-22px', color: '#D25642', rotate: '-160deg' },
+  { left: '94%', size: 7, delay: '-4.8s', duration: '14.2s', drift: '-16px', color: '#E59F3A', rotate: '135deg' },
+] as const;
+
+// Luminous antique-gold shimmer motes drifting softly around the center calligraphy halo
+const REVEAL_MOTES = [
+  { left: '22%', top: '26%', size: 4, delay: '-0.8s' },
+  { left: '78%', top: '28%', size: 3.5, delay: '-2.4s' },
+  { left: '16%', top: '54%', size: 3, delay: '-3.9s' },
+  { left: '84%', top: '52%', size: 4, delay: '-1.5s' },
+  { left: '30%', top: '72%', size: 3.5, delay: '-4.7s' },
+  { left: '70%', top: '74%', size: 3, delay: '-2.9s' },
+  { left: '42%', top: '20%', size: 3, delay: '-5.2s' },
+  { left: '58%', top: '22%', size: 3.5, delay: '-1.1s' },
+  { left: '28%', top: '42%', size: 3, delay: '-3.3s' },
+  { left: '73%', top: '40%', size: 3, delay: '-0.4s' },
 ] as const;
 
 const hasOpenedInSession = (): boolean => {
@@ -97,13 +126,12 @@ function TopEyeletLaceTrim() {
 
 /**
  * Full-screen sculptural double-arched burgundy velvet gatefold envelope:
- * - Exact sweeping parabolic petal door silhouette with top scalloped eyelet lace V-arch & bottom deep velvet pocket
+ * - Warm ivory (#FBF4E4) visible inside BOTH top lace V-arch AND bottom curved V-arch triangle
  * - Exact #572A2C woven cotton paper texture with bespoke NON-REPEATING organic gold-foil botanical vines
- * - NO bow tie, NO rope — only the sculpted ivory RO wax seal stamp with delicate baby's breath behind it
- * - Tap ANYWHERE on screen to open
- * - Real-world 3D hinged doors swing outward directly onto the EXISTING full-screen <TempleRevealDecor />
- *   ivory sheet with handwritten "Rahul / Weds / Oviya" calligraphy (NO timer bar, NO "Tap to continue")
- * - Silently holds for 5 full seconds, then dissolves cleanly straight into the live 1st page (HeroSection)
+ * - Smoothly dissolving sculpted ivory RO wax seal stamp (no bow tie, no rope) — tap ANYWHERE to open
+ * - Real-world 3D hinged doors swing outward directly onto the EXISTING <TempleRevealDecor /> sheet
+ *   enriched with live ambient animations (drifting petals, golden shimmer motes, rotating sacred halo,
+ *   sunlit ray sweep, swaying banana palms, flickering brass lamp glows) and brisk pacing into HeroSection
  */
 export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
   const { prefersReducedMotion } = useAnimationContext();
@@ -120,9 +148,14 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
   const leftShadeRef = useRef<HTMLDivElement | null>(null);
   const rightShadeRef = useRef<HTMLDivElement | null>(null);
   const laceWrapRef = useRef<HTMLDivElement | null>(null);
+  const sealWrapRef = useRef<HTMLDivElement | null>(null);
   const sealBtnRef = useRef<HTMLButtonElement | null>(null);
   const sealGlowRef = useRef<HTMLSpanElement | null>(null);
   const hintRef = useRef<HTMLParagraphElement | null>(null);
+
+  // Ambient live background animation refs on the reveal letter sheet
+  const haloSpinRef = useRef<SVGSVGElement | null>(null);
+  const sunSweepRef = useRef<HTMLDivElement | null>(null);
 
   // Existing TempleRevealDecor sheet calligraphy refs
   const eyebrowRef = useRef<HTMLParagraphElement | null>(null);
@@ -134,6 +167,7 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
 
   const openTlRef = useRef<gsap.core.Timeline | null>(null);
   const exitTlRef = useRef<gsap.core.Timeline | null>(null);
+  const haloTweenRef = useRef<gsap.core.Tween | null>(null);
   const holdTimerRef = useRef<number | null>(null);
   const stageRef = useRef<IntroStage>('closed');
 
@@ -173,12 +207,14 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
     return () => {
       openTlRef.current?.kill();
       exitTlRef.current?.kill();
+      haloTweenRef.current?.kill();
       clearTimers();
     };
   }, [clearTimers]);
 
   const finishAll = useCallback(() => {
     clearTimers();
+    haloTweenRef.current?.kill();
     markOpenedInSession();
     emitHeroReveal();
     start();
@@ -192,7 +228,6 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
     clearTimers();
     setStage('exiting');
 
-    // Wake up the live 1st page (HeroSection) directly beneath before dissolving
     emitHeroReveal();
 
     if (prefersReducedMotion || !overlayRef.current) {
@@ -205,7 +240,7 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
     });
     exitTlRef.current = tl;
 
-    tl.to(overlayRef.current, { opacity: 0, duration: 0.85, ease: 'power2.inOut' }, 0);
+    tl.to(overlayRef.current, { opacity: 0, duration: 0.72, ease: 'power2.inOut' }, 0);
   }, [clearTimers, finishAll, isVisible, prefersReducedMotion]);
 
   const handleOpen = useCallback(() => {
@@ -234,10 +269,21 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
       return;
     }
 
+    // Immediate continuous slow rotation of the sunlit sacred lotus mandala halo
+    if (haloSpinRef.current) {
+      haloTweenRef.current = gsap.to(haloSpinRef.current, {
+        rotation: 360,
+        duration: 42,
+        repeat: -1,
+        ease: 'none',
+        transformOrigin: '50% 50%',
+      });
+    }
+
     const tl = gsap.timeline({
       onComplete: () => {
         setStage('sheet');
-        // Silently hold the existing TempleRevealDecor sheet for 5 full seconds, then dissolve to HeroSection
+        // Brisk, balanced hold so the guest reads the animated calligraphy without waiting around
         holdTimerRef.current = window.setTimeout(() => {
           transitionToHeroPage();
         }, REVEAL_HOLD_MS);
@@ -245,98 +291,115 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
     });
     openTlRef.current = tl;
 
-    // ── Beat 1 (0.00–0.65s): Tap hint vanishes; sculpted ivory RO wax seal pops free & dissolves ──
+    // ── Beat 1 (0.00–0.68s): Clean, silky-smooth wax seal fade & dissolve (zero lingering shadow!) ──
     if (hintRef.current) {
-      tl.to(hintRef.current, { opacity: 0, y: 8, duration: 0.24, ease: 'power2.out' }, 0);
+      tl.to(hintRef.current, { opacity: 0, y: 6, duration: 0.22, ease: 'power2.out' }, 0);
     }
     if (sealGlowRef.current) {
       tl.fromTo(
         sealGlowRef.current,
-        { opacity: 0, scale: 0.72 },
-        { opacity: 0.78, scale: 1.32, duration: 0.34, ease: 'power2.out' },
-        0.04,
-      ).to(sealGlowRef.current, { opacity: 0, scale: 1.55, duration: 0.42, ease: 'power2.in' }, 0.34);
+        { opacity: 0, scale: 0.76 },
+        { opacity: 0.72, scale: 1.3, duration: 0.28, ease: 'power2.out' },
+        0.02,
+      ).to(sealGlowRef.current, { opacity: 0, scale: 1.55, duration: 0.36, ease: 'power2.in' }, 0.3);
     }
-    tl.to(sealBtn, { scale: 0.92, duration: 0.13, ease: 'power2.out' }, 0)
-      .to(sealBtn, { scale: 1.06, y: -10, duration: 0.24, ease: 'power2.out' }, 0.13)
-      .to(sealBtn, { opacity: 0, scale: 1.14, y: -24, duration: 0.36, ease: 'power2.in' }, 0.34);
+    gsap.set(sealBtn, { pointerEvents: 'none' });
+    tl.to(sealBtn, { scale: 0.94, duration: 0.12, ease: 'power2.out' }, 0)
+      .to(
+        sealBtn,
+        { opacity: 0, scale: 1.05, y: -10, duration: 0.56, ease: 'power2.inOut' },
+        0.12,
+      );
+    if (sealWrapRef.current) {
+      tl.to(sealWrapRef.current, { opacity: 0, duration: 0.18, ease: 'power1.out' }, 0.52);
+    }
 
-    // ── Beat 2 (0.45–2.25s): Real-world 3D hinged petal doors swing outward onto <TempleRevealDecor /> ──
+    // ── Beat 2 (0.40–1.95s): Real-world 3D hinged curved petal doors swing outward ──
     if (laceWrapRef.current) {
-      tl.to(laceWrapRef.current, { opacity: 0, y: -16, duration: 0.55, ease: 'power2.out' }, 0.42);
+      tl.to(laceWrapRef.current, { opacity: 0, y: -14, duration: 0.5, ease: 'power2.out' }, 0.38);
     }
     if (revealSheetRef.current) {
       tl.fromTo(
         revealSheetRef.current,
-        { opacity: 0, scale: 0.96 },
-        { opacity: 1, scale: 1, duration: 1.25, ease: 'power2.out' },
-        0.45,
+        { opacity: 0, scale: 0.97 },
+        { opacity: 1, scale: 1, duration: 0.95, ease: 'power2.out' },
+        0.4,
       );
     }
     tl.to(
       leftDoor,
       {
         rotateY: -112,
-        duration: 1.85,
+        duration: 1.55,
         ease: 'power2.inOut',
       },
-      0.45,
+      0.4,
     ).to(
       rightDoor,
       {
         rotateY: 112,
-        duration: 1.85,
+        duration: 1.55,
         ease: 'power2.inOut',
       },
-      0.45,
+      0.4,
     );
 
     if (leftShadeRef.current) {
-      tl.to(leftShadeRef.current, { opacity: 0.56, duration: 1.5, ease: 'power2.in' }, 0.5);
+      tl.to(leftShadeRef.current, { opacity: 0.54, duration: 1.3, ease: 'power2.in' }, 0.44);
     }
     if (rightShadeRef.current) {
-      tl.to(rightShadeRef.current, { opacity: 0.56, duration: 1.5, ease: 'power2.in' }, 0.5);
+      tl.to(rightShadeRef.current, { opacity: 0.54, duration: 1.3, ease: 'power2.in' }, 0.44);
     }
 
-    // ── Beat 3 (1.15–3.15s): Original .calligraphy-write sweep for "Rahul / Weds / Oviya" ──
+    // Warm sunlit golden shimmer ray sweeping diagonally across the ivory sheet as doors open
+    if (sunSweepRef.current) {
+      tl.fromTo(
+        sunSweepRef.current,
+        { xPercent: -120, opacity: 0 },
+        { xPercent: 140, opacity: 0.55, duration: 1.65, ease: 'power1.inOut' },
+        0.72,
+      ).to(sunSweepRef.current, { opacity: 0, duration: 0.35, ease: 'power1.out' }, 2.1);
+    }
+
+    // ── Beat 3 (0.80–2.35s): Brisk .calligraphy-write sweep for "Rahul / Weds / Oviya" ──
     if (eyebrowRef.current) {
       tl.fromTo(
         eyebrowRef.current,
-        { opacity: 0, y: 10 },
-        { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out' },
-        1.1,
+        { opacity: 0, y: 8 },
+        { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' },
+        0.8,
       );
     }
     if (groomRef.current) {
       tl.to(
         groomRef.current,
-        { clipPath: 'inset(-18% -6% -24% -6%)', opacity: 1, duration: 1.05, ease: 'power2.inOut' },
-        1.25,
+        { clipPath: 'inset(-18% -6% -24% -6%)', opacity: 1, duration: 0.85, ease: 'power2.inOut' },
+        0.88,
       );
     }
     if (wedsWrapRef.current) {
-      tl.fromTo(wedsWrapRef.current, { opacity: 0 }, { opacity: 1, duration: 0.45, ease: 'power2.out' }, 1.8);
+      tl.fromTo(wedsWrapRef.current, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: 'power2.out' }, 1.28);
     }
     if (wedsRef.current) {
       tl.to(
         wedsRef.current,
-        { clipPath: 'inset(-18% -6% -24% -6%)', opacity: 1, duration: 0.75, ease: 'power2.inOut' },
-        1.85,
+        { clipPath: 'inset(-18% -6% -24% -6%)', opacity: 1, duration: 0.6, ease: 'power2.inOut' },
+        1.32,
       );
     }
     if (brideRef.current) {
       tl.to(
         brideRef.current,
-        { clipPath: 'inset(-18% -6% -24% -6%)', opacity: 1, duration: 1.05, ease: 'power2.inOut' },
-        2.15,
+        { clipPath: 'inset(-18% -6% -24% -6%)', opacity: 1, duration: 0.85, ease: 'power2.inOut' },
+        1.5,
       );
     }
     if (footerMetaRef.current) {
       tl.fromTo(
         footerMetaRef.current,
-        { opacity: 0, y: 10 },
-        { opacity: 1, y: 0, duration: 0.75, ease: 'power2.out' },
-        2.55,
+        { opacity: 0, y: 8 },
+        { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' },
+        1.82,
       );
     }
   }, [finishAll, isVisible, prefersReducedMotion, transitionToHeroPage]);
@@ -368,37 +431,142 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
         perspectiveOrigin: '50% 50%',
       }}
     >
-      {/* ── Base Envelope Interior Backing (top ivory lace liner + bottom deep burgundy pocket) ── */}
+      {/* ── Warm Ivory Backing — visible in BOTH the top lace V-arch AND the bottom curved triangle! ── */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0"
         style={{
-          background:
-            'linear-gradient(180deg, #FBF4E4 0%, #FBF4E4 36%, #3D171A 36%, #2F1013 78%, #43191D 100%)',
+          background: 'linear-gradient(180deg, #FBF4E4 0%, #FBF4E4 62%, #F3E8D1 100%)',
         }}
       />
 
-      {/* ── Existing <TempleRevealDecor /> Full-Screen Ivory Heritage Sheet (NO timer, NO "Tap to continue") ── */}
+      {/* ── Existing <TempleRevealDecor /> Full-Screen Ivory Heritage Sheet + Rich Ambient Animations ── */}
       <div
         ref={revealSheetRef}
-        className="pointer-events-none fixed inset-0 z-[4] flex flex-col items-center justify-center bg-[#FBF4E4] opacity-0 will-change-[transform,opacity]"
+        className="pointer-events-none fixed inset-0 z-[4] flex flex-col items-center justify-center overflow-hidden bg-[#FBF4E4] opacity-0 will-change-[transform,opacity]"
       >
         <TempleRevealDecor />
 
-        {/* Twin subtle banana palms flanking the mandapam exactly matching the saved reveal sheet */}
+        {/* Gently rotating concentric antique-gold mandala halo enriching the background behind calligraphy */}
+        <svg
+          ref={haloSpinRef}
+          aria-hidden="true"
+          viewBox="0 0 420 420"
+          fill="none"
+          className="pointer-events-none absolute h-[min(102vw,660px)] w-[min(102vw,660px)] text-[#B88F4A]/[0.16] will-change-transform"
+        >
+          <circle cx="210" cy="210" r="196" stroke="currentColor" strokeWidth="0.9" strokeDasharray="3 7" fill="none" />
+          <circle cx="210" cy="210" r="172" stroke="currentColor" strokeWidth="0.7" fill="none" />
+          {Array.from({ length: 16 }, (_, i) => {
+            const angle = (i * 360) / 16;
+            return (
+              <path
+                key={i}
+                d="M210 18 Q224 62 210 92 Q196 62 210 18 Z"
+                stroke="currentColor"
+                strokeWidth="0.8"
+                fill="none"
+                transform={`rotate(${angle} 210 210)`}
+              />
+            );
+          })}
+          {Array.from({ length: 12 }, (_, i) => {
+            const angle = (i * 360) / 12 + 15;
+            return (
+              <circle
+                key={`d-${i}`}
+                cx="210"
+                cy="38"
+                r="2.4"
+                fill="currentColor"
+                transform={`rotate(${angle} 210 210)`}
+              />
+            );
+          })}
+        </svg>
+
+        {/* Twin softly swaying banana palms flanking the mandapam */}
         <img
           src="/images/art/palms.webp"
           alt=""
           aria-hidden="true"
           draggable={false}
-          className="pointer-events-none absolute bottom-[16%] left-[21%] hidden w-[13vw] max-w-[165px] object-contain opacity-[0.22] md:block"
+          className={`pointer-events-none absolute bottom-[16%] left-[21%] hidden w-[13vw] max-w-[165px] origin-bottom object-contain opacity-[0.24] md:block ${
+            prefersReducedMotion ? '' : 'temple-palm-sway-left'
+          }`}
         />
         <img
           src="/images/art/palms.webp"
           alt=""
           aria-hidden="true"
           draggable={false}
-          className="pointer-events-none absolute right-[21%] bottom-[16%] hidden w-[13vw] max-w-[165px] -scale-x-100 object-contain opacity-[0.22] md:block"
+          className={`pointer-events-none absolute right-[21%] bottom-[16%] hidden w-[13vw] max-w-[165px] origin-bottom -scale-x-100 object-contain opacity-[0.24] md:block ${
+            prefersReducedMotion ? '' : 'temple-palm-sway-right'
+          }`}
+        />
+
+        {/* Warm flickering golden diya glows hovering over both brass kuthuvilakku temple lamps */}
+        {!prefersReducedMotion && (
+          <>
+            <span
+              aria-hidden="true"
+              className="temple-lamp-glow pointer-events-none absolute bottom-[19%] left-[12.5%] h-20 w-20 rounded-full sm:bottom-[22%] sm:left-[12%] sm:h-28 sm:w-28"
+              style={{ '--lamp-duration': '2.3s', '--lamp-delay': '0s' } as React.CSSProperties}
+            />
+            <span
+              aria-hidden="true"
+              className="temple-lamp-glow pointer-events-none absolute right-[12.5%] bottom-[19%] h-20 w-20 rounded-full sm:right-[12%] sm:bottom-[22%] sm:h-28 sm:w-28"
+              style={{ '--lamp-duration': '2.7s', '--lamp-delay': '-0.9s' } as React.CSSProperties}
+            />
+          </>
+        )}
+
+        {/* Luminous floating golden dust motes & drifting flower petals (already mid-air on open!) */}
+        {!prefersReducedMotion && (
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+            {REVEAL_MOTES.map((mote, idx) => (
+              <span
+                key={`m-${idx}`}
+                className="envelope-mote absolute rounded-full bg-[#D9A74A] shadow-[0_0_10px_rgba(245,204,116,0.9)]"
+                style={{
+                  left: mote.left,
+                  top: mote.top,
+                  width: `${mote.size}px`,
+                  height: `${mote.size}px`,
+                  animationDelay: mote.delay,
+                }}
+              />
+            ))}
+            {REVEAL_PETALS.map((petal, idx) => (
+              <span
+                key={`p-${idx}`}
+                className="temple-petal absolute top-[-4%] rounded-full will-change-transform"
+                style={
+                  {
+                    left: petal.left,
+                    width: `${petal.size}px`,
+                    height: `${Math.round(petal.size * 0.62)}px`,
+                    backgroundColor: petal.color,
+                    animationDelay: petal.delay,
+                    animationDuration: petal.duration,
+                    '--petal-drift': petal.drift,
+                    '--petal-rot': petal.rotate,
+                  } as React.CSSProperties
+                }
+              />
+            ))}
+          </div>
+        )}
+
+        {/* Soft sunlit diagonal shimmer ray sweeping gently across the ivory paper as doors open */}
+        <div
+          ref={sunSweepRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-[-20%] left-0 w-[42%] -skew-x-18 opacity-0 will-change-[transform,opacity]"
+          style={{
+            background:
+              'linear-gradient(90deg, rgba(255,248,224,0) 0%, rgba(255,244,206,0.52) 48%, rgba(255,248,224,0) 100%)',
+          }}
         />
 
         {/* Handwritten "Rahul / Weds / Oviya" calligraphy centered cleanly inside the heritage lotus halo */}
@@ -472,7 +640,7 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
         style={{
           transformOrigin: '0% 50%',
           transformStyle: 'preserve-3d',
-          filter: 'drop-shadow(7px 2px 14px rgba(18,4,6,0.48))',
+          filter: 'drop-shadow(7px 2px 14px rgba(18,4,6,0.44))',
         }}
       >
         <div
@@ -556,7 +724,7 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
         style={{
           transformOrigin: '100% 50%',
           transformStyle: 'preserve-3d',
-          filter: 'drop-shadow(-7px 2px 14px rgba(18,4,6,0.48))',
+          filter: 'drop-shadow(-7px 2px 14px rgba(18,4,6,0.44))',
         }}
       >
         <div
@@ -632,9 +800,12 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
       </div>
 
       {/* ════════════════════════════════════════════════════════════════════════ */}
-      {/* IVORY-CREAM SCULPTED RO WAX SEAL (NO bow tie, NO rope — tap anywhere!)   */}
+      {/* IVORY-CREAM SCULPTED RO WAX SEAL (smooth silky dissolve, zero ghost!)    */}
       {/* ════════════════════════════════════════════════════════════════════════ */}
-      <div className="pointer-events-none fixed inset-x-0 top-[54%] z-30 flex -translate-y-1/2 items-center justify-center">
+      <div
+        ref={sealWrapRef}
+        className="pointer-events-none fixed inset-x-0 top-[54%] z-30 flex -translate-y-1/2 items-center justify-center will-change-[opacity]"
+      >
         <span
           ref={sealGlowRef}
           aria-hidden="true"
@@ -664,7 +835,7 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
               height={540}
               decoding="sync"
               draggable={false}
-              className="h-full w-full object-contain transition-transform duration-300 hover:scale-[1.03]"
+              className="h-full w-full object-contain"
             />
           </picture>
         </button>
