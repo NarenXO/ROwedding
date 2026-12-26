@@ -174,127 +174,129 @@ export function RoyalRevealStage({
         }}
       />
 
-      {/* ── 3. Hand-Drawn Continuous Red Line Heart Cradling the Couple's Names ── */}
-      <div
-        ref={refs.redHeartWrapRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[6] flex items-center justify-center -translate-y-[2vh] sm:-translate-y-[1.8vh]"
-      >
-        <svg
-          viewBox="0 0 320 340"
-          fill="none"
-          className={`h-[clamp(320px,46vh,430px)] w-[clamp(306px,81vw,416px)] overflow-visible ${
-            prefersReducedMotion ? '' : 'kolam-breathe'
-          }`}
-          style={{ animationDuration: '6.5s' }}
-        >
-          <defs>
-            <radialGradient id="rr-heart-blush" cx="50%" cy="46%" r="52%">
-              <stop offset="0%" stopColor="#D46B7A" stopOpacity="0.14" />
-              <stop offset="68%" stopColor="#E69AA4" stopOpacity="0.06" />
-              <stop offset="100%" stopColor="#FAF3E2" stopOpacity="0" />
-            </radialGradient>
-          </defs>
-
-          {/* Whisper-soft rose blush wash settling delicately inside the drawn heart */}
-          <ellipse
-            ref={refs.redHeartTintRef}
-            cx="160"
-            cy="152"
-            rx="116"
-            ry="112"
-            fill="url(#rr-heart-blush)"
-            opacity="0"
-          />
-
-          {/* Primary continuous hand-drawn crimson-red line heart */}
-          <path
-            ref={refs.redHeartRef}
-            d="M160 72 C142 30, 62 24, 38 88 C16 148, 66 226, 160 302 C254 226, 304 148, 282 88 C258 24, 178 30, 160 72 Z"
-            stroke="#A82032"
-            strokeWidth="1.65"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeOpacity="0.88"
-          />
-
-          {/* Delicate secondary fine-line echo curve for organic hand-sketched warmth */}
-          <path
-            ref={refs.redHeartEchoRef}
-            d="M160 79 C144 40, 72 34, 48 93 C28 148, 74 220, 160 291 C246 220, 292 148, 272 93 C248 34, 176 40, 160 79 Z"
-            stroke="#C24254"
-            strokeWidth="0.9"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeOpacity="0.42"
-          />
-        </svg>
-      </div>
-
-      {/* ── 4. Enlarged Eyebrow Above Heart + Bold Names Inside + Warm Invite Below ── */}
-      <div className="relative z-10 flex w-full max-w-[310px] flex-col items-center px-3 text-center sm:max-w-[380px]">
+      {/* ── 3 & 4. Aligned Stack: Eyebrow strictly ABOVE heart, Names INSIDE heart, Date & Invite strictly BELOW heart ── */}
+      <div className="relative z-10 flex w-full max-w-[330px] flex-col items-center px-2 text-center sm:max-w-[410px]">
         <p
           ref={refs.eyebrowRef}
-          className="mb-12 whitespace-nowrap font-sans text-[10px] font-semibold tracking-[0.22em] text-[#7D5B34] uppercase opacity-0 sm:mb-14 sm:text-[11px]"
+          className="mb-4 whitespace-nowrap font-sans text-[9.5px] font-semibold tracking-[0.17em] text-[#7D5B34] uppercase opacity-0 sm:mb-5 sm:text-[11px] sm:tracking-[0.22em]"
         >
           Together with our families
         </p>
 
-        <div className="-mt-2 flex flex-col items-center">
-          <span
-            ref={refs.groomRef}
-            className="calligraphy-write block px-4 font-script text-[clamp(3.35rem,12.6vw,5rem)] leading-[0.94] text-[#4A121D] opacity-0"
+        {/* Dedicated tight heart container (viewBox trimmed closely to heart bounds) guarantees zero overlap with text above/below */}
+        <div className="relative flex h-[clamp(242px,33.5vh,316px)] w-[clamp(278px,76vw,372px)] items-center justify-center">
+          <div
+            ref={refs.redHeartWrapRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 flex items-center justify-center"
           >
-            {couple.groomShort}
-          </span>
-
-          {/* Delicate self-drawing ink hairline scroll flanking "Weds" */}
-          <div className="my-1 flex items-center justify-center gap-2 sm:my-1.5 sm:gap-3">
-            <svg aria-hidden="true" viewBox="0 0 48 12" fill="none" className="h-3 w-10 sm:w-12">
-              <path
-                ref={refs.wedsRuleLeftRef}
-                d="M2 6 H36 C40 6, 42 3, 45 6"
-                stroke="#A82032"
-                strokeOpacity="0.52"
-                strokeWidth="0.95"
-                strokeLinecap="round"
-              />
-            </svg>
-            <span
-              ref={refs.wedsRef}
-              className="calligraphy-write block px-2 font-script text-[clamp(1.7rem,5.2vw,2.25rem)] leading-[1.15] text-[#9A7137] opacity-0"
+            <svg
+              viewBox="0 30 320 280"
+              fill="none"
+              className={`h-full w-full overflow-visible ${
+                prefersReducedMotion ? '' : 'kolam-breathe'
+              }`}
+              style={{ animationDuration: '6.5s' }}
             >
-              Weds
-            </span>
-            <svg aria-hidden="true" viewBox="0 0 48 12" fill="none" className="h-3 w-10 sm:w-12">
+              <defs>
+                <radialGradient id="rr-heart-blush" cx="50%" cy="46%" r="52%">
+                  <stop offset="0%" stopColor="#D46B7A" stopOpacity="0.14" />
+                  <stop offset="68%" stopColor="#E69AA4" stopOpacity="0.06" />
+                  <stop offset="100%" stopColor="#FAF3E2" stopOpacity="0" />
+                </radialGradient>
+              </defs>
+
+              {/* Whisper-soft rose blush wash settling delicately inside the drawn heart */}
+              <ellipse
+                ref={refs.redHeartTintRef}
+                cx="160"
+                cy="152"
+                rx="116"
+                ry="112"
+                fill="url(#rr-heart-blush)"
+                opacity="0"
+              />
+
+              {/* Primary continuous hand-drawn crimson-red line heart */}
               <path
-                ref={refs.wedsRuleRightRef}
-                d="M46 6 H12 C8 6, 6 3, 3 6"
+                ref={refs.redHeartRef}
+                d="M160 72 C142 30, 62 24, 38 88 C16 148, 66 226, 160 302 C254 226, 304 148, 282 88 C258 24, 178 30, 160 72 Z"
                 stroke="#A82032"
-                strokeOpacity="0.52"
-                strokeWidth="0.95"
+                strokeWidth="1.65"
                 strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeOpacity="0.88"
+              />
+
+              {/* Delicate secondary fine-line echo curve for organic hand-sketched warmth */}
+              <path
+                ref={refs.redHeartEchoRef}
+                d="M160 79 C144 40, 72 34, 48 93 C28 148, 74 220, 160 291 C246 220, 292 148, 272 93 C248 34, 176 40, 160 79 Z"
+                stroke="#C24254"
+                strokeWidth="0.9"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeOpacity="0.42"
               />
             </svg>
           </div>
 
-          <span
-            ref={refs.brideRef}
-            className="calligraphy-write block px-4 font-script text-[clamp(3.35rem,12.6vw,5rem)] leading-[0.95] text-[#4A121D] opacity-0"
-          >
-            {couple.brideShort}
-          </span>
+          <div className="relative z-10 flex -translate-y-[4%] flex-col items-center">
+            <span
+              ref={refs.groomRef}
+              className="calligraphy-write block px-4 font-script text-[clamp(3.1rem,11.6vw,4.55rem)] leading-[0.94] text-[#4A121D] opacity-0"
+            >
+              {couple.groomShort}
+            </span>
+
+            {/* Delicate self-drawing ink hairline scroll flanking "Weds" */}
+            <div className="my-1 flex items-center justify-center gap-2 sm:my-1.5 sm:gap-3">
+              <svg aria-hidden="true" viewBox="0 0 48 12" fill="none" className="h-3 w-10 sm:w-12">
+                <path
+                  ref={refs.wedsRuleLeftRef}
+                  d="M2 6 H36 C40 6, 42 3, 45 6"
+                  stroke="#A82032"
+                  strokeOpacity="0.52"
+                  strokeWidth="0.95"
+                  strokeLinecap="round"
+                />
+              </svg>
+              <span
+                ref={refs.wedsRef}
+                className="calligraphy-write block px-2 font-script text-[clamp(1.6rem,4.9vw,2.1rem)] leading-[1.15] text-[#9A7137] opacity-0"
+              >
+                Weds
+              </span>
+              <svg aria-hidden="true" viewBox="0 0 48 12" fill="none" className="h-3 w-10 sm:w-12">
+                <path
+                  ref={refs.wedsRuleRightRef}
+                  d="M46 6 H12 C8 6, 6 3, 3 6"
+                  stroke="#A82032"
+                  strokeOpacity="0.52"
+                  strokeWidth="0.95"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </div>
+
+            <span
+              ref={refs.brideRef}
+              className="calligraphy-write block px-4 font-script text-[clamp(3.1rem,11.6vw,4.55rem)] leading-[0.95] text-[#4A121D] opacity-0"
+            >
+              {couple.brideShort}
+            </span>
+          </div>
         </div>
 
-        {/* Enlarged warm invitation date & heartfelt line wrapped cleanly inside the vine margins */}
+        {/* Enlarged warm invitation date & heartfelt line strictly below the bottom tip of the red heart */}
         <div
           ref={refs.metaRef}
-          className="mt-14 flex max-w-[238px] flex-col items-center gap-2 px-1 text-center opacity-0 sm:mt-16 sm:max-w-[300px]"
+          className="mt-4 flex max-w-[228px] flex-col items-center gap-1.5 px-1 text-center opacity-0 sm:mt-5 sm:max-w-[300px] sm:gap-2"
         >
-          <p className="font-sans text-[10.5px] font-semibold tracking-[0.21em] text-[#5B2720] uppercase sm:text-[12px]">
+          <p className="font-sans text-[10px] font-semibold tracking-[0.2em] text-[#5B2720] uppercase sm:text-[12px] sm:tracking-[0.21em]">
             18 February 2027 · Chennai
           </p>
-          <p className="font-display text-[1rem] leading-[1.44] italic text-[#5F4830] sm:text-[1.14rem]">
+          <p className="font-display text-[0.98rem] leading-[1.42] italic text-[#5F4830] sm:text-[1.14rem] sm:leading-[1.44]">
             We warmly invite you to share in our joy and celebrate the beginning of our forever.
           </p>
         </div>
