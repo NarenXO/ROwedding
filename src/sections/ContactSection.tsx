@@ -196,7 +196,7 @@ export default function ContactSection() {
             return (
               <article
                 key={group.id}
-                className={`relative overflow-hidden rounded-2xl border px-6 pt-8 pb-7 shadow-[0_14px_34px_rgba(61,24,26,0.18)] sm:px-8 sm:pt-9 sm:pb-8 ${theme.bg} ${theme.outer}`}
+                className={`relative overflow-hidden rounded-2xl border px-4 pt-8 pb-7 shadow-[0_14px_34px_rgba(61,24,26,0.18)] sm:px-8 sm:pt-9 sm:pb-8 ${theme.bg} ${theme.outer}`}
               >
                 <ContactCardPattern id={`c-lat-${theme.id}`} />
 
@@ -235,17 +235,19 @@ export default function ContactSection() {
                     {group.people.map((person) => (
                       <div
                         key={person.phone}
-                        className="flex flex-wrap items-center justify-between gap-3 py-4"
+                        className="flex flex-nowrap items-center justify-between gap-2 py-3.5 sm:gap-3 sm:py-4"
                       >
-                        <p className={`font-display text-[1.4rem] leading-snug font-medium sm:text-[1.6rem] ${theme.name}`}>
+                        <p
+                          className={`min-w-0 font-display text-[clamp(1.02rem,4.3vw,1.5rem)] leading-tight font-medium whitespace-nowrap ${theme.name}`}
+                        >
                           {person.name}
                         </p>
                         <a
                           href={`tel:${person.phone}`}
                           aria-label={`Call ${person.name} at ${person.phone}`}
-                          className={`inline-flex min-h-[42px] items-center gap-2 rounded-full border px-4 py-1.5 font-sans text-[0.95rem] font-medium tracking-[0.06em] underline underline-offset-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F9CE8A] sm:text-[1rem] ${theme.pill} ${theme.phone}`}
+                          className={`inline-flex min-h-[42px] shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 font-sans text-[clamp(0.75rem,3.1vw,0.98rem)] font-medium tracking-[0.03em] whitespace-nowrap tabular-nums underline underline-offset-3 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F9CE8A] sm:gap-2 sm:px-4 sm:py-1.5 sm:tracking-[0.06em] ${theme.pill} ${theme.phone}`}
                         >
-                          <span aria-hidden="true" className="text-[0.8rem] no-underline">
+                          <span aria-hidden="true" className="text-[0.75em] no-underline">
                             ☎
                           </span>
                           <span>{person.phone}</span>
