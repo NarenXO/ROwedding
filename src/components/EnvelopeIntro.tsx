@@ -1,38 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { useAnimationContext, useSmoothScroll } from '@/providers';
-import { RoyalGoldSeal } from '@/components/RoyalGoldSeal';
-import { TempleRevealDecor } from '@/components/TempleRevealDecor';
-import { SITE_CONTENT } from '@/data/content';
 
 const SESSION_KEY = 'ro-wedding-envelope-opened';
+const AUTO_ADVANCE_MS = 5000;
 
-const LAYER_URLS = [
-  '/images/envelope/pocket-hinged.webp',
-  '/images/envelope/flap-hinged.webp',
-  '/images/envelope/flap-liner.webp',
-  '/images/art/envelope-grand-bg.webp',
-  '/images/art/gopuram.webp',
-  '/images/art/mandapam.webp',
-  '/images/art/leaves.webp',
-  '/images/art/lamp-kolam.webp',
-  '/images/art/flourish-1.webp',
-  '/images/art/hero-top-backdrop.webp',
-  '/images/art/courtyard-wing.webp',
-  '/images/art/bell-garland.webp',
-  '/images/art/murugan-bust.webp',
-  '/images/art/hero-arch-cutout.webp',
-] as const;
-
-const GOLDEN_MOTES = [
-  { top: '16%', left: '14%', size: 4, delay: '0s', duration: '7.2s' },
-  { top: '24%', left: '82%', size: 3, delay: '1.1s', duration: '8.4s' },
-  { top: '38%', left: '10%', size: 3, delay: '2.3s', duration: '6.8s' },
-  { top: '48%', left: '89%', size: 4, delay: '0.6s', duration: '8.0s' },
-  { top: '66%', left: '13%', size: 3, delay: '1.8s', duration: '7.6s' },
-  { top: '72%', left: '85%', size: 3, delay: '3.0s', duration: '8.8s' },
-  { top: '82%', left: '22%', size: 4, delay: '1.4s', duration: '7.4s' },
-  { top: '19%', left: '66%', size: 2.5, delay: '2.6s', duration: '9.0s' },
+const PRELOAD_URLS = [
+  '/images/gatefold/door-left.webp',
+  '/images/gatefold/door-right.webp',
+  '/images/gatefold/bow-tied.webp',
+  '/images/gatefold/cord-untied.webp',
+  '/images/gatefold/wax-seal-ro.webp',
 ] as const;
 
 const hasOpenedInSession = (): boolean => {
@@ -57,590 +35,391 @@ export interface EnvelopeIntroProps {
   onComplete?: () => void;
 }
 
+/**
+ * Delicate scalloped cream-gold lace trim peeking between the top rounded-arch shoulders,
+ * echoing the reference gatefold envelope opening.
+ */
+function TopLaceTrim() {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-14 overflow-hidden bg-[#FBF4E4]"
+    >
+      <div className="h-3 w-full bg-[#EDE0C6]" />
+      <svg viewBox="0 0 640 28" preserveAspectRatio="none" className="h-7 w-full" fill="none">
+        <path
+          d={Array.from({ length: 40 }, (_, i) => {
+            const x = i * 16;
+            return `M${x} 0 Q${x + 8} 20 ${x + 16} 0`;
+          }).join(' ')}
+          fill="#F3E7CE"
+          stroke="#9E7432"
+          strokeOpacity="0.52"
+          strokeWidth="1.2"
+        />
+        <path
+          d={Array.from({ length: 40 }, (_, i) => {
+            const x = i * 16;
+            return `M${x + 4} 0 Q${x + 8} 11 ${x + 12} 0`;
+          }).join(' ')}
+          stroke="#B58A44"
+          strokeOpacity="0.45"
+          strokeWidth="0.9"
+        />
+      </svg>
+    </div>
+  );
+}
+
+/**
+ * Full-screen burgundy velvet gatefold envelope matching the exact 4-step opening:
+ * 1. Closed doors with ivory baby's breath, gold lotus filigree borders, temple gopuram,
+ *    ivory braided cord bow & sculpted ivory-cream RO wax seal.
+ * 2. Tap seal -> wax seal dissolves cleanly, revealing the tied bow knot.
+ * 3. Bow unties -> transitions smoothly into the loosened drooping tassel cord, then clears.
+ * 4. Rounded-arch doors glide apart to both sides, directly revealing HeroSection (no intermediate card).
+ * 5. After 5 seconds on HeroSection (unless user scrolls first), smoothly glides to OpenCardSection.
+ */
 export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
   const { prefersReducedMotion } = useAnimationContext();
-  const { stop, start } = useSmoothScroll();
+  const { stop, start, scrollTo } = useSmoothScroll();
 
   const [isVisible, setIsVisible] = useState(() => !hasOpenedInSession());
   const [isAnimating, setIsAnimating] = useState(false);
-  const [showSkip, setShowSkip] = useState(false);
-  const [layerError, setLayerError] = useState(false);
 
   const overlayRef = useRef<HTMLDivElement | null>(null);
-  const fieldRef = useRef<HTMLDivElement | null>(null);
-  const sanctuaryRef = useRef<HTMLDivElement | null>(null);
-  const envelopeRef = useRef<HTMLDivElement | null>(null);
-  const flapRef = useRef<HTMLDivElement | null>(null);
-  const cardRef = useRef<HTMLDivElement | null>(null);
-  const expandSheetRef = useRef<HTMLDivElement | null>(null);
-  const heroPaperRef = useRef<HTMLDivElement | null>(null);
-  const decorRef = useRef<HTMLDivElement | null>(null);
-  const eyebrowRef = useRef<HTMLParagraphElement | null>(null);
-  const rahulRef = useRef<HTMLSpanElement | null>(null);
-  const wedsWrapRef = useRef<HTMLDivElement | null>(null);
-  const wedsRef = useRef<HTMLSpanElement | null>(null);
-  const wedsRuleLeftRef = useRef<HTMLSpanElement | null>(null);
-  const wedsRuleRightRef = useRef<HTMLSpanElement | null>(null);
-  const oviyaRef = useRef<HTMLSpanElement | null>(null);
-  const metaRef = useRef<HTMLDivElement | null>(null);
-  const sealRef = useRef<HTMLDivElement | null>(null);
-  const sealGlowRef = useRef<HTMLDivElement | null>(null);
-  const sealBurstRef = useRef<HTMLSpanElement | null>(null);
+  const laceRef = useRef<HTMLDivElement | null>(null);
+  const leftDoorRef = useRef<HTMLDivElement | null>(null);
+  const rightDoorRef = useRef<HTMLDivElement | null>(null);
+  const cordWrapRef = useRef<HTMLDivElement | null>(null);
+  const bowTiedRef = useRef<HTMLPictureElement | null>(null);
+  const cordUntiedRef = useRef<HTMLPictureElement | null>(null);
+  const sealBtnRef = useRef<HTMLButtonElement | null>(null);
   const hintRef = useRef<HTMLParagraphElement | null>(null);
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
+  const advanceTimerRef = useRef<number | null>(null);
 
+  const clearAutoAdvance = useCallback(() => {
+    if (advanceTimerRef.current !== null) {
+      window.clearTimeout(advanceTimerRef.current);
+      advanceTimerRef.current = null;
+    }
+  }, []);
+
+  const scheduleAutoAdvance = useCallback(() => {
+    clearAutoAdvance();
+    const cancelOnInteract = () => {
+      clearAutoAdvance();
+      window.removeEventListener('wheel', cancelOnInteract);
+      window.removeEventListener('touchstart', cancelOnInteract);
+      window.removeEventListener('keydown', cancelOnInteract);
+      window.removeEventListener('pointerdown', cancelOnInteract);
+    };
+    window.addEventListener('wheel', cancelOnInteract, { passive: true, once: true });
+    window.addEventListener('touchstart', cancelOnInteract, { passive: true, once: true });
+    window.addEventListener('keydown', cancelOnInteract, { once: true });
+    window.addEventListener('pointerdown', cancelOnInteract, { passive: true, once: true });
+
+    advanceTimerRef.current = window.setTimeout(() => {
+      window.removeEventListener('wheel', cancelOnInteract);
+      window.removeEventListener('touchstart', cancelOnInteract);
+      window.removeEventListener('keydown', cancelOnInteract);
+      window.removeEventListener('pointerdown', cancelOnInteract);
+      advanceTimerRef.current = null;
+      const next = document.getElementById('open-card');
+      if (next) {
+        scrollTo(next, { duration: 1.5 });
+      }
+    }, AUTO_ADVANCE_MS);
+  }, [clearAutoAdvance, scrollTo]);
+
+  // Pre-decode all gatefold assets for zero-stutter first tap
   useEffect(() => {
-    if (!isVisible) return;
-    stop();
-
-    // Decode all images off the main thread before interaction so opening has zero decode jank
-    LAYER_URLS.forEach((src) => {
+    if (!isVisible || typeof window === 'undefined') return;
+    PRELOAD_URLS.forEach((src) => {
       const img = new Image();
       img.decoding = 'async';
       img.src = src;
-      if (typeof img.decode === 'function') {
-        img.decode().catch(() => {});
-      }
+      void img.decode?.().catch(() => {});
     });
+  }, [isVisible]);
 
-    const skipTimer = window.setTimeout(() => setShowSkip(true), 1200);
+  // Lock page scrolling while gatefold sits closed over HeroSection
+  useEffect(() => {
+    if (isVisible) {
+      stop();
+    } else {
+      start();
+    }
     return () => {
-      window.clearTimeout(skipTimer);
-      timelineRef.current?.kill();
+      start();
     };
-  }, [isVisible, stop]);
+  }, [isVisible, stop, start]);
 
-  const finishIntro = useCallback(() => {
+  // Clean up GSAP timeline and auto-advance timer on unmount
+  useEffect(() => {
+    return () => {
+      timelineRef.current?.kill();
+      clearAutoAdvance();
+    };
+  }, [clearAutoAdvance]);
+
+  const finishOpening = useCallback(() => {
     markOpenedInSession();
-    document.dispatchEvent(new CustomEvent('ro-wedding-hero-reveal'));
     start();
     setIsVisible(false);
+    setIsAnimating(false);
     onComplete?.();
-  }, [onComplete, start]);
-
-  const handleSkip = useCallback(() => {
-    timelineRef.current?.kill();
-
-    const overlay = overlayRef.current;
-    if (!overlay || prefersReducedMotion) {
-      finishIntro();
-      return;
-    }
-
-    document.dispatchEvent(new CustomEvent('ro-wedding-hero-reveal'));
-    gsap.to(overlay, {
-      opacity: 0,
-      duration: 0.45,
-      ease: 'power2.out',
-      onComplete: finishIntro,
-    });
-  }, [finishIntro, prefersReducedMotion]);
+    scheduleAutoAdvance();
+  }, [onComplete, scheduleAutoAdvance, start]);
 
   const handleOpen = useCallback(() => {
-    if (isAnimating) return;
+    if (isAnimating || !isVisible) return;
     setIsAnimating(true);
 
-    const overlay = overlayRef.current;
-    const field = fieldRef.current;
-    const sanctuary = sanctuaryRef.current;
-    const envelope = envelopeRef.current;
-    const flap = flapRef.current;
-    const card = cardRef.current;
-    const expandSheet = expandSheetRef.current;
-    const heroPaper = heroPaperRef.current;
-    const decor = decorRef.current;
-    const eyebrow = eyebrowRef.current;
-    const rahul = rahulRef.current;
-    const wedsWrap = wedsWrapRef.current;
-    const weds = wedsRef.current;
-    const wedsRuleLeft = wedsRuleLeftRef.current;
-    const wedsRuleRight = wedsRuleRightRef.current;
-    const oviya = oviyaRef.current;
-    const meta = metaRef.current;
-    const seal = sealRef.current;
-    const sealGlow = sealGlowRef.current;
-    const sealBurst = sealBurstRef.current;
-    const hint = hintRef.current;
-
-    if (
-      prefersReducedMotion ||
-      layerError ||
-      !overlay ||
-      !field ||
-      !sanctuary ||
-      !envelope ||
-      !flap ||
-      !card ||
-      !expandSheet ||
-      !heroPaper ||
-      !decor ||
-      !eyebrow ||
-      !rahul ||
-      !wedsWrap ||
-      !weds ||
-      !wedsRuleLeft ||
-      !wedsRuleRight ||
-      !oviya ||
-      !meta ||
-      !seal ||
-      !sealGlow ||
-      !sealBurst
-    ) {
-      document.dispatchEvent(new CustomEvent('ro-wedding-hero-reveal'));
-      if (overlay) {
-        gsap.to(overlay, {
-          opacity: 0,
-          duration: 0.5,
-          ease: 'power2.out',
-          onComplete: finishIntro,
-        });
-      } else {
-        finishIntro();
-      }
+    if (prefersReducedMotion) {
+      finishOpening();
       return;
     }
 
-    const tl = gsap.timeline({ onComplete: finishIntro });
+    const leftDoor = leftDoorRef.current;
+    const rightDoor = rightDoorRef.current;
+    const cordWrap = cordWrapRef.current;
+    const bowTied = bowTiedRef.current;
+    const cordUntied = cordUntiedRef.current;
+    const sealBtn = sealBtnRef.current;
+    const hint = hintRef.current;
+    const lace = laceRef.current;
+    const overlay = overlayRef.current;
+
+    if (!leftDoor || !rightDoor || !cordWrap || !bowTied || !cordUntied || !sealBtn || !overlay) {
+      finishOpening();
+      return;
+    }
+
+    const tl = gsap.timeline({
+      onComplete: finishOpening,
+    });
     timelineRef.current = tl;
 
-    // Step 1 — Gentle tactile press on the shiny gold initials & hint fades
-    tl.to(hint, { opacity: 0, y: 8, duration: 0.28, ease: 'power2.out' }, 0)
-      .to(seal, { scale: 0.94, duration: 0.14, ease: 'power2.in' }, 0)
-      .to(seal, { scale: 1, duration: 0.14, ease: 'power2.out' }, 0.14)
+    // Step 1 -> 2: Tap hint vanishes; RO wax seal presses softly, lifts & dissolves revealing tied bow
+    if (hint) {
+      tl.to(hint, { opacity: 0, y: 6, duration: 0.28, ease: 'power2.out' }, 0);
+    }
 
-      // Step 2 — Radiant gold aura blooms (zero blur-filter repaint) & shine sweeps across R&O
+    tl.to(sealBtn, { scale: 0.93, duration: 0.16, ease: 'power2.out' }, 0)
       .to(
-        sealGlow,
-        { opacity: 0.92, scale: 1.32, duration: 0.42, ease: 'power2.out' },
-        0.28,
+        sealBtn,
+        { opacity: 0, scale: 1.08, y: -6, duration: 0.68, ease: 'power2.inOut' },
+        0.16,
       )
+
+      // Brief appreciative beat showing the tied ivory bow knot (Frame 2)
+      // Step 2 -> 3: Bow smoothly loosens into the untied drooping tassel cord (Frame 3)
+      .to(bowTied, { opacity: 0, y: 6, scale: 1.02, duration: 0.58, ease: 'power2.inOut' }, 1.05)
       .fromTo(
-        sealBurst,
-        { backgroundPosition: '150% 50%', opacity: 0 },
-        { backgroundPosition: '-50% 50%', opacity: 1, duration: 0.56, ease: 'power2.inOut' },
-        0.28,
+        cordUntied,
+        { opacity: 0, y: -4, scale: 0.99 },
+        { opacity: 1, y: 8, scale: 1, duration: 0.62, ease: 'power2.out' },
+        1.05,
       )
-      .to(sealGlow, { opacity: 0.42, duration: 0.28, ease: 'power2.inOut' }, 0.65)
 
-      // Step 3 — Gold initials dissolve gracefully
-      .to(seal, { opacity: 0, duration: 0.42, ease: 'power2.inOut' }, 0.85)
-
-      // Step 4 — Upper temple flap hinges smoothly 0° -> -165° on GPU 3D layer (no drop-shadow filter!)
+      // Cord gracefully slides gently down/fades clear so the seam opens unobstructed
       .to(
-        flap,
-        {
-          rotationX: -165,
-          duration: 1.1,
-          ease: 'power2.inOut',
-        },
-        1.25,
-      )
-      .set(card, { visibility: 'visible' }, 1.45)
-      .set(flap, { zIndex: 15 }, 1.8)
-
-      // Step 5 — Invitation card glides upward smoothly out of the pocket
-      .to(
-        card,
-        {
-          yPercent: -110,
-          duration: 1.5,
-          ease: 'power4.out',
-        },
-        2.65,
+        cordWrap,
+        { opacity: 0, y: 26, duration: 0.56, ease: 'power2.in' },
+        2.0,
       )
 
-      // Step 6 — Pure GPU-transform handoff to expanding full-screen ivory sheet
-      // ZERO left/top/width/height layout thrashing!
-      .call(
-        () => {
-          const rect = card.getBoundingClientRect();
-          const vw = window.innerWidth;
-          const vh = window.innerHeight;
-          gsap.set(expandSheet, {
-            display: 'block',
-            transformOrigin: '0 0',
-            x: rect.left,
-            y: rect.top,
-            scaleX: rect.width / Math.max(1, vw),
-            scaleY: rect.height / Math.max(1, vh),
-            opacity: 1,
-          });
-          gsap.set(card, { opacity: 0 });
-        },
-        [],
-        4.12,
-      )
-
-      // Step 7 — GPU-only scale expansion + opacity crossfade of dark velvet sanctuary over static ivory base
+      // Step 3 -> 4: Rounded-arch velvet doors part left & right directly onto live HeroSection (Frame 4)
       .to(
-        envelope,
+        leftDoor,
         {
-          y: 72,
-          opacity: 0.16,
-          duration: 0.82,
-          ease: 'power2.inOut',
-        },
-        4.14,
-      )
-      .to(sanctuary, { opacity: 0, duration: 0.78, ease: 'power2.inOut' }, 4.14)
-      .to(field, { opacity: 0, duration: 0.82, ease: 'power2.inOut' }, 4.14)
-      .to(
-        expandSheet,
-        {
-          x: 0,
-          y: 0,
-          scaleX: 1,
-          scaleY: 1,
-          duration: 0.82,
+          xPercent: -102,
+          rotateY: 10,
+          duration: 2.05,
           ease: 'power3.inOut',
         },
-        4.14,
+        2.35,
       )
-      .set(heroPaper, { display: 'block', opacity: 1 }, 4.52)
-      .to(expandSheet, { opacity: 0, duration: 0.3, ease: 'power2.out' }, 4.65)
-      // Fade in pre-decoded temple side borders, mandapam, gopurams, garlands, and brass lamps
-      .fromTo(
-        decor,
-        { opacity: 0, scale: 1.025 },
-        { opacity: 1, scale: 1, duration: 1.0, ease: 'power2.out' },
-        4.55,
-      )
+      .to(
+        rightDoor,
+        {
+          xPercent: 102,
+          rotateY: -10,
+          duration: 2.05,
+          ease: 'power3.inOut',
+        },
+        2.35,
+      );
 
-      // Step 8 — Unhurried cursive handwriting write-on animation: "Rahul Weds Oviya"
-      .fromTo(
-        eyebrow,
-        { opacity: 0, y: 10 },
-        { opacity: 1, y: 0, duration: 0.75, ease: 'power2.out' },
-        5.0,
-      )
-      .fromTo(
-        rahul,
-        { clipPath: 'inset(-18% 100% -24% -6%)', opacity: 0.92 },
-        { clipPath: 'inset(-18% -8% -24% -6%)', opacity: 1, duration: 1.1, ease: 'power1.inOut' },
-        5.3,
-      )
-      .set(wedsWrap, { opacity: 1 }, 6.47)
-      .fromTo(
-        [wedsRuleLeft, wedsRuleRight],
-        { scaleX: 0, opacity: 0 },
-        { scaleX: 1, opacity: 1, duration: 0.65, ease: 'power2.out' },
-        6.49,
-      )
-      .fromTo(
-        weds,
-        { clipPath: 'inset(-18% 100% -24% -8%)', opacity: 0.92 },
-        { clipPath: 'inset(-18% -10% -24% -8%)', opacity: 1, duration: 0.7, ease: 'power1.inOut' },
-        6.5,
-      )
-      .fromTo(
-        oviya,
-        { clipPath: 'inset(-18% 100% -24% -6%)', opacity: 0.92 },
-        { clipPath: 'inset(-18% -8% -24% -6%)', opacity: 1, duration: 1.1, ease: 'power1.inOut' },
-        7.3,
-      )
-      .fromTo(
-        meta,
-        { opacity: 0, y: 12 },
-        { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out' },
-        8.4,
-      )
-
-      // Step 9 — Generous calm reading hold, then unhurried crossfade into HeroSection
-      .call(() => document.dispatchEvent(new CustomEvent('ro-wedding-hero-reveal')), [], 10.45)
-      .to(envelope, { opacity: 0, duration: 0.35, ease: 'power2.out' }, 10.25)
-      .to(heroPaper, { opacity: 0, duration: 0.95, ease: 'power2.inOut' }, 10.48)
-      .to(overlay, { opacity: 0, duration: 0.95, ease: 'power2.inOut' }, 10.52);
-  }, [finishIntro, isAnimating, layerError, prefersReducedMotion]);
-
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      handleOpen();
+    // Top cream-gold lace trim fades smoothly as the doors clear past HeroSection
+    if (lace) {
+      tl.to(lace, { opacity: 0, y: -14, duration: 0.65, ease: 'power2.out' }, 3.45);
     }
-  };
+
+    tl.to(overlay, { opacity: 0, duration: 0.25, ease: 'power1.out' }, 4.25);
+  }, [finishOpening, isAnimating, isVisible, prefersReducedMotion]);
 
   if (!isVisible) return null;
 
   return (
     <div
       ref={overlayRef}
-      className="fixed inset-0 overflow-hidden bg-[#FBF4E4] select-none"
-      style={{ zIndex: 'var(--z-modal)' }}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Wedding Invitation Gatefold"
+      className="fixed inset-0 z-50 overflow-hidden select-none"
+      style={{ perspective: '1600px' }}
     >
-      {/* Pure GPU-opacity velvet spotlight field sitting over static warm ivory base */}
-      <div
-        ref={fieldRef}
-        aria-hidden="true"
-        className="envelope-intro-field pointer-events-none absolute inset-0 will-change-[opacity]"
-      />
-
-      {/* One-of-a-kind grand royal Tanjore palace sanctuary backdrop (NO repetition with any other slide) */}
-      <div
-        ref={sanctuaryRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden will-change-[opacity]"
-      >
-        <picture className="absolute inset-0 block h-full w-full">
-          <source type="image/avif" srcSet="/images/art/envelope-grand-bg.avif" />
-          <img
-            src="/images/art/envelope-grand-bg.webp"
-            alt=""
-            width={900}
-            height={1350}
-            decoding="async"
-            draggable={false}
-            className="h-full w-full object-cover object-center"
-          />
-        </picture>
-
-        {/* Subtle warm silk-edge vignette grounding wide desktop screens gently without darkening the center */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(ellipse 72% 78% at 50% 50%, rgba(252,246,234,0) 48%, rgba(212,188,150,0.22) 100%)',
-          }}
-        />
-
-        {/* Delicate floating antique-gold sparkles across the open silk margins */}
-        {GOLDEN_MOTES.map((mote, idx) => (
-          <span
-            key={idx}
-            className="envelope-mote absolute rounded-full bg-[#B47E38]"
-            style={{
-              top: mote.top,
-              left: mote.left,
-              width: mote.size,
-              height: mote.size,
-              animationDelay: mote.delay,
-              animationDuration: mote.duration,
-            }}
-          />
-        ))}
+      {/* Delicate scalloped cream-gold lace peeking across top between curved door shoulders */}
+      <div ref={laceRef} className="pointer-events-none absolute inset-x-0 top-0 z-[1]">
+        <TopLaceTrim />
       </div>
 
-      {layerError ? (
-        <button
-          type="button"
-          onClick={handleOpen}
-          className="absolute top-1/2 left-1/2 z-20 min-h-[44px] -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full border border-[#C7AA73] px-8 py-3 font-sans text-xs tracking-[0.22em] text-[#FBF4E4] uppercase"
-        >
-          Tap to open invitation
-        </button>
-      ) : (
-        <div
-          role="button"
-          tabIndex={0}
-          aria-label="Open wedding invitation"
-          onClick={handleOpen}
-          onKeyDown={handleKeyDown}
-          className="envelope-hinged-stage cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-6 focus-visible:outline-[#FFD86A]"
-        >
-          <div ref={envelopeRef} className="relative h-full w-full will-change-[transform,opacity]">
-            {/* Static soft ground halo behind envelope (zero drop-shadow filter repaint!) */}
-            <div
-              aria-hidden="true"
-              className="envelope-ground-shadow pointer-events-none absolute -inset-x-[12%] -inset-y-[7%] z-0"
-            />
-
-            {/* 1. Deep velvet envelope interior cavity */}
-            <div
-              aria-hidden="true"
-              className="envelope-interior pointer-events-none absolute inset-x-0 top-0 z-10 h-[32%] overflow-hidden"
-            >
-              <div className="envelope-interior-liner absolute inset-[2px] border border-[#C7AA73]/30" />
-            </div>
-
-            {/* 2. Decorated warm ivory cotton invitation card tucked inside the pocket */}
-            <div
-              ref={cardRef}
-              aria-hidden="true"
-              className="envelope-invitation-card pointer-events-none invisible absolute right-[4.5%] left-[4.5%] top-[21.5%] z-20 h-[72%] overflow-hidden will-change-transform"
-            >
-              <div
-                className="pointer-events-none absolute inset-0 opacity-[0.18]"
-                style={{
-                  backgroundImage: 'url(/images/art/embroidery-pattern.svg)',
-                  backgroundSize: '180px 180px',
-                  backgroundPosition: 'center',
-                }}
-              />
-              <div className="absolute inset-[8px] border border-[#C7AA73]/55 sm:inset-[10px]" />
-              <div className="absolute inset-[13px] border border-[#9A7137]/28 sm:inset-[15px]" />
-              <img
-                src="/images/art/leaves.webp"
-                alt=""
-                draggable={false}
-                className="absolute top-0 left-[-6%] w-[46%] object-contain opacity-75"
-              />
-              <img
-                src="/images/art/leaves.webp"
-                alt=""
-                draggable={false}
-                className="absolute top-0 right-[-6%] w-[46%] -scale-x-100 object-contain opacity-75"
-              />
-              <div className="relative z-10 flex flex-col items-center pt-5 sm:pt-7">
-                <div className="flex items-center gap-2 text-[#9A7137]/85">
-                  <span className="h-px w-6 bg-gradient-to-r from-transparent to-[#9A7137]/65 sm:w-9" />
-                  <svg width="16" height="10" viewBox="0 0 24 14" fill="none">
-                    <path d="M2 7L5 4L8 7L5 10Z" stroke="currentColor" strokeWidth="1" />
-                    <path
-                      d="M12 1.5C13.8 4 13.8 6.5 12 8.5C10.2 6.5 10.2 4 12 1.5Z"
-                      stroke="currentColor"
-                      strokeWidth="1"
-                    />
-                    <path d="M16 7L19 4L22 7L19 10Z" stroke="currentColor" strokeWidth="1" />
-                  </svg>
-                  <span className="h-px w-6 bg-gradient-to-l from-transparent to-[#9A7137]/65 sm:w-9" />
-                </div>
-              </div>
-            </div>
-
-            {/* 3. Intact lower envelope pocket wall (ultra-crisp HD master, zero filter repaint!) */}
+      {/* ── Left Velvet Gatefold Door (exact #502325 velvet, gold lotus filigree, left flowers + baby's breath half) ── */}
+      <div
+        ref={leftDoorRef}
+        className="pointer-events-none absolute inset-y-0 left-0 z-10 flex w-1/2 justify-end overflow-hidden bg-[#502325] will-change-transform"
+        style={{ transformOrigin: '0% 50%' }}
+      >
+        <div className="relative h-full w-full sm:w-auto sm:min-w-[260px] sm:max-w-full">
+          <picture className="block h-full w-full">
+            <source type="image/avif" srcSet="/images/gatefold/door-left.avif" />
             <img
-              src="/images/envelope/pocket-hinged.webp"
+              src="/images/gatefold/door-left.webp"
               alt=""
-              width={1080}
-              height={1874}
+              width={383}
+              height={1376}
               decoding="sync"
-              onError={() => setLayerError(true)}
               draggable={false}
-              className="pointer-events-none absolute inset-0 z-30 h-full w-full object-fill"
+              className="h-full w-full object-fill sm:w-auto sm:object-cover sm:object-right"
             />
-
-            {/* 4. Hinged top temple flap (ultra-crisp HD master, smooth GPU 3D rotateX!) */}
-            <div
-              ref={flapRef}
-              className="envelope-hinged-flap pointer-events-none absolute inset-x-0 top-0 z-40 h-[23.479%] will-change-transform"
-            >
-              <img
-                src="/images/envelope/flap-hinged.webp"
-                alt=""
-                width={1080}
-                height={440}
-                decoding="sync"
-                onError={() => setLayerError(true)}
-                draggable={false}
-                className="envelope-flap-face absolute inset-0 h-full w-full object-fill"
-              />
-              <img
-                src="/images/envelope/flap-liner.webp"
-                alt=""
-                draggable={false}
-                className="envelope-flap-back absolute inset-0 h-full w-full object-fill"
-              />
-            </div>
-
-            {/* 5. Floating shiny Royal Gold cursive initials ("R & O") — NO circle */}
-            <RoyalGoldSeal
-              ref={sealRef}
-              glowRef={sealGlowRef}
-              burstShineRef={sealBurstRef}
-            />
-          </div>
-        </div>
-      )}
-
-      {/* GPU-transform-only expanding ivory card sheet (eliminates left/top/width/height reflow lag!) */}
-      <div
-        ref={expandSheetRef}
-        aria-hidden="true"
-        className="envelope-hero-paper pointer-events-none fixed inset-0 hidden z-[54] will-change-[transform,opacity]"
-      />
-
-      {/* Full-viewport temple-framed invitation sheet (static inset-0 — zero layout passes!) */}
-      <div
-        ref={heroPaperRef}
-        aria-hidden="true"
-        className="envelope-hero-paper pointer-events-none fixed inset-0 hidden z-[55] overflow-hidden will-change-[opacity]"
-      >
-        <div ref={decorRef} className="absolute inset-0 opacity-0 will-change-[transform,opacity]">
-          <TempleRevealDecor />
-        </div>
-
-        {/* Centered big cursive calligraphy: "Rahul Weds Oviya" written left-to-right */}
-        <div className="relative z-10 flex h-full w-full flex-col items-center justify-center px-8 text-center">
-          <p
-            ref={eyebrowRef}
-            className="mb-4 font-sans text-[10px] font-medium tracking-[0.34em] text-[#8F6526] uppercase opacity-0 sm:mb-5 sm:text-xs"
-          >
-            {SITE_CONTENT.families.eyebrow} Our Families
-          </p>
-
-          <div className="flex flex-col items-center">
-            <span
-              ref={rahulRef}
-              className="calligraphy-write block px-5 pb-1 font-script text-[clamp(4.2rem,15.5vw,7.4rem)] leading-[0.98] text-[#4A121D] opacity-0 [text-shadow:0_2px_16px_rgba(255,250,236,0.92)]"
-            >
-              {SITE_CONTENT.couple.groomShort}
-            </span>
-
-            <div
-              ref={wedsWrapRef}
-              className="my-2 flex items-center justify-center gap-3 opacity-0 sm:my-3 sm:gap-5"
-            >
-              <span
-                ref={wedsRuleLeftRef}
-                className="h-px w-9 origin-right bg-gradient-to-l from-[#9A7137]/80 to-transparent sm:w-16"
-              />
-              <span
-                ref={wedsRef}
-                className="calligraphy-write block px-3 font-script text-[clamp(2.3rem,7.2vw,3.6rem)] leading-[1.08] text-[#9A7137] [text-shadow:0_1px_12px_rgba(255,250,236,0.92)]"
-              >
-                {SITE_CONTENT.hero.scriptWord}
-              </span>
-              <span
-                ref={wedsRuleRightRef}
-                className="h-px w-9 origin-left bg-gradient-to-r from-[#9A7137]/80 to-transparent sm:w-16"
-              />
-            </div>
-
-            <span
-              ref={oviyaRef}
-              className="calligraphy-write block px-5 pb-1 font-script text-[clamp(4.2rem,15.5vw,7.4rem)] leading-[0.98] text-[#4A121D] opacity-0 [text-shadow:0_2px_16px_rgba(255,250,236,0.92)]"
-            >
-              {SITE_CONTENT.couple.brideShort}
-            </span>
-          </div>
-
-          <div
-            ref={metaRef}
-            className="mt-5 flex flex-col items-center opacity-0 sm:mt-7"
-          >
-            <img
-              src="/images/art/flourish-1.webp"
-              alt=""
-              draggable={false}
-              className="h-7 w-auto object-contain opacity-90 sm:h-8"
-            />
-            <p className="mt-2 font-sans text-[11px] font-semibold tracking-[0.28em] text-[#4A121D] uppercase sm:text-xs">
-              {SITE_CONTENT.venue.weddingDate}
-            </p>
-            <p className="mt-1 font-display text-sm italic tracking-[0.06em] text-[#765523] sm:text-base">
-              {SITE_CONTENT.opening.subtitle}
-            </p>
-          </div>
+          </picture>
+          {/* Subtle inner seam bevel */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 w-px bg-black/35"
+          />
         </div>
       </div>
 
-      {/* Tap hint positioned cleanly below the envelope frame (crisp burgundy on warm ivory silk) */}
-      <p
-        ref={hintRef}
-        className="envelope-tap-hint fixed left-1/2 z-40 -translate-x-1/2 animate-pulse whitespace-nowrap font-sans text-[10.5px] font-semibold tracking-[0.3em] text-[#502325] uppercase motion-reduce:animate-none"
+      {/* ── Right Velvet Gatefold Door (exact #502325 velvet, gold borders, subtle gopuram, right flowers + baby's breath half) ── */}
+      <div
+        ref={rightDoorRef}
+        className="pointer-events-none absolute inset-y-0 right-0 z-10 flex w-1/2 justify-start overflow-hidden bg-[#502325] will-change-transform"
+        style={{ transformOrigin: '100% 50%' }}
       >
-        Tap the initials to open
-      </p>
+        <div className="relative h-full w-full sm:w-auto sm:min-w-[260px] sm:max-w-full">
+          <picture className="block h-full w-full">
+            <source type="image/avif" srcSet="/images/gatefold/door-right.avif" />
+            <img
+              src="/images/gatefold/door-right.webp"
+              alt=""
+              width={385}
+              height={1376}
+              decoding="sync"
+              draggable={false}
+              className="h-full w-full object-fill sm:w-auto sm:object-cover sm:object-left"
+            />
+          </picture>
+          {/* Subtle inner seam highlight */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 w-px bg-[#F9CE8A]/18"
+          />
+        </div>
+      </div>
 
-      {/* Skip link after 1.2s */}
-      {showSkip && !isAnimating && (
-        <button
-          type="button"
-          onClick={handleSkip}
-          className="fixed bottom-4 left-1/2 z-[60] -translate-x-1/2 cursor-pointer px-4 py-2 font-sans text-[10px] font-medium tracking-[0.26em] text-[#7A5421] uppercase transition-colors hover:text-[#502325] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9E7432]"
+      {/* ── Ivory-Cream Braided Cord, Tied Bow & Untied Cord (sits right beneath baby's breath fan) ── */}
+      <div className="pointer-events-none absolute inset-x-0 top-[56%] z-20 -translate-y-1/2">
+        <div
+          ref={cordWrapRef}
+          className="flex w-full items-center justify-center will-change-transform"
         >
-          Skip
+          {/* Seamless horizontal ivory braided continuation bands on wide screens */}
+          <span
+            aria-hidden="true"
+            className="hidden h-[14px] flex-1 border-y border-[#B9A483]/50 bg-gradient-to-b from-[#FBF4E4] via-[#EFE3CC] to-[#DFCFAF] sm:block"
+          />
+
+          <div className="relative w-full shrink-0 sm:w-[540px] md:w-[600px]">
+            {/* Frame 1 & 2: Tied ivory braided bow */}
+            <picture
+              ref={bowTiedRef}
+              className="block w-full will-change-[transform,opacity]"
+            >
+              <source type="image/avif" srcSet="/images/gatefold/bow-tied.avif" />
+              <img
+                src="/images/gatefold/bow-tied.webp"
+                alt=""
+                width={1400}
+                height={933}
+                decoding="sync"
+                draggable={false}
+                className="h-auto w-full object-contain"
+              />
+            </picture>
+
+            {/* Frame 3: Loosened untied ivory cord with drooping fringed tassels */}
+            <picture
+              ref={cordUntiedRef}
+              className="pointer-events-none absolute inset-0 block w-full opacity-0 will-change-[transform,opacity]"
+            >
+              <source type="image/avif" srcSet="/images/gatefold/cord-untied.avif" />
+              <img
+                src="/images/gatefold/cord-untied.webp"
+                alt=""
+                width={1400}
+                height={933}
+                decoding="sync"
+                draggable={false}
+                className="h-auto w-full object-contain"
+              />
+            </picture>
+          </div>
+
+          <span
+            aria-hidden="true"
+            className="hidden h-[14px] flex-1 border-y border-[#B9A483]/50 bg-gradient-to-b from-[#FBF4E4] via-[#EFE3CC] to-[#DFCFAF] sm:block"
+          />
+        </div>
+      </div>
+
+      {/* ── Ivory-Cream Sculpted RO Wax Seal Stamp (interactive tap target centered directly over bow knot) ── */}
+      <div className="pointer-events-none absolute inset-x-0 top-[54%] z-30 flex -translate-y-1/2 justify-center">
+        <button
+          ref={sealBtnRef}
+          type="button"
+          onClick={handleOpen}
+          aria-label="Tap RO wax seal to open wedding invitation"
+          className="pointer-events-auto flex cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-0 focus-visible:outline-2 focus-visible:outline-offset-6 focus-visible:outline-[#FCD497] will-change-[transform,opacity]"
+          style={{ width: 'clamp(96px, 26vw, 134px)', height: 'clamp(96px, 26vw, 134px)' }}
+        >
+          <picture className="block h-full w-full drop-shadow-[0_6px_14px_rgba(24,6,8,0.48)]">
+            <source type="image/avif" srcSet="/images/gatefold/wax-seal-ro.avif" />
+            <img
+              src="/images/gatefold/wax-seal-ro.webp"
+              alt="RO Wax Seal"
+              width={540}
+              height={540}
+              decoding="sync"
+              draggable={false}
+              className="h-full w-full object-contain transition-transform duration-300 hover:scale-[1.03]"
+            />
+          </picture>
         </button>
-      )}
+      </div>
+
+      {/* Subtle gold pulsing prompt below seal/tassels */}
+      <div className="pointer-events-none absolute inset-x-0 top-[74%] z-30 flex justify-center">
+        <p
+          ref={hintRef}
+          className="animate-pulse whitespace-nowrap font-sans text-[10.5px] font-semibold tracking-[0.32em] text-[#FCD497] uppercase motion-reduce:animate-none sm:text-[11px]"
+        >
+          Tap the seal to open
+        </p>
+      </div>
     </div>
   );
 }
