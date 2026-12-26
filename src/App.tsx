@@ -25,8 +25,10 @@ export function App() {
 
   return (
     <AppProviders>
-      <GlobalLayout loadingScreen={showHome ? <LoadingScreen /> : undefined}>
-        {showHome && <EnvelopeIntro />}
+      <GlobalLayout
+        loadingScreen={showHome ? <LoadingScreen /> : undefined}
+        envelopeIntro={showHome ? <EnvelopeIntro /> : undefined}
+      >
         <MainLayout>
           {showHome ? (
             <>

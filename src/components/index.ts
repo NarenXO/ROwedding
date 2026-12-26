@@ -19,5 +19,8 @@ export type { LuxuryImageProps } from './LuxuryImage';
 export { CornerOrnament, SectionCorners, SectionEmbellishment } from './LuxuryOrnaments';
 export type { OrnamentCorner, SectionTheme } from './LuxuryOrnaments';
 export { ScrollProgressHairline } from './ScrollProgressHairline';
+export { RoyalGoldSeal } from './RoyalGoldSeal';
+export type { RoyalGoldSealProps } from './RoyalGoldSeal';
+export { TempleRevealDecor } from './TempleRevealDecor';
 export { SectionPlaceholder } from './SectionPlaceholder';
 export type { SectionPlaceholderProps } from './SectionPlaceholder';
