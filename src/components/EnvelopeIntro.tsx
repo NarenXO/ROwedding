@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
+import { TempleRevealDecor } from '@/components/TempleRevealDecor';
+import { SITE_CONTENT } from '@/data/content';
 import { useAnimationContext, useSmoothScroll } from '@/providers';
 
 const SESSION_KEY = 'ro-wedding-envelope-opened';
-const AUTO_ADVANCE_MS = 5000;
+const REVEAL_HOLD_MS = 5000;
 
 const PRELOAD_URLS = [
   '/images/gatefold/petal-left.webp',
@@ -11,6 +13,11 @@ const PRELOAD_URLS = [
   '/images/gatefold/babys-breath-left.webp',
   '/images/gatefold/babys-breath-right.webp',
   '/images/gatefold/wax-seal-ro.webp',
+  '/images/art/mandapam.webp',
+  '/images/art/gopuram.webp',
+  '/images/art/leaves.webp',
+  '/images/art/lamp-kolam.webp',
+  '/images/art/palms.webp',
 ] as const;
 
 const hasOpenedInSession = (): boolean => {
@@ -39,6 +46,8 @@ const emitHeroReveal = (): void => {
 export interface EnvelopeIntroProps {
   onComplete?: () => void;
 }
+
+type IntroStage = 'closed' | 'opening' | 'sheet' | 'exiting';
 
 /**
  * Intricate scalloped cream-gold eyelet lace band peeking across the top curved arch opening.
@@ -88,22 +97,24 @@ function TopEyeletLaceTrim() {
 
 /**
  * Full-screen sculptural double-arched burgundy velvet gatefold envelope:
- * - Exact sweeping parabolic petal door silhouette matching the user's reference (top lace V-arch & bottom deep velvet pocket)
- * - Exact #572A2C woven cotton paper colour & texture from back.png with bespoke NON-REPEATING organic gold-foil botanical vines
- * - NO bow tie, NO rope — only the sculpted ivory RO wax seal stamp with delicate baby's breath tucked behind it
+ * - Exact sweeping parabolic petal door silhouette with top scalloped eyelet lace V-arch & bottom deep velvet pocket
+ * - Exact #572A2C woven cotton paper texture with bespoke NON-REPEATING organic gold-foil botanical vines
+ * - NO bow tie, NO rope — only the sculpted ivory RO wax seal stamp with delicate baby's breath behind it
  * - Tap ANYWHERE on screen to open
- * - Real-world 3D hinged outward door swing reveals the REAL, LIVE latest HeroSection directly beneath (no old plain card image, no timer bar, no "Tap to continue")
- * - Silently holds HeroSection for 5 seconds, then smoothly glides down to #open-card (unless user interacts first)
+ * - Real-world 3D hinged doors swing outward directly onto the EXISTING full-screen <TempleRevealDecor />
+ *   ivory sheet with handwritten "Rahul / Weds / Oviya" calligraphy (NO timer bar, NO "Tap to continue")
+ * - Silently holds for 5 full seconds, then dissolves cleanly straight into the live 1st page (HeroSection)
  */
 export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
   const { prefersReducedMotion } = useAnimationContext();
-  const { stop, start, scrollTo } = useSmoothScroll();
+  const { stop, start } = useSmoothScroll();
+  const { couple, opening } = SITE_CONTENT;
 
   const [isVisible, setIsVisible] = useState(() => !hasOpenedInSession());
-  const [isOpening, setIsOpening] = useState(false);
+  const [stage, setStage] = useState<IntroStage>('closed');
 
   const overlayRef = useRef<HTMLDivElement | null>(null);
-  const backGroundRef = useRef<HTMLDivElement | null>(null);
+  const revealSheetRef = useRef<HTMLDivElement | null>(null);
   const leftDoorRef = useRef<HTMLDivElement | null>(null);
   const rightDoorRef = useRef<HTMLDivElement | null>(null);
   const leftShadeRef = useRef<HTMLDivElement | null>(null);
@@ -113,53 +124,29 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
   const sealGlowRef = useRef<HTMLSpanElement | null>(null);
   const hintRef = useRef<HTMLParagraphElement | null>(null);
 
-  const openTlRef = useRef<gsap.core.Timeline | null>(null);
-  const advanceTimerRef = useRef<number | null>(null);
-  const listenerGuardRef = useRef<number | null>(null);
+  // Existing TempleRevealDecor sheet calligraphy refs
+  const eyebrowRef = useRef<HTMLParagraphElement | null>(null);
+  const groomRef = useRef<HTMLSpanElement | null>(null);
+  const wedsWrapRef = useRef<HTMLDivElement | null>(null);
+  const wedsRef = useRef<HTMLSpanElement | null>(null);
+  const brideRef = useRef<HTMLSpanElement | null>(null);
+  const footerMetaRef = useRef<HTMLDivElement | null>(null);
 
-  const clearAutoAdvance = useCallback(() => {
-    if (advanceTimerRef.current !== null) {
-      window.clearTimeout(advanceTimerRef.current);
-      advanceTimerRef.current = null;
-    }
-    if (listenerGuardRef.current !== null) {
-      window.clearTimeout(listenerGuardRef.current);
-      listenerGuardRef.current = null;
+  const openTlRef = useRef<gsap.core.Timeline | null>(null);
+  const exitTlRef = useRef<gsap.core.Timeline | null>(null);
+  const holdTimerRef = useRef<number | null>(null);
+  const stageRef = useRef<IntroStage>('closed');
+
+  useEffect(() => {
+    stageRef.current = stage;
+  }, [stage]);
+
+  const clearTimers = useCallback(() => {
+    if (holdTimerRef.current !== null) {
+      window.clearTimeout(holdTimerRef.current);
+      holdTimerRef.current = null;
     }
   }, []);
-
-  const scheduleAutoAdvance = useCallback(() => {
-    clearAutoAdvance();
-
-    const cancelOnInteract = () => {
-      clearAutoAdvance();
-      window.removeEventListener('wheel', cancelOnInteract);
-      window.removeEventListener('touchmove', cancelOnInteract);
-      window.removeEventListener('keydown', cancelOnInteract);
-      window.removeEventListener('pointerdown', cancelOnInteract);
-    };
-
-    // Short grace period so the tail end of the opening tap never prematurely cancels auto-scroll
-    listenerGuardRef.current = window.setTimeout(() => {
-      listenerGuardRef.current = null;
-      window.addEventListener('wheel', cancelOnInteract, { passive: true, once: true });
-      window.addEventListener('touchmove', cancelOnInteract, { passive: true, once: true });
-      window.addEventListener('keydown', cancelOnInteract, { once: true });
-      window.addEventListener('pointerdown', cancelOnInteract, { passive: true, once: true });
-    }, 350);
-
-    advanceTimerRef.current = window.setTimeout(() => {
-      window.removeEventListener('wheel', cancelOnInteract);
-      window.removeEventListener('touchmove', cancelOnInteract);
-      window.removeEventListener('keydown', cancelOnInteract);
-      window.removeEventListener('pointerdown', cancelOnInteract);
-      advanceTimerRef.current = null;
-      const next = document.getElementById('open-card');
-      if (next) {
-        scrollTo(next, { duration: 1.6, offset: 0 });
-      }
-    }, AUTO_ADVANCE_MS);
-  }, [clearAutoAdvance, scrollTo]);
 
   useEffect(() => {
     if (!isVisible || typeof window === 'undefined') return;
@@ -185,26 +172,55 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
   useEffect(() => {
     return () => {
       openTlRef.current?.kill();
-      clearAutoAdvance();
+      exitTlRef.current?.kill();
+      clearTimers();
     };
-  }, [clearAutoAdvance]);
+  }, [clearTimers]);
 
-  const finishOpening = useCallback(() => {
+  const finishAll = useCallback(() => {
+    clearTimers();
     markOpenedInSession();
     emitHeroReveal();
     start();
     setIsVisible(false);
-    setIsOpening(false);
+    setStage('closed');
     onComplete?.();
-    scheduleAutoAdvance();
-  }, [onComplete, scheduleAutoAdvance, start]);
+  }, [clearTimers, onComplete, start]);
+
+  const transitionToHeroPage = useCallback(() => {
+    if (stageRef.current === 'exiting' || !isVisible) return;
+    clearTimers();
+    setStage('exiting');
+
+    // Wake up the live 1st page (HeroSection) directly beneath before dissolving
+    emitHeroReveal();
+
+    if (prefersReducedMotion || !overlayRef.current) {
+      finishAll();
+      return;
+    }
+
+    const tl = gsap.timeline({
+      onComplete: finishAll,
+    });
+    exitTlRef.current = tl;
+
+    tl.to(overlayRef.current, { opacity: 0, duration: 0.85, ease: 'power2.inOut' }, 0);
+  }, [clearTimers, finishAll, isVisible, prefersReducedMotion]);
 
   const handleOpen = useCallback(() => {
-    if (isOpening || !isVisible) return;
-    setIsOpening(true);
+    if (!isVisible) return;
+
+    if (stageRef.current === 'sheet') {
+      transitionToHeroPage();
+      return;
+    }
+
+    if (stageRef.current !== 'closed') return;
+    setStage('opening');
 
     if (prefersReducedMotion) {
-      finishOpening();
+      finishAll();
       return;
     }
 
@@ -214,12 +230,18 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
     const overlay = overlayRef.current;
 
     if (!leftDoor || !rightDoor || !sealBtn || !overlay) {
-      finishOpening();
+      finishAll();
       return;
     }
 
     const tl = gsap.timeline({
-      onComplete: finishOpening,
+      onComplete: () => {
+        setStage('sheet');
+        // Silently hold the existing TempleRevealDecor sheet for 5 full seconds, then dissolve to HeroSection
+        holdTimerRef.current = window.setTimeout(() => {
+          transitionToHeroPage();
+        }, REVEAL_HOLD_MS);
+      },
     });
     openTlRef.current = tl;
 
@@ -239,18 +261,18 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
       .to(sealBtn, { scale: 1.06, y: -10, duration: 0.24, ease: 'power2.out' }, 0.13)
       .to(sealBtn, { opacity: 0, scale: 1.14, y: -24, duration: 0.36, ease: 'power2.in' }, 0.34);
 
-    // ── Beat 2 (0.42s): Wake up the REAL, LIVE latest HeroSection right behind the doors! ──
-    tl.call(emitHeroReveal, [], 0.42);
-
-    // Dissolve the solid top-cream/bottom-pocket envelope backing as the doors crack open so the live HeroSection shows cleanly!
-    if (backGroundRef.current) {
-      tl.to(backGroundRef.current, { opacity: 0, duration: 0.65, ease: 'power2.out' }, 0.42);
-    }
+    // ── Beat 2 (0.45–2.25s): Real-world 3D hinged petal doors swing outward onto <TempleRevealDecor /> ──
     if (laceWrapRef.current) {
-      tl.to(laceWrapRef.current, { opacity: 0, y: -16, duration: 0.65, ease: 'power2.out' }, 0.48);
+      tl.to(laceWrapRef.current, { opacity: 0, y: -16, duration: 0.55, ease: 'power2.out' }, 0.42);
     }
-
-    // ── Beat 3 (0.45–2.30s): Real-world 3D hinged petal doors swing outward directly onto HeroSection ──
+    if (revealSheetRef.current) {
+      tl.fromTo(
+        revealSheetRef.current,
+        { opacity: 0, scale: 0.96 },
+        { opacity: 1, scale: 1, duration: 1.25, ease: 'power2.out' },
+        0.45,
+      );
+    }
     tl.to(
       leftDoor,
       {
@@ -276,8 +298,48 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
       tl.to(rightShadeRef.current, { opacity: 0.56, duration: 1.5, ease: 'power2.in' }, 0.5);
     }
 
-    tl.to(overlay, { opacity: 0, duration: 0.28, ease: 'power1.out' }, 2.08);
-  }, [finishOpening, isOpening, isVisible, prefersReducedMotion]);
+    // ── Beat 3 (1.15–3.15s): Original .calligraphy-write sweep for "Rahul / Weds / Oviya" ──
+    if (eyebrowRef.current) {
+      tl.fromTo(
+        eyebrowRef.current,
+        { opacity: 0, y: 10 },
+        { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out' },
+        1.1,
+      );
+    }
+    if (groomRef.current) {
+      tl.to(
+        groomRef.current,
+        { clipPath: 'inset(-18% -6% -24% -6%)', opacity: 1, duration: 1.05, ease: 'power2.inOut' },
+        1.25,
+      );
+    }
+    if (wedsWrapRef.current) {
+      tl.fromTo(wedsWrapRef.current, { opacity: 0 }, { opacity: 1, duration: 0.45, ease: 'power2.out' }, 1.8);
+    }
+    if (wedsRef.current) {
+      tl.to(
+        wedsRef.current,
+        { clipPath: 'inset(-18% -6% -24% -6%)', opacity: 1, duration: 0.75, ease: 'power2.inOut' },
+        1.85,
+      );
+    }
+    if (brideRef.current) {
+      tl.to(
+        brideRef.current,
+        { clipPath: 'inset(-18% -6% -24% -6%)', opacity: 1, duration: 1.05, ease: 'power2.inOut' },
+        2.15,
+      );
+    }
+    if (footerMetaRef.current) {
+      tl.fromTo(
+        footerMetaRef.current,
+        { opacity: 0, y: 10 },
+        { opacity: 1, y: 0, duration: 0.75, ease: 'power2.out' },
+        2.55,
+      );
+    }
+  }, [finishAll, isVisible, prefersReducedMotion, transitionToHeroPage]);
 
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent<HTMLDivElement>) => {
@@ -306,19 +368,98 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
         perspectiveOrigin: '50% 50%',
       }}
     >
-      {/* ── Envelope Interior Backing (fades away as doors open to reveal live HeroSection!) ── */}
+      {/* ── Base Envelope Interior Backing (top ivory lace liner + bottom deep burgundy pocket) ── */}
       <div
-        ref={backGroundRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 will-change-[opacity]"
+        className="pointer-events-none absolute inset-0 z-0"
         style={{
           background:
             'linear-gradient(180deg, #FBF4E4 0%, #FBF4E4 36%, #3D171A 36%, #2F1013 78%, #43191D 100%)',
         }}
       />
 
+      {/* ── Existing <TempleRevealDecor /> Full-Screen Ivory Heritage Sheet (NO timer, NO "Tap to continue") ── */}
+      <div
+        ref={revealSheetRef}
+        className="pointer-events-none fixed inset-0 z-[4] flex flex-col items-center justify-center bg-[#FBF4E4] opacity-0 will-change-[transform,opacity]"
+      >
+        <TempleRevealDecor />
+
+        {/* Twin subtle banana palms flanking the mandapam exactly matching the saved reveal sheet */}
+        <img
+          src="/images/art/palms.webp"
+          alt=""
+          aria-hidden="true"
+          draggable={false}
+          className="pointer-events-none absolute bottom-[16%] left-[21%] hidden w-[13vw] max-w-[165px] object-contain opacity-[0.22] md:block"
+        />
+        <img
+          src="/images/art/palms.webp"
+          alt=""
+          aria-hidden="true"
+          draggable={false}
+          className="pointer-events-none absolute right-[21%] bottom-[16%] hidden w-[13vw] max-w-[165px] -scale-x-100 object-contain opacity-[0.22] md:block"
+        />
+
+        {/* Handwritten "Rahul / Weds / Oviya" calligraphy centered cleanly inside the heritage lotus halo */}
+        <div className="relative z-10 flex flex-col items-center px-6 text-center">
+          <p
+            ref={eyebrowRef}
+            className="mb-2 font-sans text-[10px] font-semibold tracking-[0.28em] text-[#5B2720] uppercase opacity-0 sm:mb-3 sm:text-[11px]"
+          >
+            With the blessings of our families
+          </p>
+
+          <span
+            ref={groomRef}
+            className="calligraphy-write block px-4 font-script text-[clamp(4.4rem,16vw,7.4rem)] leading-[0.9] text-[#4A121D] opacity-0"
+          >
+            {couple.groomShort}
+          </span>
+
+          <div
+            ref={wedsWrapRef}
+            className="my-1.5 flex items-center justify-center gap-3 opacity-0 sm:my-2 sm:gap-5"
+          >
+            <span
+              aria-hidden="true"
+              className="h-px w-8 bg-gradient-to-r from-transparent to-[#9A7137]/65 sm:w-14"
+            />
+            <span
+              ref={wedsRef}
+              className="calligraphy-write block px-2 font-script text-[clamp(2rem,5.8vw,2.9rem)] leading-[1.1] text-[#9A7137] opacity-0"
+            >
+              Weds
+            </span>
+            <span
+              aria-hidden="true"
+              className="h-px w-8 bg-gradient-to-l from-transparent to-[#9A7137]/65 sm:w-14"
+            />
+          </div>
+
+          <span
+            ref={brideRef}
+            className="calligraphy-write block px-4 font-script text-[clamp(4.4rem,16vw,7.4rem)] leading-[0.92] text-[#4A121D] opacity-0"
+          >
+            {couple.brideShort}
+          </span>
+
+          <div ref={footerMetaRef} className="mt-5 flex flex-col items-center gap-1 opacity-0 sm:mt-6">
+            <p className="font-sans text-[11px] font-semibold tracking-[0.26em] text-[#4A121D] uppercase sm:text-xs">
+              18 February 2027
+            </p>
+            <p className="font-display text-[0.95rem] italic tracking-[0.03em] text-[#6E563B] sm:text-[1.1rem]">
+              {opening.subtitle}
+            </p>
+          </div>
+        </div>
+      </div>
+
       {/* Intricate scalloped cream-gold eyelet lace peeking across the top curved arch opening */}
-      <div ref={laceWrapRef} className="pointer-events-none absolute inset-x-0 top-0 z-[2] will-change-[transform,opacity]">
+      <div
+        ref={laceWrapRef}
+        className="pointer-events-none absolute inset-x-0 top-0 z-[6] will-change-[transform,opacity]"
+      >
         <TopEyeletLaceTrim />
       </div>
 
@@ -334,7 +475,6 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
           filter: 'drop-shadow(7px 2px 14px rgba(18,4,6,0.48))',
         }}
       >
-        {/* Front Face: exact sweeping curved petal shape matching reference image */}
         <div
           className="absolute inset-0 overflow-hidden bg-[#572A2C]"
           style={{
@@ -361,7 +501,6 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
             />
           </picture>
 
-          {/* Soft directional velvet candlelight sheen */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0"
@@ -371,7 +510,6 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
             }}
           />
 
-          {/* Delicate ivory baby's breath sprig tucked behind the RO wax seal (left half swings with door) */}
           <picture
             aria-hidden="true"
             className="pointer-events-none absolute top-[46.5%] right-0 z-[5] block w-[clamp(108px,26vw,172px)] -translate-y-1/2 drop-shadow-[0_4px_10px_rgba(18,4,6,0.42)]"
@@ -388,7 +526,6 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
             />
           </picture>
 
-          {/* Dynamic rotation lighting shade overlay */}
           <div
             ref={leftShadeRef}
             aria-hidden="true"
@@ -396,7 +533,6 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
           />
         </div>
 
-        {/* Inner Back Face (deep royal burgundy silk liner revealed past 90deg real-world swing) */}
         <div
           aria-hidden="true"
           className="absolute inset-0 overflow-hidden bg-[#351317]"
@@ -423,7 +559,6 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
           filter: 'drop-shadow(-7px 2px 14px rgba(18,4,6,0.48))',
         }}
       >
-        {/* Front Face: exact sweeping curved petal shape matching reference image */}
         <div
           className="absolute inset-0 overflow-hidden bg-[#572A2C]"
           style={{
@@ -450,7 +585,6 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
             />
           </picture>
 
-          {/* Soft directional velvet candlelight sheen */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0"
@@ -460,7 +594,6 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
             }}
           />
 
-          {/* Delicate ivory baby's breath sprig tucked behind the RO wax seal (right half swings with door) */}
           <picture
             aria-hidden="true"
             className="pointer-events-none absolute top-[46.5%] left-0 z-[5] block w-[clamp(108px,26vw,172px)] -translate-y-1/2 drop-shadow-[0_4px_10px_rgba(18,4,6,0.42)]"
@@ -477,7 +610,6 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
             />
           </picture>
 
-          {/* Dynamic rotation lighting shade overlay */}
           <div
             ref={rightShadeRef}
             aria-hidden="true"
@@ -485,7 +617,6 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
           />
         </div>
 
-        {/* Inner Back Face (deep royal burgundy silk liner revealed past 90deg real-world swing) */}
         <div
           aria-hidden="true"
           className="absolute inset-0 overflow-hidden bg-[#351317]"
