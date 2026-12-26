@@ -69,7 +69,7 @@ export const SITE_CONTENT = {
     },
     bride: {
       role: 'Daughter of',
-      parents: 'Mr. Sivakumar & Mrs. Chitra',
+      parents: 'Mr. Sivakumar & Mrs. Chitra Sivakumar',
       place: 'Chennai',
     },
     connector: 'And',
