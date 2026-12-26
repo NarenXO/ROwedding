@@ -2,11 +2,11 @@ import type { CSSProperties, RefObject } from 'react';
 import { SITE_CONTENT } from '@/data/content';
 
 export interface RoyalRevealStageRefs {
-  outerFrameRef: RefObject<SVGRectElement | null>;
-  innerFrameRef: RefObject<SVGRectElement | null>;
-  topSketchRef: RefObject<HTMLDivElement | null>;
-  sideSketchRef: RefObject<HTMLDivElement | null>;
-  bottomSketchRef: RefObject<HTMLDivElement | null>;
+  connectedFrameRef: RefObject<HTMLDivElement | null>;
+  redHeartWrapRef: RefObject<HTMLDivElement | null>;
+  redHeartRef: RefObject<SVGPathElement | null>;
+  redHeartEchoRef: RefObject<SVGPathElement | null>;
+  redHeartTintRef: RefObject<SVGEllipseElement | null>;
   paperLightRef: RefObject<HTMLDivElement | null>;
   eyebrowRef: RefObject<HTMLParagraphElement | null>;
   groomRef: RefObject<HTMLSpanElement | null>;
@@ -14,94 +14,77 @@ export interface RoyalRevealStageRefs {
   wedsRuleRightRef: RefObject<SVGPathElement | null>;
   wedsRef: RefObject<HTMLSpanElement | null>;
   brideRef: RefObject<HTMLSpanElement | null>;
-  flourishRef: RefObject<SVGPathElement | null>;
   metaRef: RefObject<HTMLDivElement | null>;
 }
 
-// Sparse, varied organic curved petal silhouettes (NOT circles or ovals)
 const WHISPER_PETALS = [
   {
-    left: '14%',
-    size: 11,
-    delay: '-1.5s',
-    duration: '13.5s',
-    drift: '22px',
-    rot: '115deg',
-    color: 'rgba(205, 166, 102, 0.34)',
+    left: '26%',
+    size: 9.5,
+    delay: '-1.4s',
+    duration: '14.5s',
+    drift: '18px',
+    rot: '110deg',
+    color: 'rgba(196, 132, 138, 0.34)',
     d: 'M12 1 C6 5, 2 11, 5 17 C8 22, 16 19, 17 12 C18 6, 15 2, 12 1 Z',
   },
   {
-    left: '79%',
-    size: 10,
-    delay: '-5.8s',
-    duration: '14.8s',
-    drift: '-24px',
-    rot: '-125deg',
-    color: 'rgba(244, 232, 206, 0.72)',
+    left: '72%',
+    size: 9,
+    delay: '-6.2s',
+    duration: '15.8s',
+    drift: '-20px',
+    rot: '-120deg',
+    color: 'rgba(205, 166, 102, 0.32)',
     d: 'M11 2 C4 7, 3 15, 9 20 C14 21, 19 14, 17 8 C16 4, 13 2, 11 2 Z',
   },
   {
-    left: '31%',
-    size: 8.5,
-    delay: '-8.9s',
-    duration: '16.0s',
-    drift: '18px',
-    rot: '95deg',
-    color: 'rgba(182, 136, 70, 0.28)',
+    left: '40%',
+    size: 8,
+    delay: '-9.1s',
+    duration: '16.4s',
+    drift: '14px',
+    rot: '92deg',
+    color: 'rgba(232, 196, 198, 0.48)',
     d: 'M10 1 C5 6, 4 13, 8 19 C13 18, 17 11, 14 5 C13 3, 11 1, 10 1 Z',
   },
   {
-    left: '64%',
-    size: 9.5,
-    delay: '-3.6s',
+    left: '59%',
+    size: 8.5,
+    delay: '-3.8s',
     duration: '15.2s',
-    drift: '-19px',
-    rot: '-105deg',
-    color: 'rgba(235, 219, 186, 0.62)',
+    drift: '-16px',
+    rot: '-102deg',
+    color: 'rgba(205, 166, 102, 0.28)',
     d: 'M12 1 C7 4, 3 11, 6 18 C11 21, 18 16, 17 9 C16 5, 14 2, 12 1 Z',
   },
   {
-    left: '88%',
-    size: 9,
-    delay: '-10.2s',
-    duration: '14.4s',
-    drift: '-20px',
-    rot: '130deg',
-    color: 'rgba(196, 152, 86, 0.26)',
+    left: '48%',
+    size: 7.5,
+    delay: '-11.0s',
+    duration: '17.0s',
+    drift: '12px',
+    rot: '125deg',
+    color: 'rgba(182, 92, 104, 0.26)',
     d: 'M11 1 C5 5, 2 13, 7 19 C12 20, 18 13, 15 6 C14 3, 12 1, 11 1 Z',
-  },
-  {
-    left: '7%',
-    size: 8.5,
-    delay: '-6.7s',
-    duration: '15.6s',
-    drift: '20px',
-    rot: '-90deg',
-    color: 'rgba(241, 228, 200, 0.65)',
-    d: 'M12 2 C6 5, 4 13, 9 19 C14 19, 18 12, 15 6 C14 3, 13 2, 12 2 Z',
   },
 ] as const;
 
-// Tiny delicate gold-leaf paper flecks (sparse & calm)
 const PAPER_FLECKS = [
-  { left: '19%', top: '34%', size: 2.8, delay: '-0.8s' },
-  { left: '83%', top: '30%', size: 2.5, delay: '-2.6s' },
-  { left: '24%', top: '63%', size: 2.4, delay: '-4.1s' },
-  { left: '76%', top: '60%', size: 3.0, delay: '-1.7s' },
-  { left: '42%', top: '26%', size: 2.2, delay: '-3.3s' },
-  { left: '58%', top: '71%', size: 2.6, delay: '-5.0s' },
+  { left: '29%', top: '34%', size: 2.6, delay: '-0.8s' },
+  { left: '71%', top: '31%', size: 2.4, delay: '-2.6s' },
+  { left: '31%', top: '60%', size: 2.3, delay: '-4.1s' },
+  { left: '69%', top: '58%', size: 2.8, delay: '-1.7s' },
+  { left: '46%', top: '26%', size: 2.2, delay: '-3.3s' },
+  { left: '54%', top: '68%', size: 2.5, delay: '-5.0s' },
 ] as const;
 
 /**
- * Heirloom fine-art wedding stationery reveal stage:
- * - Warm cotton ivory paper (#FFFDF7 -> #FBF4E4 -> #F3E7CE) with zero repeating background tiles
- * - 3 unique, bespoke hand-inked antique-sepia & gold wedding sketches (no reused assets):
- *   1) Top South Indian temple mandapam arch with perched peacocks & jasmine garlands
- *   2) Single asymmetric mango-leaf & jasmine botanical stem on the right margin
- *   3) Bottom serene lotus blossoms, slender kuthuvilakku oil lamp & swirling ink curves
- * - Subtle, refined animations: self-drawing double hairline frame, ink-unfurl clip reveals,
- *   soft diagonal window-light drift, slow whisper petals, calligraphic underlines, and
- *   calm, natural usual-paced fountain-pen calligraphy writing for "Rahul / Weds / Oviya"
+ * Heirloom connected watercolor-pencil wedding reveal stage:
+ * - ONE unbroken continuous hand-drawn frame illustration (public/images/reveal/connected-suite.*)
+ *   connecting the carved peacock mandapam arch -> asymmetric shaded floral vines -> bottom lit lamps & kalash
+ * - Live single-stroke hand-drawn crimson-red line heart in the exact center cradling "Rahul / Weds / Oviya"
+ * - Calm, natural, usual-paced fountain-pen calligraphy writing + warm personal invitation
  */
 export function RoyalRevealStage({
   refs,
@@ -113,129 +96,41 @@ export function RoyalRevealStage({
   const { couple } = SITE_CONTENT;
 
   return (
-    <div
-      className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden"
-      style={{
-        background:
-          'radial-gradient(ellipse 84% 72% at 50% 47%, #FFFDF8 0%, #FBF4E4 56%, #F2E5CA 100%)',
-      }}
-    >
-      {/* Subtle cotton paper grain warmth — non-repeating soft corner vignette */}
+    <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-[#FAF3E2]">
+      {/* ── 1. Seamless Connected Watercolor-Pencil Wedding Frame Illustration ── */}
       <div
+        ref={refs.connectedFrameRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(circle at 0% 0%, rgba(196,158,98,0.08) 0%, transparent 38%), radial-gradient(circle at 100% 100%, rgba(182,140,82,0.11) 0%, transparent 42%)',
-        }}
-      />
-
-      {/* ── 1. Self-Drawing Double Hairline Stationery Border ── */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 390 844"
-        preserveAspectRatio="none"
-        fill="none"
-        className="pointer-events-none absolute inset-0 h-full w-full"
+        className="pointer-events-none absolute inset-0 flex items-center justify-center will-change-[clip-path,opacity]"
+        style={{ clipPath: 'inset(0% 0% 100% 0%)' }}
       >
-        <rect
-          ref={refs.outerFrameRef}
-          x="12"
-          y="12"
-          width="366"
-          height="820"
-          rx="2"
-          stroke="#B58D4E"
-          strokeOpacity="0.48"
-          strokeWidth="0.9"
-          vectorEffect="non-scaling-stroke"
-        />
-        <rect
-          ref={refs.innerFrameRef}
-          x="18"
-          y="18"
-          width="354"
-          height="808"
-          rx="1"
-          stroke="#B58D4E"
-          strokeOpacity="0.28"
-          strokeWidth="0.65"
-          vectorEffect="non-scaling-stroke"
-        />
-      </svg>
-
-      {/* ── 2. Top Bespoke Mandapam Arch & Jasmine Garland Fine-Line Ink Sketch ── */}
-      <div
-        ref={refs.topSketchRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-[3.4%] flex justify-center px-6 opacity-0 will-change-[clip-path,opacity,transform] sm:top-[2.8%] sm:px-10"
-        style={{ clipPath: 'inset(0% 50% 0% 50%)' }}
-      >
-        <picture className="block w-full max-w-[460px] sm:max-w-[520px]">
-          <source type="image/avif" srcSet="/images/reveal/mandapam-arch.avif" />
+        <picture className="flex h-full w-full items-center justify-center">
+          <source type="image/avif" srcSet="/images/reveal/connected-suite.avif" />
           <img
-            src="/images/reveal/mandapam-arch.webp"
+            src="/images/reveal/connected-suite.webp"
             alt=""
-            width={1000}
-            height={457}
-            decoding="async"
+            width={900}
+            height={1599}
+            decoding="sync"
             draggable={false}
-            className="h-auto w-full object-contain opacity-[0.84]"
+            className="h-full w-full object-cover object-center md:w-auto md:max-w-[540px] md:object-contain"
+            style={{
+              // Softly melt edges on wide desktop screens so the cotton ivory card extends seamlessly
+              maskImage: 'radial-gradient(ellipse 98% 98% at 50% 50%, #000 84%, transparent 100%)',
+              WebkitMaskImage:
+                'radial-gradient(ellipse 98% 98% at 50% 50%, #000 84%, transparent 100%)',
+            }}
           />
         </picture>
       </div>
 
-      {/* ── 3. Asymmetric Right-Margin Mango-Leaf & Jasmine Botanical Stem Sketch ── */}
-      <div
-        ref={refs.sideSketchRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute top-[23%] right-[-14px] w-[28vw] max-w-[144px] opacity-0 will-change-[clip-path,opacity,transform] sm:top-[22%] sm:right-[3%] sm:w-[20vw] sm:max-w-[168px]"
-        style={{ clipPath: 'inset(100% 0% 0% 0%)' }}
-      >
-        <picture
-          className={`block origin-bottom ${prefersReducedMotion ? '' : 'garland-sway-right'}`}
-          style={{ animationDuration: '11s' }}
-        >
-          <source type="image/avif" srcSet="/images/reveal/jasmine-sprig.avif" />
-          <img
-            src="/images/reveal/jasmine-sprig.webp"
-            alt=""
-            width={480}
-            height={1209}
-            decoding="async"
-            draggable={false}
-            className="h-auto w-full object-contain opacity-[0.36]"
-          />
-        </picture>
-      </div>
-
-      {/* ── 4. Bottom Bespoke Lotus & Slender Kuthuvilakku Fine-Line Ink Sketch ── */}
-      <div
-        ref={refs.bottomSketchRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-[3%] flex justify-center px-4 opacity-0 will-change-[opacity,transform] sm:bottom-[3.2%]"
-      >
-        <picture className="block w-full max-w-[330px] sm:max-w-[400px]">
-          <source type="image/avif" srcSet="/images/reveal/lotus-lamp.avif" />
-          <img
-            src="/images/reveal/lotus-lamp.webp"
-            alt=""
-            width={820}
-            height={267}
-            decoding="async"
-            draggable={false}
-            className="h-auto w-full object-contain opacity-[0.86]"
-          />
-        </picture>
-      </div>
-
-      {/* ── 5. Whisper-Soft Floating Petals & Tiny Gold-Leaf Flecks ── */}
+      {/* ── 2. Soft Whisper Petals & Tiny Gold-Leaf Flecks ── */}
       {!prefersReducedMotion && (
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           {PAPER_FLECKS.map((f, idx) => (
             <span
               key={`fleck-${idx}`}
-              className="envelope-mote absolute rounded-full bg-[#C89A4B]/70"
+              className="envelope-mote absolute rounded-full bg-[#C89A4B]/65"
               style={{
                 left: f.left,
                 top: f.top,
@@ -269,96 +164,138 @@ export function RoyalRevealStage({
         </div>
       )}
 
-      {/* Soft lazy diagonal afternoon window light drifting subtly across the cotton paper */}
+      {/* Lazy diagonal warm sunlight drift across the cotton paper */}
       <div
         ref={refs.paperLightRef}
         aria-hidden="true"
         className="pointer-events-none absolute inset-y-[-18%] left-0 w-[48%] -skew-x-18 opacity-0 will-change-[transform,opacity]"
         style={{
           background:
-            'linear-gradient(90deg, rgba(255,253,246,0) 0%, rgba(255,248,225,0.42) 50%, rgba(255,253,246,0) 100%)',
+            'linear-gradient(90deg, rgba(255,253,246,0) 0%, rgba(255,248,225,0.4) 50%, rgba(255,253,246,0) 100%)',
         }}
       />
 
-      {/* ── 6. Calm, Warm Centerpiece Highlighting Couple's Names & Heartfelt Invite ── */}
-      <div className="relative z-10 -mt-[4vh] flex w-full max-w-[440px] flex-col items-center px-6 text-center sm:-mt-[2vh]">
+      {/* ── 3. Hand-Drawn Continuous Red Line Heart Cradling the Couple's Names ── */}
+      <div
+        ref={refs.redHeartWrapRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[6] flex items-center justify-center -translate-y-[1.8vh] sm:-translate-y-[1.5vh]"
+      >
+        <svg
+          viewBox="0 0 320 340"
+          fill="none"
+          className={`h-[clamp(292px,42vh,388px)] w-[clamp(284px,75vw,372px)] overflow-visible ${
+            prefersReducedMotion ? '' : 'kolam-breathe'
+          }`}
+          style={{ animationDuration: '6.5s' }}
+        >
+          <defs>
+            <radialGradient id="rr-heart-blush" cx="50%" cy="46%" r="52%">
+              <stop offset="0%" stopColor="#D46B7A" stopOpacity="0.14" />
+              <stop offset="68%" stopColor="#E69AA4" stopOpacity="0.06" />
+              <stop offset="100%" stopColor="#FAF3E2" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+
+          {/* Whisper-soft rose blush wash settling delicately inside the drawn heart */}
+          <ellipse
+            ref={refs.redHeartTintRef}
+            cx="160"
+            cy="152"
+            rx="116"
+            ry="112"
+            fill="url(#rr-heart-blush)"
+            opacity="0"
+          />
+
+          {/* Primary continuous hand-drawn crimson-red line heart */}
+          <path
+            ref={refs.redHeartRef}
+            d="M160 72 C142 30, 62 24, 38 88 C16 148, 66 226, 160 302 C254 226, 304 148, 282 88 C258 24, 178 30, 160 72 Z"
+            stroke="#A82032"
+            strokeWidth="1.65"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeOpacity="0.88"
+          />
+
+          {/* Delicate secondary fine-line echo curve for organic hand-sketched warmth */}
+          <path
+            ref={refs.redHeartEchoRef}
+            d="M160 79 C144 40, 72 34, 48 93 C28 148, 74 220, 160 291 C246 220, 292 148, 272 93 C248 34, 176 40, 160 79 Z"
+            stroke="#C24254"
+            strokeWidth="0.9"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeOpacity="0.42"
+          />
+        </svg>
+      </div>
+
+      {/* ── 4. Eyebrow Floating Above the Heart + Names Centered Cleanly Inside ── */}
+      <div className="relative z-10 flex w-full max-w-[270px] flex-col items-center px-4 text-center sm:max-w-[320px]">
         <p
           ref={refs.eyebrowRef}
-          className="mb-3 font-sans text-[9.5px] font-medium tracking-[0.28em] text-[#7D5B34] uppercase opacity-0 sm:mb-4 sm:text-[10.5px]"
+          className="mb-14 font-sans text-[8.5px] font-medium tracking-[0.24em] text-[#7D5B34] uppercase opacity-0 sm:mb-16 sm:text-[9.5px]"
         >
           Together with our families
         </p>
 
-        <span
-          ref={refs.groomRef}
-          className="calligraphy-write block px-5 font-script text-[clamp(4.4rem,17vw,6.8rem)] leading-[0.94] text-[#4A121D] opacity-0"
-        >
-          {couple.groomShort}
-        </span>
-
-        {/* Delicate self-drawing ink hairline scroll flanking "Weds" */}
-        <div className="my-1.5 flex items-center justify-center gap-3 sm:my-2 sm:gap-4">
-          <svg aria-hidden="true" viewBox="0 0 64 12" fill="none" className="h-3 w-12 sm:w-16">
-            <path
-              ref={refs.wedsRuleLeftRef}
-              d="M2 6 H50 C55 6, 57 3, 61 6"
-              stroke="#A37A3C"
-              strokeOpacity="0.72"
-              strokeWidth="0.95"
-              strokeLinecap="round"
-            />
-          </svg>
+        <div className="-mt-3 flex flex-col items-center">
           <span
-            ref={refs.wedsRef}
-            className="calligraphy-write block px-3 font-script text-[clamp(1.85rem,5.4vw,2.55rem)] leading-[1.15] text-[#9A7137] opacity-0"
+            ref={refs.groomRef}
+            className="calligraphy-write block px-4 font-script text-[clamp(2.9rem,11.4vw,4.35rem)] leading-[0.94] text-[#4A121D] opacity-0"
           >
-            Weds
+            {couple.groomShort}
           </span>
-          <svg aria-hidden="true" viewBox="0 0 64 12" fill="none" className="h-3 w-12 sm:w-16">
-            <path
-              ref={refs.wedsRuleRightRef}
-              d="M62 6 H14 C9 6, 7 3, 3 6"
-              stroke="#A37A3C"
-              strokeOpacity="0.72"
-              strokeWidth="0.95"
-              strokeLinecap="round"
-            />
-          </svg>
+
+          {/* Delicate self-drawing ink hairline scroll flanking "Weds" */}
+          <div className="my-1 flex items-center justify-center gap-2 sm:my-1.5 sm:gap-3">
+            <svg aria-hidden="true" viewBox="0 0 48 12" fill="none" className="h-3 w-9 sm:w-12">
+              <path
+                ref={refs.wedsRuleLeftRef}
+                d="M2 6 H36 C40 6, 42 3, 45 6"
+                stroke="#A82032"
+                strokeOpacity="0.52"
+                strokeWidth="0.9"
+                strokeLinecap="round"
+              />
+            </svg>
+            <span
+              ref={refs.wedsRef}
+              className="calligraphy-write block px-2 font-script text-[clamp(1.45rem,4.4vw,1.95rem)] leading-[1.15] text-[#9A7137] opacity-0"
+            >
+              Weds
+            </span>
+            <svg aria-hidden="true" viewBox="0 0 48 12" fill="none" className="h-3 w-9 sm:w-12">
+              <path
+                ref={refs.wedsRuleRightRef}
+                d="M46 6 H12 C8 6, 6 3, 3 6"
+                stroke="#A82032"
+                strokeOpacity="0.52"
+                strokeWidth="0.9"
+                strokeLinecap="round"
+              />
+            </svg>
+          </div>
+
+          <span
+            ref={refs.brideRef}
+            className="calligraphy-write block px-4 font-script text-[clamp(2.9rem,11.4vw,4.35rem)] leading-[0.95] text-[#4A121D] opacity-0"
+          >
+            {couple.brideShort}
+          </span>
         </div>
 
-        <span
-          ref={refs.brideRef}
-          className="calligraphy-write block px-5 font-script text-[clamp(4.4rem,17vw,6.8rem)] leading-[0.95] text-[#4A121D] opacity-0"
-        >
-          {couple.brideShort}
-        </span>
-
-        {/* Bespoke hand-drawn calligraphic ink flourish underline */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 220 22"
-          fill="none"
-          className="mt-2 h-5 w-44 sm:mt-3 sm:w-52"
-        >
-          <path
-            ref={refs.flourishRef}
-            d="M14 11 C46 11, 74 17, 102 11 C107 10, 110 5, 110 5 C110 5, 113 10, 118 11 C146 17, 174 11, 206 11"
-            stroke="#A47B3E"
-            strokeOpacity="0.78"
-            strokeWidth="1.05"
-            strokeLinecap="round"
-          />
-        </svg>
-
-        {/* Warm personal invitation */}
+        {/* Warm invitation date & heartfelt line cleanly seated beneath the red heart point */}
         <div
           ref={refs.metaRef}
-          className="mt-3 flex max-w-[290px] flex-col items-center gap-2 opacity-0 sm:mt-4 sm:max-w-[330px]"
+          className="mt-16 flex max-w-[235px] flex-col items-center gap-1.5 px-2 text-center opacity-0 sm:mt-20 sm:max-w-[280px]"
         >
-          <p className="font-sans text-[10px] font-semibold tracking-[0.26em] text-[#5B2720] uppercase sm:text-[11px]">
+          <p className="font-sans text-[9px] font-semibold tracking-[0.23em] text-[#5B2720] uppercase sm:text-[10px]">
             18 February 2027 · Chennai
           </p>
-          <p className="font-display text-[0.98rem] leading-[1.58] italic text-[#5F4830] sm:text-[1.08rem]">
+          <p className="font-display text-[0.86rem] leading-[1.48] italic text-[#5F4830] sm:text-[0.96rem]">
             We warmly invite you to share in our joy and celebrate the beginning of our forever.
           </p>
         </div>
