@@ -5,8 +5,8 @@ import type { RoyalRevealStageRefs } from '@/components/RoyalRevealStage';
 import { useAnimationContext, useSmoothScroll } from '@/providers';
 
 const SESSION_KEY = 'ro-wedding-envelope-opened';
-// Comfortable hold after the calm usual-paced writing, connected art & red heart complete
-const REVEAL_HOLD_MS = 3400;
+// Smooth brief hold after slower "Oviya" writing finishes, then dissolve inside to HeroSection
+const REVEAL_HOLD_MS = 2200;
 
 const PRELOAD_URLS = [
   '/images/gatefold/petal-left.webp',
@@ -320,29 +320,19 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
       tl.to(rightShadeRef.current, { opacity: 0.52, duration: 1.3, ease: 'power2.in' }, 0.4);
     }
 
-    // ── Beat 3 (0.55–3.45s): Connected peacock arch -> shaded vines -> lit bottom lamps & kalash unfurl continuously ──
-    if (connectedFrameRef.current) {
-      tl.fromTo(
-        connectedFrameRef.current,
-        { clipPath: 'inset(0% 0% 100% 0%)', opacity: 0.9 },
-        { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1, duration: 2.85, ease: 'power1.inOut' },
-        0.55,
-      );
-    }
-
-    // Live hand-drawn continuous crimson-red line heart draws right in the middle
+    // ── Beat 3 (0.70–3.25s): Connected frame is already visible behind doors (no top-to-bottom slide!); draw live red heart ──
     if (redHeartRef.current) {
-      tl.to(redHeartRef.current, { strokeDashoffset: 0, duration: 2.3, ease: 'power1.inOut' }, 0.95);
+      tl.to(redHeartRef.current, { strokeDashoffset: 0, duration: 2.25, ease: 'power1.inOut' }, 0.72);
     }
     if (redHeartEchoRef.current) {
       tl.to(
         redHeartEchoRef.current,
-        { strokeDashoffset: 0, duration: 2.05, ease: 'power1.inOut' },
-        1.25,
+        { strokeDashoffset: 0, duration: 1.95, ease: 'power1.inOut' },
+        1.0,
       );
     }
     if (redHeartTintRef.current) {
-      tl.to(redHeartTintRef.current, { opacity: 1, duration: 1.4, ease: 'power1.out' }, 2.2);
+      tl.to(redHeartTintRef.current, { opacity: 1, duration: 1.35, ease: 'power1.out' }, 1.9);
     }
 
     // Lazy diagonal afternoon light drifting gently across the cotton paper
@@ -351,17 +341,17 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
         paperLightRef.current,
         { xPercent: -120, opacity: 0 },
         { xPercent: 180, opacity: 0.42, duration: 3.9, ease: 'sine.inOut' },
-        1.3,
-      ).to(paperLightRef.current, { opacity: 0, duration: 0.7, ease: 'power1.out' }, 4.5);
+        1.1,
+      ).to(paperLightRef.current, { opacity: 0, duration: 0.7, ease: 'power1.out' }, 4.3);
     }
 
-    // ── Beat 4 (1.25–6.05s): Calm, natural usual-paced fountain-pen calligraphy writing inside the red heart ──
+    // ── Beat 4 (0.95–5.95s): Calm calligraphy writing — "Oviya" lingers slightly slower before transitioning inside ──
     if (eyebrowRef.current) {
       tl.fromTo(
         eyebrowRef.current,
         { opacity: 0, y: 7 },
-        { opacity: 1, y: 0, duration: 0.85, ease: 'power2.out' },
-        1.2,
+        { opacity: 1, y: 0, duration: 0.75, ease: 'power2.out' },
+        0.92,
       );
     }
     if (groomRef.current) {
@@ -370,17 +360,17 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
         {
           clipPath: 'inset(-18% -6% -24% -6%)',
           opacity: 1,
-          duration: 1.55,
+          duration: 1.5,
           ease: 'power1.inOut',
         },
-        1.45,
+        1.12,
       );
     }
     if (wedsRuleLeftRef.current) {
-      tl.to(wedsRuleLeftRef.current, { strokeDashoffset: 0, duration: 0.75, ease: 'power2.out' }, 2.8);
+      tl.to(wedsRuleLeftRef.current, { strokeDashoffset: 0, duration: 0.7, ease: 'power2.out' }, 2.4);
     }
     if (wedsRuleRightRef.current) {
-      tl.to(wedsRuleRightRef.current, { strokeDashoffset: 0, duration: 0.75, ease: 'power2.out' }, 2.8);
+      tl.to(wedsRuleRightRef.current, { strokeDashoffset: 0, duration: 0.7, ease: 'power2.out' }, 2.4);
     }
     if (wedsRef.current) {
       tl.to(
@@ -388,22 +378,23 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
         {
           clipPath: 'inset(-18% -6% -24% -6%)',
           opacity: 1,
-          duration: 0.95,
+          duration: 0.9,
           ease: 'power1.inOut',
         },
-        2.95,
+        2.55,
       );
     }
     if (brideRef.current) {
+      // Noticeably slower, lingering romantic stroke for "Oviya"
       tl.to(
         brideRef.current,
         {
           clipPath: 'inset(-18% -6% -24% -6%)',
           opacity: 1,
-          duration: 1.55,
+          duration: 2.25,
           ease: 'power1.inOut',
         },
-        3.85,
+        3.45,
       );
     }
 
@@ -412,8 +403,8 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
       tl.fromTo(
         metaRef.current,
         { opacity: 0, y: 10 },
-        { opacity: 1, y: 0, duration: 1.0, ease: 'power2.out' },
-        5.05,
+        { opacity: 1, y: 0, duration: 0.9, ease: 'power2.out' },
+        5.1,
       );
     }
   }, [finishAll, isVisible, prefersReducedMotion, transitionToHeroPage]);
