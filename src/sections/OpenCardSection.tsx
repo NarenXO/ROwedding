@@ -154,7 +154,7 @@ export default function OpenCardSection() {
             {/* ── COMPACT HORIZONTAL VELVET-MAROON RECTANGLE: Enlarged Cursive R & O Centered Dead-On ── */}
             <div
               ref={panelRef}
-              className="relative flex h-[182px] w-full items-center justify-center overflow-hidden sm:h-[212px] md:h-[228px]"
+              className="relative flex h-[204px] w-full items-center justify-center overflow-hidden sm:h-[230px] md:h-[248px]"
               style={{
                 background:
                   'radial-gradient(ellipse 72% 85% at 50% 50%, #5B2028 0%, #3E121A 60%, #2B0A11 100%)',
@@ -163,7 +163,7 @@ export default function OpenCardSection() {
               {/* Delicate fine gold inner hairline frame */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-2 z-[1] border border-[#D4B36E]/55 sm:inset-2.5"
+                className="pointer-events-none absolute inset-2 z-[1] border border-[#F9CE8A]/45 sm:inset-2.5"
               />
 
               {/* Ornate gold lotus-mandala corner flourishes (all 4 corners) */}
@@ -180,25 +180,34 @@ export default function OpenCardSection() {
                 tone="gold"
               />
 
-              {/* Warm subtle brass-gold radial glow directly behind R & O (clean background, no kolam behind R) */}
-              <span
+              {/* Subtle wide symmetrical lotus & sikku kolam sketch dead-center behind R & O (no spotlight glow) */}
+              <div
                 aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 left-1/2 z-[2] h-28 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-40"
-                style={{
-                  background:
-                    'radial-gradient(ellipse at center, rgba(207,169,92,0.42) 0%, rgba(207,169,92,0) 72%)',
-                }}
-              />
+                className="pointer-events-none absolute inset-0 z-[2] flex items-center justify-center px-6 sm:px-10"
+              >
+                <picture className="block w-full max-w-[340px] opacity-[0.22] sm:max-w-[420px]">
+                  <source type="image/avif" srcSet="/images/art/maroon-bg-sketch.avif" />
+                  <img
+                    src="/images/art/maroon-bg-sketch.webp"
+                    alt=""
+                    width={960}
+                    height={388}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-auto w-full object-contain"
+                  />
+                </picture>
+              </div>
 
-              {/* Enlarged Centered Cursive R & O matching border gold, subtle breathing space, guaranteed write-on */}
-              <div className="relative z-[5] flex items-center justify-center px-6">
+              {/* Enlarged Centered Cursive R & O matching EXACT border gold (#F9CE8A / #FCD497 / #FFDAA0) — zero top clipping! */}
+              <div className="relative z-[5] flex items-center justify-center px-4">
                 <div className="relative">
                   <motion.div
                     initial={false}
                     animate={
                       shouldWrite
-                        ? { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }
-                        : { clipPath: 'inset(0% 100% 0% 0%)', opacity: 0.9 }
+                        ? { clipPath: 'inset(-28% -6% -28% -6%)', opacity: 1 }
+                        : { clipPath: 'inset(-28% 104% -28% -6%)', opacity: 0.9 }
                     }
                     transition={
                       prefersReducedMotion
@@ -209,9 +218,9 @@ export default function OpenCardSection() {
                   >
                     <p
                       aria-label="R & O monogram"
-                      className="ro-foil-text select-none whitespace-nowrap text-center font-script text-[5.85rem] leading-none tracking-[0.045em] text-[#CFA95C] sm:text-[6.8rem] md:text-[7.3rem]"
+                      className="ro-foil-text select-none whitespace-nowrap px-4 pt-6 pb-4 text-center font-script text-[5.4rem] leading-[1.35] tracking-[0.045em] text-[#FCD497] sm:text-[6.4rem] md:text-[6.9rem]"
                     >
-                      R<span className="mx-2.5 text-[0.74em] align-[0.06em] sm:mx-3">&amp;</span>O
+                      R<span className="mx-2.5 text-[0.74em] align-[0.05em] sm:mx-3">&amp;</span>O
                     </p>
                   </motion.div>
 
@@ -219,11 +228,11 @@ export default function OpenCardSection() {
                   {!prefersReducedMotion && shouldWrite && (
                     <motion.span
                       aria-hidden="true"
-                      initial={{ left: '2%', opacity: 0, scale: 0.5 }}
+                      initial={{ left: '4%', opacity: 0, scale: 0.5 }}
                       animate={{
-                        left: ['2%', '50%', '98%'],
+                        left: ['4%', '50%', '96%'],
                         opacity: [0, 1, 0],
-                        scale: [0.5, 1.2, 0.4],
+                        scale: [0.5, 1.15, 0.4],
                       }}
                       transition={{
                         duration: 2.15,
@@ -231,7 +240,7 @@ export default function OpenCardSection() {
                         ease: [0.22, 1, 0.36, 1],
                         opacity: { times: [0, 0.16, 1], duration: 2.15, delay: 0.15 },
                       }}
-                      className="pointer-events-none absolute top-[52%] h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FFF5CF] shadow-[0_0_16px_5px_rgba(235,196,112,0.95)]"
+                      className="pointer-events-none absolute top-[54%] h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FFF5DA] shadow-[0_0_14px_4px_rgba(252,212,151,0.9)]"
                     />
                   )}
                 </div>
@@ -255,6 +264,25 @@ export default function OpenCardSection() {
                 insetClass="mx-2.5 my-16"
                 tone="dark"
               />
+
+              {/* Subtle delicate gopuram, bell, kolam & lotus wreath sketch framing the couple's names */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-1/2 z-[1] flex -translate-y-1/2 items-center justify-center px-3 sm:px-8"
+              >
+                <picture className="block w-full max-w-[330px] opacity-[0.42] sm:max-w-[400px]">
+                  <source type="image/avif" srcSet="/images/art/couple-bg-sketch.avif" />
+                  <img
+                    src="/images/art/couple-bg-sketch.webp"
+                    alt=""
+                    width={720}
+                    height={959}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-auto w-full object-contain"
+                  />
+                </picture>
+              </div>
 
               <motion.p
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}

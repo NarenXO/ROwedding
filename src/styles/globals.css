@@ -599,22 +599,22 @@
   animation: mote-rise 5s ease-out infinite;
 }
 
-/* Royal antique-gold foil shimmer matching the lotus corner & hairline border gold (#C9A45C / #DFBE77) */
+/* Royal champagne-gold foil shimmer sampled directly from gold-lotus-corner.webp (#F9CE8A / #FCD497 / #FFDAA0) */
 .ro-foil-text {
   background: linear-gradient(
     112deg,
-    #b2883f 0%,
-    #cfa95c 28%,
-    #e6c882 46%,
-    #c69d52 62%,
-    #a87e38 80%,
-    #d9b468 100%
+    #e6bc78 0%,
+    #f9ce8a 26%,
+    #ffdaa0 46%,
+    #fcd497 64%,
+    #f1c47e 82%,
+    #ffdfad 100%
   );
-  background-size: 240% 100%;
+  background-size: 230% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 3px 10px rgba(18, 4, 8, 0.58));
+  filter: drop-shadow(0 2px 8px rgba(18, 4, 8, 0.45));
   animation: ro-foil-sweep 6.5s ease-in-out infinite;
 }
 
