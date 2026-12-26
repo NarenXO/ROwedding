@@ -599,16 +599,16 @@
   animation: mote-rise 5s ease-out infinite;
 }
 
-/* Royal gold foil shimmer across Slide 2's cursive R & O monogram */
+/* Royal antique-gold foil shimmer matching the lotus corner & hairline border gold (#C9A45C / #DFBE77) */
 .ro-foil-text {
   background: linear-gradient(
     112deg,
-    #c69e54 0%,
-    #e9cf8f 28%,
-    #fff4d0 44%,
-    #d4b068 58%,
-    #b68a3e 78%,
-    #f2da9a 100%
+    #b2883f 0%,
+    #cfa95c 28%,
+    #e6c882 46%,
+    #c69d52 62%,
+    #a87e38 80%,
+    #d9b468 100%
   );
   background-size: 240% 100%;
   -webkit-background-clip: text;
