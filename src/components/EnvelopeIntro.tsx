@@ -16,9 +16,10 @@ const LAYER_URLS = [
   '/images/art/leaves.webp',
   '/images/art/lamp-kolam.webp',
   '/images/art/flourish-1.webp',
-  '/images/art/palms.webp',
+  '/images/art/courtyard-wing.webp',
+  '/images/art/bell-garland.webp',
+  '/images/art/murugan-bust.webp',
   '/images/art/hero-arch-cutout.webp',
-  '/images/art/murugar-sketch.webp',
 ] as const;
 
 const hasOpenedInSession = (): boolean => {
