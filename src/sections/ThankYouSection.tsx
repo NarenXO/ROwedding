@@ -126,26 +126,66 @@ export default function ThankYouSection() {
       </svg>
 
       {/* Ornate Framed Closing Blessing Card */}
-      <div className="relative z-10 mx-auto flex w-full max-w-[740px] flex-col items-center overflow-hidden rounded-2xl border border-[#F9CE8A]/55 bg-[#321215] px-6 py-10 text-center shadow-[0_16px_38px_rgba(12,3,5,0.42)] sm:px-12 sm:py-12">
-        {/* Intricate gold damask lattice pattern INSIDE the Thank You text box */}
+      <div className="relative z-10 mx-auto flex w-full max-w-[740px] flex-col items-center overflow-hidden rounded-2xl border border-[#F9CE8A]/55 bg-[#321215] px-6 py-11 text-center shadow-[0_16px_38px_rgba(12,3,5,0.42)] sm:px-12 sm:py-13">
+        {/* Soft radial gold sunburst & concentric dotted mandala halo (replaces diamond grid!) */}
         <svg
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.14]"
-          preserveAspectRatio="none"
+          viewBox="0 0 600 380"
+          className="pointer-events-none absolute inset-0 h-full w-full"
+          preserveAspectRatio="xMidYMid slice"
+          fill="none"
         >
           <defs>
-            <pattern id="thankyou-card-damask" width="38" height="38" patternUnits="userSpaceOnUse">
-              <path d="M19 2L36 19L19 36L2 19Z" fill="none" stroke="#F9CE8A" strokeWidth="0.85" />
-              <path d="M19 9L29 19L19 29L9 19Z" fill="none" stroke="#FCD497" strokeWidth="0.5" strokeOpacity="0.75" />
-              <circle cx="19" cy="19" r="1.7" fill="#FCD497" />
-            </pattern>
+            <radialGradient id="ty-halo" cx="50%" cy="50%" r="55%">
+              <stop offset="0%" stopColor="#F9CE8A" stopOpacity="0.14" />
+              <stop offset="55%" stopColor="#F9CE8A" stopOpacity="0.04" />
+              <stop offset="100%" stopColor="#F9CE8A" stopOpacity="0" />
+            </radialGradient>
           </defs>
-          <rect width="100%" height="100%" fill="url(#thankyou-card-damask)" />
+          <rect width="600" height="380" fill="url(#ty-halo)" />
+          {/* Graceful delicate concentric mandala rings centered behind blessing */}
+          <circle cx="300" cy="190" r="142" fill="none" stroke="#F9CE8A" strokeOpacity="0.16" strokeWidth="0.9" strokeDasharray="3 7" />
+          <circle cx="300" cy="190" r="112" fill="none" stroke="#FCD497" strokeOpacity="0.13" strokeWidth="0.8" />
+          <circle cx="300" cy="190" r="176" fill="none" stroke="#F9CE8A" strokeOpacity="0.10" strokeWidth="0.8" />
+          {/* Airy radial temple rays */}
+          {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((deg) => (
+            <line
+              key={deg}
+              x1="300"
+              y1="44"
+              x2="300"
+              y2="16"
+              stroke="#F9CE8A"
+              strokeOpacity="0.22"
+              strokeWidth="0.9"
+              transform={`rotate(${deg} 300 190)`}
+            />
+          ))}
+          {/* Soft symmetrical curved vine arcs framing the lower corners */}
+          <path
+            d="M36 330 C110 318, 152 272, 178 212"
+            stroke="#F9CE8A"
+            strokeOpacity="0.16"
+            strokeWidth="1"
+          />
+          <path
+            d="M564 330 C490 318, 448 272, 422 212"
+            stroke="#F9CE8A"
+            strokeOpacity="0.16"
+            strokeWidth="1"
+          />
+          <circle cx="178" cy="212" r="2.2" fill="#FCD497" fillOpacity="0.34" />
+          <circle cx="422" cy="212" r="2.2" fill="#FCD497" fillOpacity="0.34" />
         </svg>
 
         <span
           aria-hidden="true"
           className="pointer-events-none absolute inset-[7px] rounded-[11px] border border-[#F9CE8A]/26"
+        />
+
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-[13px] rounded-[8px] border border-dashed border-[#F9CE8A]/18"
         />
 
         <FooterCardCorners />

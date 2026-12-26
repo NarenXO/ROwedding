@@ -496,16 +496,19 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
               </div>
             </div>
 
-            {/* 3. Intact lower envelope pocket wall (zero filter:drop-shadow for silky 60fps!) */}
+            {/* 3. Intact lower envelope pocket wall (ultra-crisp HD master, zero filter repaint!) */}
             <img
               src="/images/envelope/pocket-hinged.webp"
               alt=""
+              width={1080}
+              height={1874}
+              decoding="sync"
               onError={() => setLayerError(true)}
               draggable={false}
               className="pointer-events-none absolute inset-0 z-30 h-full w-full object-fill"
             />
 
-            {/* 4. Hinged top temple flap (smooth GPU 3D rotateX, zero filter repaint!) */}
+            {/* 4. Hinged top temple flap (ultra-crisp HD master, smooth GPU 3D rotateX!) */}
             <div
               ref={flapRef}
               className="envelope-hinged-flap pointer-events-none absolute inset-x-0 top-0 z-40 h-[23.479%] will-change-transform"
@@ -513,6 +516,9 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
               <img
                 src="/images/envelope/flap-hinged.webp"
                 alt=""
+                width={1080}
+                height={440}
+                decoding="sync"
                 onError={() => setLayerError(true)}
                 draggable={false}
                 className="envelope-flap-face absolute inset-0 h-full w-full object-fill"
