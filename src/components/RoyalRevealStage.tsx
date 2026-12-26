@@ -97,12 +97,11 @@ export function RoyalRevealStage({
 
   return (
     <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-[#FAF3E2]">
-      {/* ── 1. Seamless Connected Watercolor-Pencil Wedding Frame Illustration ── */}
+      {/* ── 1. Seamless Connected Watercolor-Pencil Wedding Frame Illustration (immediately visible — no top slide) ── */}
       <div
         ref={refs.connectedFrameRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 flex items-center justify-center will-change-[clip-path,opacity]"
-        style={{ clipPath: 'inset(0% 0% 100% 0%)' }}
+        className="pointer-events-none absolute inset-0 flex items-center justify-center"
       >
         <picture className="flex h-full w-full items-center justify-center">
           <source type="image/avif" srcSet="/images/reveal/connected-suite.avif" />
@@ -179,12 +178,12 @@ export function RoyalRevealStage({
       <div
         ref={refs.redHeartWrapRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[6] flex items-center justify-center -translate-y-[1.8vh] sm:-translate-y-[1.5vh]"
+        className="pointer-events-none absolute inset-0 z-[6] flex items-center justify-center -translate-y-[2vh] sm:-translate-y-[1.8vh]"
       >
         <svg
           viewBox="0 0 320 340"
           fill="none"
-          className={`h-[clamp(292px,42vh,388px)] w-[clamp(284px,75vw,372px)] overflow-visible ${
+          className={`h-[clamp(320px,46vh,430px)] w-[clamp(306px,81vw,416px)] overflow-visible ${
             prefersReducedMotion ? '' : 'kolam-breathe'
           }`}
           style={{ animationDuration: '6.5s' }}
@@ -232,48 +231,48 @@ export function RoyalRevealStage({
         </svg>
       </div>
 
-      {/* ── 4. Eyebrow Floating Above the Heart + Names Centered Cleanly Inside ── */}
-      <div className="relative z-10 flex w-full max-w-[270px] flex-col items-center px-4 text-center sm:max-w-[320px]">
+      {/* ── 4. Enlarged Eyebrow Above Heart + Bold Names Inside + Warm Invite Below ── */}
+      <div className="relative z-10 flex w-full max-w-[310px] flex-col items-center px-3 text-center sm:max-w-[380px]">
         <p
           ref={refs.eyebrowRef}
-          className="mb-14 font-sans text-[8.5px] font-medium tracking-[0.24em] text-[#7D5B34] uppercase opacity-0 sm:mb-16 sm:text-[9.5px]"
+          className="mb-12 whitespace-nowrap font-sans text-[10px] font-semibold tracking-[0.22em] text-[#7D5B34] uppercase opacity-0 sm:mb-14 sm:text-[11px]"
         >
           Together with our families
         </p>
 
-        <div className="-mt-3 flex flex-col items-center">
+        <div className="-mt-2 flex flex-col items-center">
           <span
             ref={refs.groomRef}
-            className="calligraphy-write block px-4 font-script text-[clamp(2.9rem,11.4vw,4.35rem)] leading-[0.94] text-[#4A121D] opacity-0"
+            className="calligraphy-write block px-4 font-script text-[clamp(3.35rem,12.6vw,5rem)] leading-[0.94] text-[#4A121D] opacity-0"
           >
             {couple.groomShort}
           </span>
 
           {/* Delicate self-drawing ink hairline scroll flanking "Weds" */}
           <div className="my-1 flex items-center justify-center gap-2 sm:my-1.5 sm:gap-3">
-            <svg aria-hidden="true" viewBox="0 0 48 12" fill="none" className="h-3 w-9 sm:w-12">
+            <svg aria-hidden="true" viewBox="0 0 48 12" fill="none" className="h-3 w-10 sm:w-12">
               <path
                 ref={refs.wedsRuleLeftRef}
                 d="M2 6 H36 C40 6, 42 3, 45 6"
                 stroke="#A82032"
                 strokeOpacity="0.52"
-                strokeWidth="0.9"
+                strokeWidth="0.95"
                 strokeLinecap="round"
               />
             </svg>
             <span
               ref={refs.wedsRef}
-              className="calligraphy-write block px-2 font-script text-[clamp(1.45rem,4.4vw,1.95rem)] leading-[1.15] text-[#9A7137] opacity-0"
+              className="calligraphy-write block px-2 font-script text-[clamp(1.7rem,5.2vw,2.25rem)] leading-[1.15] text-[#9A7137] opacity-0"
             >
               Weds
             </span>
-            <svg aria-hidden="true" viewBox="0 0 48 12" fill="none" className="h-3 w-9 sm:w-12">
+            <svg aria-hidden="true" viewBox="0 0 48 12" fill="none" className="h-3 w-10 sm:w-12">
               <path
                 ref={refs.wedsRuleRightRef}
                 d="M46 6 H12 C8 6, 6 3, 3 6"
                 stroke="#A82032"
                 strokeOpacity="0.52"
-                strokeWidth="0.9"
+                strokeWidth="0.95"
                 strokeLinecap="round"
               />
             </svg>
@@ -281,21 +280,21 @@ export function RoyalRevealStage({
 
           <span
             ref={refs.brideRef}
-            className="calligraphy-write block px-4 font-script text-[clamp(2.9rem,11.4vw,4.35rem)] leading-[0.95] text-[#4A121D] opacity-0"
+            className="calligraphy-write block px-4 font-script text-[clamp(3.35rem,12.6vw,5rem)] leading-[0.95] text-[#4A121D] opacity-0"
           >
             {couple.brideShort}
           </span>
         </div>
 
-        {/* Warm invitation date & heartfelt line cleanly seated beneath the red heart point */}
+        {/* Enlarged warm invitation date & heartfelt line wrapped cleanly inside the vine margins */}
         <div
           ref={refs.metaRef}
-          className="mt-16 flex max-w-[235px] flex-col items-center gap-1.5 px-2 text-center opacity-0 sm:mt-20 sm:max-w-[280px]"
+          className="mt-14 flex max-w-[238px] flex-col items-center gap-2 px-1 text-center opacity-0 sm:mt-16 sm:max-w-[300px]"
         >
-          <p className="font-sans text-[9px] font-semibold tracking-[0.23em] text-[#5B2720] uppercase sm:text-[10px]">
+          <p className="font-sans text-[10.5px] font-semibold tracking-[0.21em] text-[#5B2720] uppercase sm:text-[12px]">
             18 February 2027 · Chennai
           </p>
-          <p className="font-display text-[0.86rem] leading-[1.48] italic text-[#5F4830] sm:text-[0.96rem]">
+          <p className="font-display text-[1rem] leading-[1.44] italic text-[#5F4830] sm:text-[1.14rem]">
             We warmly invite you to share in our joy and celebrate the beginning of our forever.
           </p>
         </div>
