@@ -46,7 +46,7 @@ export default function ThankYouSection() {
     <footer
       id="thank-you"
       aria-label="Thank You"
-      className="relative flex w-full justify-center overflow-x-clip bg-[#572A2C] px-4 py-14 text-[#FBF4E4] sm:px-10 sm:py-16 md:py-20"
+      className="relative flex w-full justify-center overflow-x-clip bg-[#441F21] px-4 py-14 text-[#FBF4E4] sm:px-10 sm:py-16 md:py-20"
     >
       {/* Flat solid gold top seam separating cleanly from ivory Family Contacts */}
       <div
@@ -76,7 +76,7 @@ export default function ThankYouSection() {
 
       <FooterGoldCorners />
 
-      {/* Flat raw lotus-diamond brocade weave across the outer solid envelope-burgundy #572A2C background */}
+      {/* Flat raw lotus-diamond brocade weave across the outer solid deepened velvet-burgundy #441F21 background */}
       <svg
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-[1] h-full w-full opacity-[0.1]"
@@ -96,8 +96,8 @@ export default function ThankYouSection() {
         <rect width="100%" height="100%" fill="url(#thankyou-outer-brocade)" />
       </svg>
 
-      {/* Envelope-matched matte cotton burgundy (#542828 / #572A2C) card with all-over engraved lotus filigree background inside — zero glow, zero shadow */}
-      <div className="relative z-10 mx-auto flex w-full max-w-[780px] flex-col items-center justify-center overflow-hidden rounded-xl border border-[#E9BE79]/65 bg-[#542828] px-7 py-16 text-center sm:aspect-[16/9] sm:px-16 sm:py-12">
+      {/* Deepened envelope-burgundy (#421E20 / #441F21) matte cotton card with all-over engraved lotus filigree background inside — zero glow, zero shadow */}
+      <div className="relative z-10 mx-auto flex w-full max-w-[780px] flex-col items-center justify-center overflow-hidden rounded-xl border border-[#E9BE79]/65 bg-[#421E20] px-7 py-16 text-center sm:aspect-[16/9] sm:px-16 sm:py-12">
         {/* Flat matte envelope-matched jasmine vine & interior lotus filigree engraving */}
         <picture
           aria-hidden="true"
