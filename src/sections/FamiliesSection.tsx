@@ -84,7 +84,7 @@ export default function FamiliesSection() {
     <section
       id="families"
       aria-labelledby="families-heading"
-      className="relative flex w-full justify-center overflow-x-clip bg-[#502325] px-5 py-16 text-[#FBF4E4] sm:px-10 sm:py-20 md:py-24"
+      className="relative flex w-full justify-center overflow-x-clip bg-[#3D181A] px-5 py-16 text-[#FBF4E4] sm:px-10 sm:py-20 md:py-24"
     >
       {/* Fine royal champagne-gold outer hairline borders */}
       <div

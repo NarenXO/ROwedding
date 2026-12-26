@@ -10,7 +10,6 @@ const EVENT_ART = {
     height: 398,
     alt: 'Hand-tinted South Indian engagement thaambulam brass plate with rings, betel leaves, coconut, and blush lotus flowers',
     chapter: 'Chapter I · The Promise',
-    timeBadge: 'Chennai',
   },
   marriage: {
     avif: '/images/art/journey-sketch-marriage.avif',
@@ -19,27 +18,18 @@ const EVENT_ART = {
     height: 710,
     alt: 'Hand-tinted sacred South Indian wedding mandapam with Ganesha arch, Agni homam fire, peacock lamps, and garlands',
     chapter: 'Chapter II · The Sacred Union',
-    timeBadge: 'Muhurtham',
   },
   reception: {
     avif: '/images/art/journey-sketch-reception.avif',
     webp: '/images/art/journey-sketch-reception.webp',
     width: 760,
     height: 571,
-    alt: 'Hand-tinted grand South Indian evening reception pavilion with crystal chandelier, temple pillars, lanterns, and garlands',
+    alt: 'Hand-tinted royal South Indian evening reception pavilion with golden chandelier, temple pillars, lit lanterns, and velvet chairs',
     chapter: 'Chapter III · The Grand Celebration',
-    timeBadge: 'Evening Gala',
   },
 } as const;
 
-/**
- * Clamp helper keeping scroll progress strictly deterministic between 0 and 1.
- */
 const clamp01 = (v: number): number => (v < 0 ? 0 : v > 1 ? 1 : v);
-
-/**
- * Smooth cubic ease-out for silky rose petal unfurling without overshoot or jitter.
- */
 const easeOutCubic = (t: number): number => 1 - (1 - t) ** 3;
 
 /**
@@ -114,170 +104,66 @@ function JourneyKalasamBorders() {
 }
 
 /**
- * Medium-sized layered garden rose bloom checkpoint.
- * Driven deterministically by continuous scroll bloom value [0..1] — 100% reversible scrolling up/down!
+ * Realistic deep velvet-RED blooming garden rose checkpoint.
+ * NO outer circle, NO leaves — pure red rosebud morphing smoothly into a full open red rose as you scroll!
+ * 100% bi-directionally reversible scrolling up and down.
  */
-function RoseBloomNode({ bloom, index }: { bloom: number; index: number }) {
+function RealRedRoseBloom({ bloom }: { bloom: number }) {
   const b = easeOutCubic(clamp01(bloom));
-  const outerScale = 0.42 + b * 0.62;
-  const outerRot = -24 + b * 24;
-  const midScale = 0.36 + b * 0.64;
-  const midRot = 28 - b * 28;
-  const coreScale = 0.48 + b * 0.56;
-  const leafSpread = 0.25 + b * 0.78;
-  const glowOpacity = Math.max(0, (b - 0.2) * 0.55);
+  // Smooth continuous morph: tight deep crimson bud -> lush fully opened red rose
+  const budOpacity = clamp01(1 - b * 1.45);
+  const budScale = 0.56 + b * 0.24;
+  const budRotate = -18 + b * 22;
 
-  const outerAngles = [0, 72, 144, 216, 288];
-  const midAngles = [36, 108, 180, 252, 324];
+  const bloomOpacity = clamp01((b - 0.14) / 0.65);
+  const bloomScale = 0.58 + b * 0.46;
+  const bloomRotate = -34 + b * 34;
 
   return (
     <div
-      className="relative flex h-[62px] w-[62px] items-center justify-center sm:h-[68px] sm:w-[68px]"
+      className="relative flex h-[56px] w-[56px] items-center justify-center sm:h-[66px] sm:w-[66px]"
       aria-hidden="true"
     >
-      {/* Warm golden-rose radial aura intensifying smoothly at full bloom */}
-      <span
-        className="pointer-events-none absolute -inset-2 rounded-full"
+      {/* Tight deep-crimson velvet rosebud */}
+      <picture
+        className="pointer-events-none absolute inset-0 flex items-center justify-center"
         style={{
-          opacity: glowOpacity,
-          background:
-            'radial-gradient(circle, rgba(232,166,170,0.52) 0%, rgba(252,212,151,0.28) 46%, transparent 74%)',
+          opacity: budOpacity,
+          transform: `scale(${budScale}) rotate(${budRotate}deg)`,
         }}
-      />
-
-      {/* Parchment backing ring keeping rose silhouette crisp above the botanical stem */}
-      <span className="pointer-events-none absolute inset-1.5 rounded-full bg-[#F6ECD8]/92 shadow-[0_3px_12px_rgba(80,35,37,0.14)] ring-1 ring-[#9E7432]/35" />
-
-      <svg
-        viewBox="0 0 80 80"
-        className="relative h-[58px] w-[58px] sm:h-[64px] sm:w-[64px]"
-        fill="none"
       >
-        <defs>
-          <radialGradient id={`roseOuter-${index}`} cx="50%" cy="35%" r="65%">
-            <stop offset="0%" stopColor="#F5CDD1" />
-            <stop offset="68%" stopColor="#D7808A" />
-            <stop offset="100%" stopColor="#A64250" />
-          </radialGradient>
-          <radialGradient id={`roseMid-${index}`} cx="50%" cy="40%" r="62%">
-            <stop offset="0%" stopColor="#D97380" />
-            <stop offset="65%" stopColor="#9C2E3F" />
-            <stop offset="100%" stopColor="#611824" />
-          </radialGradient>
-        </defs>
+        <source type="image/avif" srcSet="/images/art/rose-bud-red.avif" />
+        <img
+          src="/images/art/rose-bud-red.webp"
+          alt=""
+          width={220}
+          height={221}
+          decoding="async"
+          className="h-full w-full object-contain drop-shadow-[0_3px_8px_rgba(92,16,24,0.28)]"
+        />
+      </picture>
 
-        {/* Sage-emerald calyx leaves unfurling gently from beneath the rose */}
-        <g
-          style={{
-            transformOrigin: '40px 40px',
-            transform: `scale(${leafSpread})`,
-            opacity: 0.35 + b * 0.65,
-          }}
-        >
-          <path
-            d="M40 42 C24 44, 14 54, 12 64 C24 62, 34 54, 40 44 Z"
-            fill="#6D8A6B"
-            stroke="#465D45"
-            strokeWidth="0.8"
-          />
-          <path
-            d="M40 42 C56 44, 66 54, 68 64 C56 62, 46 54, 40 44 Z"
-            fill="#7B9878"
-            stroke="#465D45"
-            strokeWidth="0.8"
-          />
-          <path
-            d="M40 38 C28 24, 24 14, 26 6 C34 14, 38 26, 40 36 Z"
-            fill="#739070"
-            stroke="#465D45"
-            strokeWidth="0.7"
-            opacity="0.8"
-          />
-        </g>
-
-        {/* Outer blush-rose petal whorl blooming outward */}
-        <g
-          style={{
-            transformOrigin: '40px 40px',
-            transform: `rotate(${outerRot}deg) scale(${outerScale})`,
-          }}
-        >
-          {outerAngles.map((deg) => (
-            <path
-              key={deg}
-              d="M40 40 C27 32, 23 18, 40 12 C57 18, 53 32, 40 40 Z"
-              transform={`rotate(${deg} 40 40)`}
-              fill={`url(#roseOuter-${index})`}
-              stroke="#7A2A35"
-              strokeWidth="0.65"
-            />
-          ))}
-        </g>
-
-        {/* Middle dusty-crimson petal whorl counter-rotating open */}
-        <g
-          style={{
-            transformOrigin: '40px 40px',
-            transform: `rotate(${midRot}deg) scale(${midScale})`,
-          }}
-        >
-          {midAngles.map((deg) => (
-            <path
-              key={deg}
-              d="M40 40 C30 33, 28 23, 40 19 C52 23, 50 33, 40 40 Z"
-              transform={`rotate(${deg} 40 40)`}
-              fill={`url(#roseMid-${index})`}
-              stroke="#521520"
-              strokeWidth="0.6"
-            />
-          ))}
-        </g>
-
-        {/* Deep burgundy spiral rose heart + glowing antique-gold stamen flecks */}
-        <g
-          style={{
-            transformOrigin: '40px 40px',
-            transform: `scale(${coreScale})`,
-          }}
-        >
-          <circle cx="40" cy="40" r="8.5" fill="#5B1622" />
-          <path
-            d="M40 34 C44.5 34, 46 39.5, 42.5 43 C38.5 46, 33.5 42.5, 34.5 38 C35.5 34.5, 39 34, 40 36"
-            stroke="#E7B7BC"
-            strokeWidth="1.05"
-            strokeLinecap="round"
-            fill="none"
-            opacity="0.82"
-          />
-          <circle cx="40" cy="40" r="2.2" fill="#FCD497" />
-          <circle cx="37.2" cy="38.2" r="0.9" fill="#FFF1CF" opacity={0.5 + b * 0.5} />
-          <circle cx="42.8" cy="38.8" r="0.9" fill="#FFF1CF" opacity={0.5 + b * 0.5} />
-          <circle cx="40.3" cy="43.1" r="0.9" fill="#FFF1CF" opacity={0.5 + b * 0.5} />
-        </g>
-      </svg>
+      {/* Lush fully bloomed velvet ruby-red garden rose */}
+      <picture
+        className="pointer-events-none absolute inset-0 flex items-center justify-center"
+        style={{
+          opacity: bloomOpacity,
+          transform: `scale(${bloomScale}) rotate(${bloomRotate}deg)`,
+        }}
+      >
+        <source type="image/avif" srcSet="/images/art/rose-bloom-red.avif" />
+        <img
+          src="/images/art/rose-bloom-red.webp"
+          alt=""
+          width={220}
+          height={213}
+          decoding="async"
+          className="h-full w-full object-contain drop-shadow-[0_5px_12px_rgba(92,16,24,0.34)]"
+        />
+      </picture>
     </div>
   );
 }
-
-/**
- * Scroll-linked leaf sprigs unfurling cleanly along the desktop S-curve rose vine.
- */
-const VINE_LEAVES = [
-  { t: 0.14, x: 76, y: 126, rot: 42, flip: 1 },
-  { t: 0.24, x: 86, y: 216, rot: 14, flip: -1 },
-  { t: 0.36, x: 72, y: 324, rot: 56, flip: 1 },
-  { t: 0.58, x: 44, y: 522, rot: -48, flip: -1 },
-  { t: 0.72, x: 34, y: 648, rot: -16, flip: 1 },
-  { t: 0.86, x: 48, y: 774, rot: -52, flip: -1 },
-] as const;
-
-const MOBILE_LEAVES = [
-  { t: 0.16, y: '16%', side: 1 },
-  { t: 0.34, y: '34%', side: -1 },
-  { t: 0.54, y: '54%', side: 1 },
-  { t: 0.74, y: '74%', side: -1 },
-  { t: 0.90, y: '90%', side: 1 },
-] as const;
 
 export default function EventsSection() {
   const { journey } = SITE_CONTENT;
@@ -290,7 +176,7 @@ export default function EventsSection() {
     activeIndex: number;
   }>(() => ({
     progress: prefersReducedMotion ? 1 : 0.1,
-    blooms: prefersReducedMotion ? [1, 1, 1] : [0.85, 0, 0],
+    blooms: prefersReducedMotion ? [1, 1, 1] : [0.9, 0, 0],
     activeIndex: 0,
   }));
 
@@ -316,9 +202,7 @@ export default function EventsSection() {
         if (!node) return idx === 0 ? 1 : 0;
         const nr = node.getBoundingClientRect();
         const centerY = nr.top + nr.height / 2;
-        // Smooth bloom window: starts opening at 88% viewport height, fully open by 54%
-        const raw = clamp01((vh * 0.88 - centerY) / Math.max(1, vh * 0.34));
-        return raw;
+        return clamp01((vh * 0.88 - centerY) / Math.max(1, vh * 0.34));
       });
 
       let active = 0;
@@ -345,9 +229,7 @@ export default function EventsSection() {
       if (!rafId) rafId = window.requestAnimationFrame(update);
     };
 
-    // Initial deterministic measure
     update();
-
     window.addEventListener('scroll', onScrollOrResize, { passive: true });
     window.addEventListener('resize', onScrollOrResize, { passive: true });
 
@@ -446,9 +328,9 @@ export default function EventsSection() {
           </div>
         </div>
 
-        {/* ── Deterministic Scroll-Driven Rose Vine Timeline (ZERO glitches, 100% reversible!) ── */}
+        {/* ── Deterministic Scroll-Driven Stem & Real Red Rose Bloom Timeline (ZERO leaves, ZERO circles, ZERO glitches!) ── */}
         <div ref={timelineRef} className="relative mt-10 sm:mt-14">
-          {/* Desktop: Winding hand-crafted golden & burgundy rose-vine SVG spline hitting all 3 rose nodes dead-center */}
+          {/* Desktop: Clean sweeping crimson-and-gold S-curve thread hitting all 3 red roses dead-center */}
           <svg
             aria-hidden="true"
             viewBox="0 0 120 900"
@@ -457,89 +339,40 @@ export default function EventsSection() {
             fill="none"
           >
             <defs>
-              <linearGradient id="roseVineGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#6D8A6B" />
-                <stop offset="48%" stopColor="#8F4C54" />
+              <linearGradient id="roseThreadGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#9E7432" />
+                <stop offset="48%" stopColor="#9C1C28" />
                 <stop offset="100%" stopColor="#9E7432" />
               </linearGradient>
             </defs>
 
-            {/* Delicate dashed antique-gold guide stem */}
             <path
               d="M60 0 C106 105, 106 345, 60 450 C14 555, 14 795, 60 900"
               stroke="rgba(158,116,50,0.34)"
-              strokeWidth="2"
+              strokeWidth="1.8"
               strokeDasharray="5 7"
             />
-
-            {/* Continuously scroll-drawn rose vine stem (exact deterministic pathLength) */}
             <path
               d="M60 0 C106 105, 106 345, 60 450 C14 555, 14 795, 60 900"
-              stroke="url(#roseVineGrad)"
-              strokeWidth="3.2"
+              stroke="url(#roseThreadGrad)"
+              strokeWidth="2.8"
               strokeLinecap="round"
               pathLength={1}
               strokeDasharray={1}
               strokeDashoffset={1 - progress}
             />
-
-            {/* Sage-emerald & antique-gold leaves unfurling progressively along the stem */}
-            {VINE_LEAVES.map((leaf, idx) => {
-              const show = clamp01((progress - leaf.t + 0.08) / 0.14);
-              const s = easeOutCubic(show);
-              return (
-                <g
-                  key={idx}
-                  transform={`translate(${leaf.x} ${leaf.y}) rotate(${leaf.rot}) scale(${leaf.flip * s} ${s})`}
-                  opacity={s * 0.9}
-                >
-                  <path
-                    d="M0 0 C8 -10, 18 -10, 24 -2 C18 6, 8 8, 0 0 Z"
-                    fill="#739070"
-                    stroke="#465D45"
-                    strokeWidth="0.9"
-                  />
-                  <path d="M0 0 L19 -2" stroke="#DCE3CF" strokeWidth="0.7" />
-                </g>
-              );
-            })}
           </svg>
 
-          {/* Mobile: Ornamental left-rail botanical stem with unfurling sage leaves */}
+          {/* Mobile: Clean slender left-rail crimson-and-gold thread (zero leaves!) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-10 bottom-12 left-[31px] w-px border-l border-dashed border-[#9E7432]/45 md:hidden"
+            className="pointer-events-none absolute top-9 bottom-12 left-[28px] w-px border-l border-dashed border-[#9E7432]/45 md:hidden"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-10 bottom-12 left-[30px] w-[3px] origin-top rounded-full bg-gradient-to-b from-[#6D8A6B] via-[#8F4C54] to-[#9E7432] md:hidden"
+            className="pointer-events-none absolute top-9 bottom-12 left-[27px] w-[2.5px] origin-top rounded-full bg-gradient-to-b from-[#9E7432] via-[#9C1C28] to-[#9E7432] md:hidden"
             style={{ transform: `scaleY(${progress})` }}
-          >
-            {MOBILE_LEAVES.map((leaf, idx) => {
-              const show = easeOutCubic(clamp01((progress - leaf.t + 0.08) / 0.14));
-              return (
-                <svg
-                  key={idx}
-                  viewBox="0 0 20 14"
-                  className="pointer-events-none absolute h-3.5 w-5"
-                  style={{
-                    top: leaf.y,
-                    left: leaf.side > 0 ? '2px' : '-19px',
-                    opacity: show * 0.92,
-                    transform: `scaleX(${leaf.side * show}) scaleY(${show})`,
-                    transformOrigin: leaf.side > 0 ? 'left center' : 'right center',
-                  }}
-                >
-                  <path
-                    d="M0 7 C6 1, 14 1, 19 7 C14 13, 6 13, 0 7 Z"
-                    fill="#739070"
-                    stroke="#465D45"
-                    strokeWidth="0.8"
-                  />
-                </svg>
-              );
-            })}
-          </div>
+          />
 
           <div className="relative space-y-12 sm:space-y-16 md:space-y-20">
             {journey.events.map((event, index) => {
@@ -553,36 +386,27 @@ export default function EventsSection() {
                   key={event.id}
                   aria-labelledby={`journey-event-${event.id}`}
                   aria-current={isActive ? 'step' : undefined}
-                  className="relative grid grid-cols-[62px_minmax(0,1fr)] items-start gap-2.5 sm:grid-cols-[68px_minmax(0,1fr)] sm:gap-5 md:grid-cols-[minmax(0,1fr)_96px_minmax(0,1fr)] md:items-center md:gap-4"
+                  className="relative grid grid-cols-[56px_minmax(0,1fr)] items-start gap-2.5 sm:grid-cols-[66px_minmax(0,1fr)] sm:gap-5 md:grid-cols-[minmax(0,1fr)_96px_minmax(0,1fr)] md:items-center md:gap-4"
                 >
-                  {/* Medium-Sized Layered Garden Rose Bloom Checkpoint Node */}
+                  {/* Realistic Deep Velvet-Red Rose Bloom Checkpoint (NO circle, NO leaves!) */}
                   <div
                     ref={(el) => {
                       nodeRefs.current[index] = el;
                     }}
                     className="relative z-20 col-start-1 row-start-1 flex justify-center pt-3 md:col-start-2 md:pt-0"
                   >
-                    <RoseBloomNode bloom={bloom} index={index} />
+                    <RealRedRoseBloom bloom={bloom} />
                   </div>
 
-                  {/* Hand-Tinted Vintage Watercolor Event Illustration (seamless multiply blend, zero stuck opacity!) */}
+                  {/* True-Alpha Watercolor Event Illustration (ZERO white background patches anywhere!) */}
                   <div
                     className={`col-start-2 row-start-1 flex flex-col items-center px-1 md:row-start-1 md:px-4 ${
                       isEven ? 'md:col-start-1' : 'md:col-start-3'
                     }`}
                   >
                     <div className="relative flex w-full max-w-[330px] items-center justify-center sm:max-w-[395px]">
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-3 rounded-full transition-opacity duration-500"
-                        style={{
-                          opacity: bloom * 0.72,
-                          background:
-                            'radial-gradient(ellipse 68% 60% at 50% 52%, rgba(252,212,151,0.42) 0%, rgba(215,128,138,0.14) 48%, transparent 78%)',
-                        }}
-                      />
                       <picture
-                        className="relative block w-full mix-blend-multiply transition-transform duration-500"
+                        className="relative block w-full transition-transform duration-500"
                         style={{
                           transform: `scale(${0.97 + easeOutCubic(bloom) * 0.05})`,
                         }}
@@ -601,7 +425,7 @@ export default function EventsSection() {
                     </div>
                   </div>
 
-                  {/* Open Editorial Event Typography (ALWAYS crisp, visible & readable!) */}
+                  {/* Open Editorial Event Typography (clean date, NO Muhurtham / Evening Gala badges!) */}
                   <div
                     className={`col-start-2 row-start-2 flex flex-col px-1.5 pt-2 text-left md:row-start-1 md:px-6 md:pt-0 ${
                       isEven
@@ -629,24 +453,10 @@ export default function EventsSection() {
                       {event.title}
                     </h3>
 
-                    <div
-                      className={`mt-3 flex flex-wrap items-center gap-2 ${
-                        isEven ? '' : 'md:justify-end'
-                      }`}
-                    >
-                      <span className="font-sans text-[0.94rem] font-semibold tracking-[0.12em] text-[#502325] uppercase sm:text-[1.02rem]">
-                        {event.date}
-                      </span>
-                      <span
-                        aria-hidden="true"
-                        className="inline-block h-1 w-1 rounded-full bg-[#9E7432]"
-                      />
-                      <span className="font-sans text-[10px] font-medium tracking-[0.2em] text-[#8B6225] uppercase">
-                        {art.timeBadge}
-                      </span>
-                    </div>
+                    <p className="mt-3 font-sans text-[0.94rem] font-semibold tracking-[0.12em] text-[#502325] uppercase sm:text-[1.02rem]">
+                      {event.date}
+                    </p>
 
-                    {/* Explicit dual timings for Chapter I (Engagement 4:00 PM & Reception 6:30 PM) OR single time */}
                     {'timings' in event && event.timings ? (
                       <div
                         className={`mt-2.5 flex flex-col gap-1.5 ${
@@ -695,7 +505,7 @@ export default function EventsSection() {
                         className="h-px bg-[#502325]/55 transition-all duration-300"
                         style={{ width: `${38 + easeOutCubic(bloom) * 44}px` }}
                       />
-                      <span className="text-[11px] text-[#9C2E3F]">✿</span>
+                      <span className="text-[11px] text-[#9C1C28]">✿</span>
                     </div>
                   </div>
                 </article>
