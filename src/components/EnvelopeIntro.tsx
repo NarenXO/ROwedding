@@ -5,8 +5,8 @@ import type { RoyalRevealStageRefs } from '@/components/RoyalRevealStage';
 import { useAnimationContext, useSmoothScroll } from '@/providers';
 
 const SESSION_KEY = 'ro-wedding-envelope-opened';
-// Balanced sweet spot between too-short (1.8s) and too-long (5.0s) after calligraphy finishes
-const REVEAL_HOLD_MS = 3800;
+// Comfortable hold after the calm usual-paced writing & warm invitation complete
+const REVEAL_HOLD_MS = 3200;
 
 const PRELOAD_URLS = [
   '/images/gatefold/petal-left.webp',
@@ -14,8 +14,9 @@ const PRELOAD_URLS = [
   '/images/gatefold/babys-breath-left.webp',
   '/images/gatefold/babys-breath-right.webp',
   '/images/gatefold/wax-seal-ro.webp',
-  '/images/art/leaves.webp',
-  '/images/art/lamp-kolam.webp',
+  '/images/reveal/mandapam-arch.webp',
+  '/images/reveal/lotus-lamp.webp',
+  '/images/reveal/jasmine-sprig.webp',
 ] as const;
 
 const hasOpenedInSession = (): boolean => {
@@ -98,9 +99,9 @@ function TopEyeletLaceTrim() {
  * - Warm ivory (#FBF4E4 -> #F3E8D1) visible inside BOTH top lace V-arch AND bottom curved triangle
  * - Exact #572A2C woven cotton paper texture with bespoke NON-REPEATING organic gold-foil botanical vines
  * - Smoothly dissolving sculpted ivory RO wax seal stamp (no bow tie, no rope)
- * - "TAP THE SEAL TO OPEN" anchored at the very bottom ivory triangle — tap ANYWHERE to open
- * - Real-world 3D hinged doors swing outward directly onto the brand-new richly animated <RoyalRevealStage />
- * - Balanced 3.8s hold after calligraphy finishes (or tap to skip ahead), then smooth fade into live HeroSection
+ * - 2-line "TAP THE SEAL / TO OPEN" centered cleanly inside the bottom ivory triangle; hides completely on open
+ * - Real-world 3D hinged doors swing outward directly onto our bespoke hand-inked <RoyalRevealStage />
+ * - Calm, usual-paced fountain-pen calligraphy writing ("Rahul / Weds / Oviya") + warm invite
  */
 export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
   const { prefersReducedMotion } = useAnimationContext();
@@ -119,47 +120,45 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
   const sealWrapRef = useRef<HTMLDivElement | null>(null);
   const sealBtnRef = useRef<HTMLButtonElement | null>(null);
   const sealGlowRef = useRef<HTMLSpanElement | null>(null);
-  const hintRef = useRef<HTMLParagraphElement | null>(null);
 
-  // Refs for the brand-new richly animated RoyalRevealStage
-  const sunburstRef = useRef<SVGSVGElement | null>(null);
-  const lotusRingRef = useRef<SVGSVGElement | null>(null);
-  const innerHaloRef = useRef<SVGSVGElement | null>(null);
-  const archFrameRef = useRef<SVGPathElement | null>(null);
-  const archInnerRef = useRef<SVGPathElement | null>(null);
-  const sunSweepRef = useRef<HTMLDivElement | null>(null);
-  const cornerRefs = useRef<(SVGSVGElement | null)[]>([]);
-  const eyebrowRef = useRef<HTMLDivElement | null>(null);
+  // Refs for the bespoke fine-art RoyalRevealStage
+  const outerFrameRef = useRef<SVGRectElement | null>(null);
+  const innerFrameRef = useRef<SVGRectElement | null>(null);
+  const topSketchRef = useRef<HTMLDivElement | null>(null);
+  const sideSketchRef = useRef<HTMLDivElement | null>(null);
+  const bottomSketchRef = useRef<HTMLDivElement | null>(null);
+  const paperLightRef = useRef<HTMLDivElement | null>(null);
+  const eyebrowRef = useRef<HTMLParagraphElement | null>(null);
   const groomRef = useRef<HTMLSpanElement | null>(null);
-  const wedsWrapRef = useRef<HTMLDivElement | null>(null);
+  const wedsRuleLeftRef = useRef<SVGPathElement | null>(null);
+  const wedsRuleRightRef = useRef<SVGPathElement | null>(null);
   const wedsRef = useRef<HTMLSpanElement | null>(null);
   const brideRef = useRef<HTMLSpanElement | null>(null);
-  const footerMetaRef = useRef<HTMLDivElement | null>(null);
-  const bottomCrestRef = useRef<HTMLDivElement | null>(null);
+  const flourishRef = useRef<SVGPathElement | null>(null);
+  const metaRef = useRef<HTMLDivElement | null>(null);
 
   const stageRefs = useMemo<RoyalRevealStageRefs>(
     () => ({
-      sunburstRef,
-      lotusRingRef,
-      innerHaloRef,
-      archFrameRef,
-      archInnerRef,
-      sunSweepRef,
-      cornerRefs,
+      outerFrameRef,
+      innerFrameRef,
+      topSketchRef,
+      sideSketchRef,
+      bottomSketchRef,
+      paperLightRef,
       eyebrowRef,
       groomRef,
-      wedsWrapRef,
+      wedsRuleLeftRef,
+      wedsRuleRightRef,
       wedsRef,
       brideRef,
-      footerMetaRef,
-      bottomCrestRef,
+      flourishRef,
+      metaRef,
     }),
     [],
   );
 
   const openTlRef = useRef<gsap.core.Timeline | null>(null);
   const exitTlRef = useRef<gsap.core.Timeline | null>(null);
-  const ambientTweensRef = useRef<gsap.core.Tween[]>([]);
   const holdTimerRef = useRef<number | null>(null);
   const stageRef = useRef<IntroStage>('closed');
 
@@ -172,11 +171,6 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
       window.clearTimeout(holdTimerRef.current);
       holdTimerRef.current = null;
     }
-  }, []);
-
-  const killAmbientTweens = useCallback(() => {
-    ambientTweensRef.current.forEach((tw) => tw.kill());
-    ambientTweensRef.current = [];
   }, []);
 
   useEffect(() => {
@@ -204,21 +198,19 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
     return () => {
       openTlRef.current?.kill();
       exitTlRef.current?.kill();
-      killAmbientTweens();
       clearTimers();
     };
-  }, [clearTimers, killAmbientTweens]);
+  }, [clearTimers]);
 
   const finishAll = useCallback(() => {
     clearTimers();
-    killAmbientTweens();
     markOpenedInSession();
     emitHeroReveal();
     start();
     setIsVisible(false);
     setStage('closed');
     onComplete?.();
-  }, [clearTimers, killAmbientTweens, onComplete, start]);
+  }, [clearTimers, onComplete, start]);
 
   const transitionToHeroPage = useCallback(() => {
     if (stageRef.current === 'exiting' || !isVisible) return;
@@ -237,7 +229,7 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
     });
     exitTlRef.current = tl;
 
-    tl.to(overlayRef.current, { opacity: 0, duration: 0.8, ease: 'power2.inOut' }, 0);
+    tl.to(overlayRef.current, { opacity: 0, duration: 0.9, ease: 'power2.inOut' }, 0);
   }, [clearTimers, finishAll, isVisible, prefersReducedMotion]);
 
   const handleOpen = useCallback(() => {
@@ -266,45 +258,23 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
       return;
     }
 
-    // Prepare self-drawing gold-foil arch path lengths
-    if (archFrameRef.current) {
-      const len = archFrameRef.current.getTotalLength();
-      gsap.set(archFrameRef.current, { strokeDasharray: len, strokeDashoffset: len });
-    }
-    if (archInnerRef.current) {
-      const len = archInnerRef.current.getTotalLength();
-      gsap.set(archInnerRef.current, { strokeDasharray: len, strokeDashoffset: len });
-    }
-
-    // Start continuous counter-rotating sunburst & sacred lotus mandala right away
-    ambientTweensRef.current = [];
-    if (sunburstRef.current) {
-      ambientTweensRef.current.push(
-        gsap.to(sunburstRef.current, {
-          rotation: 360,
-          duration: 54,
-          repeat: -1,
-          ease: 'none',
-          transformOrigin: '50% 50%',
-        }),
-      );
-    }
-    if (lotusRingRef.current) {
-      ambientTweensRef.current.push(
-        gsap.to(lotusRingRef.current, {
-          rotation: -360,
-          duration: 40,
-          repeat: -1,
-          ease: 'none',
-          transformOrigin: '50% 50%',
-        }),
-      );
-    }
+    // Prepare stroke-draw SVG paths for smooth hand-inked drawing animation
+    const strokeEls: (SVGGeometryElement | null)[] = [
+      outerFrameRef.current,
+      innerFrameRef.current,
+      wedsRuleLeftRef.current,
+      wedsRuleRightRef.current,
+      flourishRef.current,
+    ];
+    strokeEls.forEach((el) => {
+      if (!el) return;
+      const len = el.getTotalLength();
+      gsap.set(el, { strokeDasharray: len, strokeDashoffset: len });
+    });
 
     const tl = gsap.timeline({
       onComplete: () => {
         setStage('sheet');
-        // Balanced 3.8s hold after writing completes so every living animation shines
         holdTimerRef.current = window.setTimeout(() => {
           transitionToHeroPage();
         }, REVEAL_HOLD_MS);
@@ -312,138 +282,157 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
     });
     openTlRef.current = tl;
 
-    // ── Beat 1 (0.00–0.68s): Hint fades; sculpted ivory RO wax seal smoothly dissolves away ──
-    if (hintRef.current) {
-      tl.to(hintRef.current, { opacity: 0, y: 8, duration: 0.24, ease: 'power2.out' }, 0);
-    }
+    // ── Beat 1 (0.00–0.65s): Wax seal smoothly dissolves away (hint unmounts cleanly on stage change) ──
     if (sealGlowRef.current) {
       tl.fromTo(
         sealGlowRef.current,
-        { opacity: 0, scale: 0.76 },
-        { opacity: 0.72, scale: 1.32, duration: 0.28, ease: 'power2.out' },
+        { opacity: 0, scale: 0.78 },
+        { opacity: 0.65, scale: 1.28, duration: 0.26, ease: 'power2.out' },
         0.02,
-      ).to(sealGlowRef.current, { opacity: 0, scale: 1.56, duration: 0.36, ease: 'power2.in' }, 0.3);
+      ).to(sealGlowRef.current, { opacity: 0, scale: 1.5, duration: 0.34, ease: 'power2.in' }, 0.28);
     }
     gsap.set(sealBtn, { pointerEvents: 'none' });
-    tl.to(sealBtn, { scale: 0.94, duration: 0.12, ease: 'power2.out' }, 0).to(
+    tl.to(sealBtn, { scale: 0.95, duration: 0.12, ease: 'power2.out' }, 0).to(
       sealBtn,
-      { opacity: 0, scale: 1.05, y: -10, duration: 0.56, ease: 'power2.inOut' },
+      { opacity: 0, scale: 1.04, y: -8, duration: 0.52, ease: 'power2.inOut' },
       0.12,
     );
     if (sealWrapRef.current) {
-      tl.to(sealWrapRef.current, { opacity: 0, duration: 0.18, ease: 'power1.out' }, 0.52);
+      tl.set(sealWrapRef.current, { visibility: 'hidden' }, 0.65);
     }
 
-    // ── Beat 2 (0.40–2.05s): Real-world 3D hinged petal doors swing outward onto RoyalRevealStage ──
+    // ── Beat 2 (0.35–1.95s): Real-world 3D hinged petal doors swing outward ──
     if (laceWrapRef.current) {
-      tl.to(laceWrapRef.current, { opacity: 0, y: -14, duration: 0.5, ease: 'power2.out' }, 0.38);
+      tl.to(laceWrapRef.current, { opacity: 0, y: -12, duration: 0.45, ease: 'power2.out' }, 0.34);
     }
     if (revealSheetRef.current) {
       tl.fromTo(
         revealSheetRef.current,
-        { opacity: 0, scale: 0.97 },
-        { opacity: 1, scale: 1, duration: 1.0, ease: 'power2.out' },
-        0.4,
+        { opacity: 0 },
+        { opacity: 1, duration: 0.8, ease: 'power2.out' },
+        0.35,
       );
     }
-    tl.to(
-      leftDoor,
-      {
-        rotateY: -112,
-        duration: 1.65,
-        ease: 'power2.inOut',
-      },
-      0.4,
-    ).to(
+    tl.to(leftDoor, { rotateY: -112, duration: 1.6, ease: 'power2.inOut' }, 0.35).to(
       rightDoor,
-      {
-        rotateY: 112,
-        duration: 1.65,
-        ease: 'power2.inOut',
-      },
-      0.4,
+      { rotateY: 112, duration: 1.6, ease: 'power2.inOut' },
+      0.35,
     );
     if (leftShadeRef.current) {
-      tl.to(leftShadeRef.current, { opacity: 0.54, duration: 1.35, ease: 'power2.in' }, 0.44);
+      tl.to(leftShadeRef.current, { opacity: 0.52, duration: 1.3, ease: 'power2.in' }, 0.4);
     }
     if (rightShadeRef.current) {
-      tl.to(rightShadeRef.current, { opacity: 0.54, duration: 1.35, ease: 'power2.in' }, 0.44);
+      tl.to(rightShadeRef.current, { opacity: 0.52, duration: 1.3, ease: 'power2.in' }, 0.4);
     }
 
-    // ── Beat 3 (0.58–2.10s): Gold-foil scalloped arches draw themselves & 4 corner medallions bloom ──
-    if (archFrameRef.current) {
-      tl.to(archFrameRef.current, { strokeDashoffset: 0, duration: 1.45, ease: 'power2.inOut' }, 0.58);
+    // ── Beat 3 (0.55–2.80s): Fine-line stationery borders draw & top mandapam sketch unfurls ──
+    if (outerFrameRef.current) {
+      tl.to(outerFrameRef.current, { strokeDashoffset: 0, duration: 1.75, ease: 'power1.inOut' }, 0.55);
     }
-    if (archInnerRef.current) {
-      tl.to(archInnerRef.current, { strokeDashoffset: 0, duration: 1.35, ease: 'power2.inOut' }, 0.72);
+    if (innerFrameRef.current) {
+      tl.to(innerFrameRef.current, { strokeDashoffset: 0, duration: 1.65, ease: 'power1.inOut' }, 0.72);
     }
-    const validCorners = cornerRefs.current.filter((el): el is SVGSVGElement => el !== null);
-    if (validCorners.length > 0) {
+    if (topSketchRef.current) {
       tl.fromTo(
-        validCorners,
-        { opacity: 0, scale: 0.65 },
-        { opacity: 1, scale: 1, duration: 0.75, stagger: 0.08, ease: 'back.out(1.4)' },
-        0.95,
+        topSketchRef.current,
+        { opacity: 0, y: 8, clipPath: 'inset(0% 50% 0% 50%)' },
+        { opacity: 1, y: 0, clipPath: 'inset(0% 0% 0% 0%)', duration: 1.85, ease: 'power2.out' },
+        0.78,
       );
     }
 
-    // Warm sunlit golden shimmer ray sweeping diagonally across the ivory silk card
-    if (sunSweepRef.current) {
+    // Soft lazy diagonal afternoon light drifting across the cotton paper
+    if (paperLightRef.current) {
       tl.fromTo(
-        sunSweepRef.current,
+        paperLightRef.current,
         { xPercent: -120, opacity: 0 },
-        { xPercent: 140, opacity: 0.6, duration: 1.8, ease: 'power1.inOut' },
-        0.85,
-      ).to(sunSweepRef.current, { opacity: 0, duration: 0.35, ease: 'power1.out' }, 2.35);
+        { xPercent: 180, opacity: 0.45, duration: 3.8, ease: 'sine.inOut' },
+        1.1,
+      ).to(paperLightRef.current, { opacity: 0, duration: 0.7, ease: 'power1.out' }, 4.2);
     }
 
-    // ── Beat 4 (0.85–2.75s): Handwritten calligraphy sweep for "Rahul / Weds / Oviya" ──
+    // ── Beat 4 (1.00–6.20s): Calm, natural usual-paced fountain-pen calligraphy writing ──
     if (eyebrowRef.current) {
       tl.fromTo(
         eyebrowRef.current,
-        { opacity: 0, y: 10 },
-        { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' },
-        0.85,
+        { opacity: 0, y: 8 },
+        { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' },
+        0.95,
       );
     }
     if (groomRef.current) {
       tl.to(
         groomRef.current,
-        { clipPath: 'inset(-18% -6% -24% -6%)', opacity: 1, duration: 0.95, ease: 'power2.inOut' },
-        0.98,
+        {
+          clipPath: 'inset(-18% -6% -24% -6%)',
+          opacity: 1,
+          duration: 1.55,
+          ease: 'power1.inOut',
+        },
+        1.15,
       );
     }
-    if (wedsWrapRef.current) {
-      tl.fromTo(wedsWrapRef.current, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: 'power2.out' }, 1.48);
+    if (sideSketchRef.current) {
+      tl.fromTo(
+        sideSketchRef.current,
+        { opacity: 0, clipPath: 'inset(100% 0% 0% 0%)' },
+        { opacity: 1, clipPath: 'inset(0% 0% 0% 0%)', duration: 2.1, ease: 'power2.out' },
+        2.1,
+      );
+    }
+    if (wedsRuleLeftRef.current) {
+      tl.to(wedsRuleLeftRef.current, { strokeDashoffset: 0, duration: 0.75, ease: 'power2.out' }, 2.55);
+    }
+    if (wedsRuleRightRef.current) {
+      tl.to(wedsRuleRightRef.current, { strokeDashoffset: 0, duration: 0.75, ease: 'power2.out' }, 2.55);
     }
     if (wedsRef.current) {
       tl.to(
         wedsRef.current,
-        { clipPath: 'inset(-18% -6% -24% -6%)', opacity: 1, duration: 0.65, ease: 'power2.inOut' },
-        1.52,
+        {
+          clipPath: 'inset(-18% -6% -24% -6%)',
+          opacity: 1,
+          duration: 0.95,
+          ease: 'power1.inOut',
+        },
+        2.7,
       );
     }
     if (brideRef.current) {
       tl.to(
         brideRef.current,
-        { clipPath: 'inset(-18% -6% -24% -6%)', opacity: 1, duration: 0.95, ease: 'power2.inOut' },
-        1.78,
+        {
+          clipPath: 'inset(-18% -6% -24% -6%)',
+          opacity: 1,
+          duration: 1.55,
+          ease: 'power1.inOut',
+        },
+        3.6,
       );
     }
-    if (footerMetaRef.current) {
+
+    // Bottom lotus & slender kuthuvilakku fine-line sketch settles softly onto the paper
+    if (bottomSketchRef.current) {
       tl.fromTo(
-        footerMetaRef.current,
+        bottomSketchRef.current,
+        { opacity: 0, y: 12 },
+        { opacity: 1, y: 0, duration: 1.65, ease: 'power2.out' },
+        4.15,
+      );
+    }
+
+    // Calligraphic ink flourish underline sweeps smoothly below Oviya
+    if (flourishRef.current) {
+      tl.to(flourishRef.current, { strokeDashoffset: 0, duration: 1.05, ease: 'power2.inOut' }, 4.95);
+    }
+
+    // Warm personal invitation message settles softly beneath
+    if (metaRef.current) {
+      tl.fromTo(
+        metaRef.current,
         { opacity: 0, y: 10 },
-        { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' },
-        2.15,
-      );
-    }
-    if (bottomCrestRef.current) {
-      tl.fromTo(
-        bottomCrestRef.current,
-        { opacity: 0, scale: 0.78 },
-        { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(1.6)' },
-        2.3,
+        { opacity: 1, y: 0, duration: 1.0, ease: 'power2.out' },
+        5.35,
       );
     }
   }, [finishAll, isVisible, prefersReducedMotion, transitionToHeroPage]);
@@ -484,10 +473,10 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
         }}
       />
 
-      {/* ── Brand-New Richly Animated Royal Reveal Stage ── */}
+      {/* ── Bespoke Fine-Art Wedding Stationery Reveal Stage ── */}
       <div
         ref={revealSheetRef}
-        className="pointer-events-none fixed inset-0 z-[4] overflow-hidden opacity-0 will-change-[transform,opacity]"
+        className="pointer-events-none fixed inset-0 z-[4] overflow-hidden opacity-0 will-change-[opacity]"
       >
         <RoyalRevealStage refs={stageRefs} prefersReducedMotion={prefersReducedMotion} />
       </div>
@@ -710,17 +699,16 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
         </button>
       </div>
 
-      {/* Crisp royal-burgundy 2-line tap hint centered cleanly inside the very bottom ivory triangle */}
-      <div className="pointer-events-none fixed inset-x-0 bottom-[2.2%] z-30 flex justify-center sm:bottom-[3%]">
-        <p
-          ref={hintRef}
-          className="animate-pulse text-center font-sans text-[8.5px] leading-[1.35] font-semibold tracking-[0.18em] text-[#4A121D] uppercase motion-reduce:animate-none sm:text-[9.5px]"
-        >
-          Tap the seal
-          <br />
-          to open
-        </p>
-      </div>
+      {/* Crisp royal-burgundy 2-line tap hint centered cleanly inside the bottom ivory triangle; completely removed once opened */}
+      {stage === 'closed' && (
+        <div className="pointer-events-none fixed inset-x-0 bottom-[2.2%] z-30 flex justify-center sm:bottom-[3%]">
+          <p className="animate-pulse text-center font-sans text-[8.5px] leading-[1.35] font-semibold tracking-[0.18em] text-[#4A121D] uppercase motion-reduce:animate-none sm:text-[9.5px]">
+            Tap the seal
+            <br />
+            to open
+          </p>
+        </div>
+      )}
     </div>
   );
 }
