@@ -1,10 +1,11 @@
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useInView } from 'framer-motion';
 import { CINEMATIC_EASE, CinematicReveal } from '@/components';
 import { SITE_CONTENT } from '@/data/content';
 import { useAnimationContext } from '@/providers';
 
 /**
- * Reusable gold lotus fan-mandala corner flourish sourced from the user's royal envelope border.
+ * Reusable gold lotus fan-mandala corner flourish sourced from the royal envelope border.
  * Set `tone="dark"` when stamped onto warm ivory paper so it reads as engraved antique bronze-gold.
  */
 function LotusBorderCorners({
@@ -67,7 +68,7 @@ function VineSideBorders({
   const toneFilter =
     tone === 'dark'
       ? 'opacity-30 [filter:brightness(0.58)_sepia(0.32)_saturate(1.2)]'
-      : 'opacity-72 drop-shadow-[0_1px_4px_rgba(24,5,9,0.4)]';
+      : 'opacity-76 drop-shadow-[0_1px_4px_rgba(24,5,9,0.4)]';
 
   return (
     <>
@@ -79,9 +80,9 @@ function VineSideBorders({
           backgroundRepeat: 'repeat-y',
           backgroundPosition: 'center top',
           backgroundSize: '100% auto',
-          maskImage: 'linear-gradient(180deg, transparent 0%, #000 10%, #000 90%, transparent 100%)',
+          maskImage: 'linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%)',
           WebkitMaskImage:
-            'linear-gradient(180deg, transparent 0%, #000 10%, #000 90%, transparent 100%)',
+            'linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%)',
         }}
       />
       <span
@@ -92,9 +93,9 @@ function VineSideBorders({
           backgroundRepeat: 'repeat-y',
           backgroundPosition: 'center top',
           backgroundSize: '100% auto',
-          maskImage: 'linear-gradient(180deg, transparent 0%, #000 10%, #000 90%, transparent 100%)',
+          maskImage: 'linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%)',
           WebkitMaskImage:
-            'linear-gradient(180deg, transparent 0%, #000 10%, #000 90%, transparent 100%)',
+            'linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%)',
         }}
       />
     </>
@@ -104,12 +105,16 @@ function VineSideBorders({
 export default function OpenCardSection() {
   const { prefersReducedMotion } = useAnimationContext();
   const { couple, invitation, openCard } = SITE_CONTENT;
+  // Observe the visible outer maroon rectangle (NOT the clipped text node) so write-on ALWAYS triggers reliably!
+  const panelRef = useRef<HTMLDivElement>(null);
+  const panelInView = useInView(panelRef, { once: true, amount: 0.15 });
+  const shouldWrite = prefersReducedMotion || panelInView;
 
   return (
     <section
       id="open-card"
       aria-labelledby="revealed-invitation-heading"
-      className="relative flex w-full justify-center overflow-x-clip bg-[#F3E9D7] px-4 py-10 sm:px-8 sm:py-14"
+      className="relative flex w-full justify-center overflow-x-clip bg-[#F3E9D7] px-4 py-8 sm:px-8 sm:py-12"
     >
       {/* Subtle heritage embroidery texture */}
       <div
@@ -133,52 +138,53 @@ export default function OpenCardSection() {
 
       {/* Outer slide lotus corners & vertical vine borders matching the royal envelope */}
       <LotusBorderCorners
-        sizeClass="w-[84px] sm:w-[138px] md:w-[162px]"
+        sizeClass="w-[74px] sm:w-[126px] md:w-[152px]"
         insetClass="m-2.5 sm:m-4"
         tone="dark"
       />
       <VineSideBorders
-        widthClass="hidden sm:block sm:w-[22px] md:w-[28px]"
-        insetClass="mx-3.5 my-24 sm:mx-5 sm:my-36"
+        widthClass="hidden sm:block sm:w-[20px] md:w-[26px]"
+        insetClass="mx-3.5 my-24 sm:mx-5 sm:my-32"
         tone="dark"
       />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-[920px] flex-col items-center justify-center">
-        <CinematicReveal className="w-full max-w-[820px]">
-          <article className="grid w-full overflow-hidden border border-[#B89252]/70 bg-[#FFFCF5] shadow-[0_28px_68px_rgba(74,18,29,0.22)] md:grid-cols-[0.86fr_1.14fr]">
-            {/* ── TOP / LEFT VELVET MAROON MONOGRAM PANEL: Enlarged Cursive R & O with Handwriting Write-On ── */}
+      <div className="relative z-10 mx-auto flex w-full max-w-[620px] flex-col items-center justify-center">
+        <CinematicReveal className="w-full">
+          <article className="flex w-full flex-col overflow-hidden border border-[#B89252]/75 bg-[#FFFCF5] shadow-[0_24px_60px_rgba(74,18,29,0.22)]">
+            {/* ── COMPACT HORIZONTAL VELVET-MAROON RECTANGLE: Enlarged Cursive R & O Centered Dead-On ── */}
             <div
-              className="relative flex min-h-[268px] flex-col items-center justify-center overflow-hidden px-8 py-12 sm:min-h-[300px] md:min-h-full"
+              ref={panelRef}
+              className="relative flex h-[182px] w-full items-center justify-center overflow-hidden sm:h-[212px] md:h-[228px]"
               style={{
                 background:
-                  'radial-gradient(ellipse 85% 75% at 50% 48%, #5B2028 0%, #3E121A 60%, #2B0A11 100%)',
+                  'radial-gradient(ellipse 72% 85% at 50% 50%, #5B2028 0%, #3E121A 60%, #2B0A11 100%)',
               }}
             >
               {/* Delicate fine gold inner hairline frame */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-2.5 z-[1] border border-[#D4B36E]/55 sm:inset-3"
+                className="pointer-events-none absolute inset-2 z-[1] border border-[#D4B36E]/55 sm:inset-2.5"
               />
 
               {/* Ornate gold lotus-mandala corner flourishes (all 4 corners) */}
               <LotusBorderCorners
-                sizeClass="w-[80px] sm:w-[98px] md:w-[104px]"
-                insetClass="m-2 sm:m-2.5"
+                sizeClass="w-[62px] sm:w-[80px] md:w-[92px]"
+                insetClass="m-1.5 sm:m-2"
                 tone="gold"
               />
 
               {/* Slender repeating gold lotus-and-leaf vine borders down left & right */}
               <VineSideBorders
-                widthClass="w-[18px] sm:w-[22px] md:w-[24px]"
-                insetClass="mx-2 my-14 sm:mx-2.5 sm:my-16 md:my-20"
+                widthClass="w-[15px] sm:w-[18px] md:w-[20px]"
+                insetClass="mx-2 my-11 sm:mx-2.5 sm:my-14"
                 tone="gold"
               />
 
-              {/* Softly breathing diamond sikku kolam & lotus crest behind R & O */}
+              {/* Softly breathing diamond sikku kolam crest (absolute so it NEVER bloats the rectangle!) */}
               <picture
                 aria-hidden="true"
-                className={`pointer-events-none relative z-[2] block w-[198px] sm:w-[232px] md:w-[224px] ${
-                  prefersReducedMotion ? 'opacity-45' : 'kolam-breathe'
+                className={`pointer-events-none absolute top-1/2 left-1/2 z-[2] block w-[136px] -translate-x-1/2 -translate-y-1/2 sm:w-[162px] md:w-[176px] ${
+                  prefersReducedMotion ? 'opacity-45' : 'kolam-breathe-centered'
                 }`}
               >
                 <source type="image/avif" srcSet="/images/art/gold-kolam-crest.avif" />
@@ -193,109 +199,99 @@ export default function OpenCardSection() {
                 />
               </picture>
 
-              {/* Soft golden radial aura strictly behind the cursive monogram */}
+              {/* Warm golden radial aura directly behind R & O */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 left-1/2 z-[2] h-32 w-48 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-40"
+                className="pointer-events-none absolute top-1/2 left-1/2 z-[2] h-28 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-45"
                 style={{
                   background:
-                    'radial-gradient(ellipse at center, rgba(226,189,112,0.42) 0%, rgba(226,189,112,0) 72%)',
+                    'radial-gradient(ellipse at center, rgba(232,196,120,0.48) 0%, rgba(232,196,120,0) 72%)',
                 }}
               />
 
-              {/* Enlarged Cursive R & O with Authentic Handwriting Write-On + Shimmer + Traveling Nib Spark */}
-              <div className="absolute inset-0 z-[5] flex items-center justify-center">
-                <div className="relative px-3 py-1">
+              {/* HUGE Centered Cursive R & O with Guaranteed Write-On Reveal + Shimmer + Traveling Nib Spark */}
+              <div className="relative z-[5] flex items-center justify-center px-6">
+                <div className="relative">
                   <motion.div
-                    initial={
-                      prefersReducedMotion
+                    initial={false}
+                    animate={
+                      shouldWrite
                         ? { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }
                         : { clipPath: 'inset(0% 100% 0% 0%)', opacity: 0.9 }
                     }
-                    whileInView={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }}
-                    viewport={{ once: true, amount: 0.35 }}
                     transition={
                       prefersReducedMotion
                         ? { duration: 0 }
-                        : { duration: 2.4, delay: 0.25, ease: [0.22, 1, 0.36, 1] }
+                        : { duration: 2.2, delay: 0.15, ease: [0.22, 1, 0.36, 1] }
                     }
                     className="will-change-[clip-path,opacity]"
                   >
                     <p
                       aria-label="R & O monogram"
-                      className="select-none whitespace-nowrap font-script text-[4.5rem] leading-none tracking-[0.02em] sm:text-[5.25rem] md:text-[4.85rem] ro-foil-text"
+                      className="ro-foil-text select-none whitespace-nowrap text-center font-script text-[5.25rem] leading-none tracking-[0.02em] text-[#E9C97E] sm:text-[6.25rem] md:text-[6.8rem]"
                     >
-                      R<span className="mx-1 text-[0.76em] align-[0.06em]">&amp;</span>O
+                      R<span className="mx-1.5 text-[0.74em] align-[0.06em]">&amp;</span>O
                     </p>
                   </motion.div>
 
                   {/* Delicate glowing gold nib spark gliding smoothly across R & O as it writes */}
-                  {!prefersReducedMotion && (
+                  {!prefersReducedMotion && shouldWrite && (
                     <motion.span
                       aria-hidden="true"
-                      initial={{ left: '4%', opacity: 0, scale: 0.5 }}
-                      whileInView={{
-                        left: ['4%', '50%', '96%'],
+                      initial={{ left: '2%', opacity: 0, scale: 0.5 }}
+                      animate={{
+                        left: ['2%', '50%', '98%'],
                         opacity: [0, 1, 0],
-                        scale: [0.5, 1.15, 0.4],
+                        scale: [0.5, 1.2, 0.4],
                       }}
-                      viewport={{ once: true, amount: 0.35 }}
                       transition={{
-                        duration: 2.35,
-                        delay: 0.25,
+                        duration: 2.15,
+                        delay: 0.15,
                         ease: [0.22, 1, 0.36, 1],
-                        opacity: { times: [0, 0.14, 1], duration: 2.35, delay: 0.25 },
+                        opacity: { times: [0, 0.16, 1], duration: 2.15, delay: 0.15 },
                       }}
-                      className="pointer-events-none absolute top-[52%] h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FFF5CF] shadow-[0_0_16px_5px_rgba(235,196,112,0.9)]"
+                      className="pointer-events-none absolute top-[52%] h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FFF5CF] shadow-[0_0_16px_5px_rgba(235,196,112,0.95)]"
                     />
                   )}
                 </div>
               </div>
-
-              {/* Small ornamental bottom diamond */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute bottom-4 z-[4] text-[10px] text-[#D4B36E]/80"
-              >
-                ❖
-              </span>
             </div>
 
-            {/* ── BOTTOM / RIGHT IVORY INVITATION CARD: Staggered Reveal + Gold Lotus Corners + Clean Ending ── */}
-            <div className="relative flex flex-col items-center justify-center overflow-hidden px-7 py-10 text-center sm:px-12 sm:py-12">
+            {/* ── IVORY INVITATION CARD: All Headings Dead-Center, Compact Balanced Size, Clean Ending ── */}
+            <div className="relative flex w-full flex-col items-center justify-center overflow-hidden px-6 py-8 text-center sm:px-10 sm:py-10">
               {/* Fine double border inside the ivory panel */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-2.5 border border-[#B89252]/35 sm:inset-3.5"
+                className="pointer-events-none absolute inset-2.5 border border-[#B89252]/35 sm:inset-3"
               />
               <LotusBorderCorners
-                sizeClass="w-[54px] sm:w-[70px]"
-                insetClass="m-2 sm:m-3"
+                sizeClass="w-[52px] sm:w-[66px]"
+                insetClass="m-2 sm:m-2.5"
                 tone="dark"
               />
               <VineSideBorders
                 widthClass="hidden sm:block sm:w-[14px]"
-                insetClass="mx-3 my-16"
+                insetClass="mx-2.5 my-16"
                 tone="dark"
               />
 
               <motion.p
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
+                viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: prefersReducedMotion ? 0 : 0.75, delay: 0.1, ease: CINEMATIC_EASE }}
-                className="relative z-10 font-sans text-[11px] font-medium tracking-[0.27em] text-accent-hover uppercase"
+                className="relative z-10 w-full text-center font-sans text-[10.5px] font-medium tracking-[0.26em] text-accent-hover uppercase sm:text-[11px]"
               >
                 {openCard.eyebrow}
               </motion.p>
 
               <motion.h2
                 id="revealed-invitation-heading"
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: prefersReducedMotion ? 0 : 0.85, delay: 0.22, ease: CINEMATIC_EASE }}
-                className="relative z-10 mt-2 font-display text-[2.1rem] font-semibold tracking-[-0.02em] text-text-primary sm:text-[2.6rem]"
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: prefersReducedMotion ? 0 : 0.85, delay: 0.2, ease: CINEMATIC_EASE }}
+                className="relative z-10 mt-2 w-full text-center font-display text-[1.95rem] font-semibold tracking-[-0.02em] text-text-primary sm:text-[2.45rem]"
               >
                 {invitation.heading}
               </motion.h2>
@@ -303,10 +299,10 @@ export default function OpenCardSection() {
               <motion.div
                 initial={prefersReducedMotion ? false : { scaleX: 0, opacity: 0 }}
                 whileInView={{ scaleX: 1, opacity: 1 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: prefersReducedMotion ? 0 : 0.85, delay: 0.3, ease: CINEMATIC_EASE }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: prefersReducedMotion ? 0 : 0.85, delay: 0.28, ease: CINEMATIC_EASE }}
                 aria-hidden="true"
-                className="relative z-10 my-3 flex items-center gap-2.5"
+                className="relative z-10 my-2.5 flex items-center justify-center gap-2.5"
               >
                 <span className="h-px w-10 bg-gradient-to-r from-transparent to-[#B89252]/75" />
                 <span className="text-[10px] text-[#B89252]">❖</span>
@@ -314,51 +310,51 @@ export default function OpenCardSection() {
               </motion.div>
 
               <motion.p
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: prefersReducedMotion ? 0 : 0.85, delay: 0.36, ease: CINEMATIC_EASE }}
-                className="relative z-10 font-display text-[1.1875rem] italic text-text-secondary sm:text-[1.3125rem]"
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: prefersReducedMotion ? 0 : 0.85, delay: 0.34, ease: CINEMATIC_EASE }}
+                className="relative z-10 w-full text-center font-display text-[1.125rem] italic text-text-secondary sm:text-[1.25rem]"
               >
                 {invitation.familiesLine}
               </motion.p>
 
               <motion.p
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: prefersReducedMotion ? 0 : 0.85, delay: 0.46, ease: CINEMATIC_EASE }}
-                className="relative z-10 mt-2.5 max-w-[34ch] font-display text-[1.1875rem] leading-relaxed text-text-secondary sm:text-[1.3125rem]"
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: prefersReducedMotion ? 0 : 0.85, delay: 0.44, ease: CINEMATIC_EASE }}
+                className="relative z-10 mx-auto mt-2 max-w-[36ch] text-center font-display text-[1.125rem] leading-relaxed text-text-secondary sm:text-[1.25rem]"
               >
                 {invitation.traditionalLines.join(' ')}
               </motion.p>
 
               <motion.div
-                initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96, y: 10 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96, y: 8 }}
                 whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: prefersReducedMotion ? 0 : 0.95, delay: 0.56, ease: CINEMATIC_EASE }}
-                className="relative z-10 mt-5 font-display text-[clamp(2rem,5.5vw,2.65rem)] leading-tight font-semibold text-maroon-primary"
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: prefersReducedMotion ? 0 : 0.9, delay: 0.54, ease: CINEMATIC_EASE }}
+                className="relative z-10 mt-4 flex w-full flex-col items-center text-center font-display text-[clamp(1.9rem,5vw,2.5rem)] leading-tight font-semibold text-maroon-primary"
               >
                 <p>{couple.groomFull}</p>
-                <span className="my-1 block font-script text-3xl text-accent-hover sm:text-[2.15rem]">
+                <span className="my-0.5 block font-script text-3xl text-accent-hover sm:text-[2.1rem]">
                   {couple.connector}
                 </span>
                 <p>{couple.brideFull}</p>
               </motion.div>
 
               <motion.div
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: prefersReducedMotion ? 0 : 0.85, delay: 0.72, ease: CINEMATIC_EASE }}
-                className="relative z-10 mt-5 flex flex-col items-center gap-2"
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: prefersReducedMotion ? 0 : 0.8, delay: 0.68, ease: CINEMATIC_EASE }}
+                className="relative z-10 mt-4 flex w-full flex-col items-center gap-2 text-center"
               >
                 <span
                   aria-hidden="true"
                   className="h-px w-24 bg-gradient-to-r from-transparent via-[#B89252]/70 to-transparent"
                 />
-                <p className="font-sans text-xs font-medium tracking-[0.22em] text-text-muted uppercase">
+                <p className="font-sans text-[11px] font-medium tracking-[0.22em] text-text-muted uppercase sm:text-xs">
                   17, 18 &amp; 21 February 2027
                 </p>
               </motion.div>
