@@ -59,6 +59,35 @@ export default function HeroSection() {
         }}
       />
 
+      {/* Regal upper temple background design: floral thoranam swags + faint champagne-gold scalloped arches & lotus vines */}
+      <motion.div
+        aria-hidden="true"
+        initial={false}
+        animate={shouldShow ? { opacity: 1, y: 0 } : { opacity: 0, y: -10 }}
+        transition={{ duration: dur(1.2), delay: d(0.08), ease: CINEMATIC_EASE }}
+        className="pointer-events-none absolute inset-x-0 top-0 z-[0] h-[44%] w-full overflow-hidden sm:h-[46%] lg:-top-[2%]"
+      >
+        <picture className="block h-full w-full">
+          <source
+            type="image/avif"
+            srcSet="/images/art/hero-top-backdrop-640w.avif 720w, /images/art/hero-top-backdrop.avif 1440w"
+            sizes="100vw"
+          />
+          <source
+            type="image/webp"
+            srcSet="/images/art/hero-top-backdrop-640w.webp 720w, /images/art/hero-top-backdrop.webp 1440w"
+            sizes="100vw"
+          />
+          <img
+            src="/images/art/hero-top-backdrop.webp"
+            alt=""
+            width={1568}
+            height={672}
+            className="h-full w-full object-cover object-top"
+          />
+        </picture>
+      </motion.div>
+
       {/* Unified warm sandstone floor plane connecting the twin mandapam wings & arch solidly */}
       <div
         aria-hidden="true"

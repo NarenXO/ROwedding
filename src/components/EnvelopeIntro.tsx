@@ -16,6 +16,7 @@ const LAYER_URLS = [
   '/images/art/leaves.webp',
   '/images/art/lamp-kolam.webp',
   '/images/art/flourish-1.webp',
+  '/images/art/hero-top-backdrop.webp',
   '/images/art/courtyard-wing.webp',
   '/images/art/bell-garland.webp',
   '/images/art/murugan-bust.webp',
