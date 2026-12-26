@@ -98,17 +98,110 @@ function VenueInnerPattern({ id, color }: { id: string; color: string }) {
   return (
     <svg
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.06]"
+      className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.15]"
       preserveAspectRatio="none"
     >
       <defs>
-        <pattern id={id} width="34" height="34" patternUnits="userSpaceOnUse">
-          <path d="M17 2L32 17L17 32L2 17Z" fill="none" stroke={color} strokeWidth="0.8" />
-          <circle cx="17" cy="17" r="1.4" fill={color} />
+        <pattern id={id} width="46" height="46" patternUnits="userSpaceOnUse">
+          <path d="M23 2L44 23L23 44L2 23Z" fill="none" stroke={color} strokeWidth="0.9" />
+          <path d="M23 11L35 23L23 35L11 23Z" fill="none" stroke={color} strokeWidth="0.6" strokeOpacity="0.8" />
+          <circle cx="23" cy="23" r="1.9" fill={color} />
+          <circle cx="0" cy="0" r="1.3" fill={color} />
+          <circle cx="46" cy="0" r="1.3" fill={color} />
+          <circle cx="0" cy="46" r="1.3" fill={color} />
+          <circle cx="46" cy="46" r="1.3" fill={color} />
         </pattern>
       </defs>
       <rect width="100%" height="100%" fill={`url(#${id})`} />
     </svg>
+  );
+}
+
+/**
+ * Rich delicate pure-SVG lotus & kolam mandala divider filling the open vertical space
+ * inside the single-event Reception card so both Venue cards feel equally ornate and balanced.
+ */
+function ReceptionLotusMedallion({ color }: { color: string }) {
+  return (
+    <div aria-hidden="true" className="my-2 flex flex-col items-center justify-center py-2">
+      <svg viewBox="0 0 180 78" className="h-[68px] w-[160px]" fill="none">
+        <path d="M8 39h46M126 39h46" stroke={color} strokeWidth="0.95" strokeOpacity="0.55" strokeDasharray="3 4" />
+        <circle cx="90" cy="39" r="30" stroke={color} strokeWidth="0.9" strokeOpacity="0.48" strokeDasharray="2 3.5" />
+        <circle cx="90" cy="39" r="22" stroke={color} strokeWidth="1" strokeOpacity="0.68" />
+        {/* 8-petal blooming lotus mandala */}
+        <path
+          d="M90 13c5 8 7 15 0 26-7-11-5-18 0-26ZM90 65c5-8 7-15 0-26-7 11-5 18 0 26ZM64 39c8-5 15-7 26 0-11 7-18 5-26 0ZM116 39c-8-5-15-7-26 0 11 7 18 5 26 0Z"
+          stroke={color}
+          strokeWidth="1.05"
+          fill={color}
+          fillOpacity="0.14"
+        />
+        <path
+          d="M72 21c7 4 12 9 18 18-9-6-14-11-18-18ZM108 21c-7 4-12 9-18 18 9-6 14-11 18-18ZM72 57c7-4 12-9 18-18-9 6-14 11-18 18ZM108 57c-7-4-12-9-18-18 9 6 14 11 18 18Z"
+          stroke={color}
+          strokeWidth="0.9"
+          strokeOpacity="0.72"
+        />
+        <circle cx="90" cy="39" r="4.5" fill={color} fillOpacity="0.82" />
+        <circle cx="90" cy="39" r="2" fill="#193A34" />
+        <circle cx="52" cy="39" r="2" fill={color} fillOpacity="0.75" />
+        <circle cx="128" cy="39" r="2" fill={color} fillOpacity="0.75" />
+      </svg>
+    </div>
+  );
+}
+
+/**
+ * Subtle ornate inner corner dot & hairline pattern placed inside every venue event sub-box
+ * so the boxes under Sam Mahal and Reception never feel plain or empty.
+ */
+function EventBoxOrnament({ color }: { color: string }) {
+  return (
+    <>
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-[4px] rounded-[8px] border border-dashed"
+        style={{ borderColor: color, opacity: 0.34 }}
+      />
+      <svg
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.11]"
+        preserveAspectRatio="none"
+      >
+        <defs>
+          <pattern
+            id={`veb-${color.replace('#', '')}`}
+            width="28"
+            height="28"
+            patternUnits="userSpaceOnUse"
+          >
+            <path d="M14 2L26 14L14 26L2 14Z" fill="none" stroke={color} strokeWidth="0.7" />
+            <circle cx="14" cy="14" r="1.2" fill={color} />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill={`url(#veb-${color.replace('#', '')})`} />
+      </svg>
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1.5 left-1.5 h-1.5 w-1.5 rotate-45"
+        style={{ backgroundColor: color, opacity: 0.65 }}
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1.5 right-1.5 h-1.5 w-1.5 rotate-45"
+        style={{ backgroundColor: color, opacity: 0.65 }}
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-1.5 left-1.5 h-1.5 w-1.5 rotate-45"
+        style={{ backgroundColor: color, opacity: 0.65 }}
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-1.5 right-1.5 h-1.5 w-1.5 rotate-45"
+        style={{ backgroundColor: color, opacity: 0.65 }}
+      />
+    </>
   );
 }
 
@@ -319,52 +412,58 @@ export default function VenueSection() {
                     {destination.events.map((event) => (
                       <div
                         key={event.title}
-                        className={`rounded-xl border px-4 py-3.5 ${theme.eventBox}`}
+                        className={`relative overflow-hidden rounded-xl border px-4 py-4 ${theme.eventBox}`}
                       >
-                        <p
-                          className={`font-display text-[1.35rem] leading-snug font-semibold ${theme.eventTitle}`}
-                        >
-                          {event.title}
-                        </p>
-                        <p
-                          className={`mt-1 font-sans text-[0.78rem] font-semibold tracking-[0.16em] uppercase ${theme.eventDate}`}
-                        >
-                          {event.date}
-                        </p>
+                        <EventBoxOrnament color={theme.bracketColor} />
+                        <div className="relative z-10">
+                          <p
+                            className={`font-display text-[1.35rem] leading-snug font-semibold ${theme.eventTitle}`}
+                          >
+                            {event.title}
+                          </p>
+                          <p
+                            className={`mt-1 font-sans text-[0.78rem] font-semibold tracking-[0.16em] uppercase ${theme.eventDate}`}
+                          >
+                            {event.date}
+                          </p>
 
-                        {'timings' in event && event.timings ? (
-                          <div className="mt-2.5 flex flex-col items-center gap-1">
-                            {event.timings.map((item) => (
+                          {'timings' in event && event.timings ? (
+                            <div className="mt-2.5 flex flex-col items-center gap-1">
+                              {event.timings.map((item) => (
+                                <p
+                                  key={item.label ?? item.time}
+                                  className={`font-time text-[1.04rem] font-semibold tracking-[0.02em] sm:text-[1.12rem] ${theme.timeText}`}
+                                >
+                                  {item.label ? (
+                                    <>
+                                      <span
+                                        className={`font-sans text-[0.68rem] font-semibold tracking-[0.18em] uppercase ${theme.timeLabel}`}
+                                      >
+                                        {item.label}
+                                      </span>
+                                      <span className={`mx-2 ${theme.timeDot}`}>·</span>
+                                    </>
+                                  ) : null}
+                                  {item.time}
+                                </p>
+                              ))}
+                            </div>
+                          ) : (
+                            'time' in event &&
+                            event.time && (
                               <p
-                                key={item.label ?? item.time}
-                                className={`font-time text-[1.04rem] font-semibold tracking-[0.02em] sm:text-[1.12rem] ${theme.timeText}`}
+                                className={`mt-2 font-time text-[1.06rem] font-semibold tracking-[0.02em] sm:text-[1.14rem] ${theme.timeText}`}
                               >
-                                {item.label ? (
-                                  <>
-                                    <span
-                                      className={`font-sans text-[0.68rem] font-semibold tracking-[0.18em] uppercase ${theme.timeLabel}`}
-                                    >
-                                      {item.label}
-                                    </span>
-                                    <span className={`mx-2 ${theme.timeDot}`}>·</span>
-                                  </>
-                                ) : null}
-                                {item.time}
+                                {event.time}
                               </p>
-                            ))}
-                          </div>
-                        ) : (
-                          'time' in event &&
-                          event.time && (
-                            <p
-                              className={`mt-2 font-time text-[1.06rem] font-semibold tracking-[0.02em] sm:text-[1.14rem] ${theme.timeText}`}
-                            >
-                              {event.time}
-                            </p>
-                          )
-                        )}
+                            )
+                          )}
+                        </div>
                       </div>
                     ))}
+                    {destination.events.length === 1 && (
+                      <ReceptionLotusMedallion color={theme.bracketColor} />
+                    )}
                   </div>
                 </div>
 
