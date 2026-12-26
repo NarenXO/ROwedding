@@ -1,19 +1,22 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { useAnimationContext, useSmoothScroll } from '@/providers';
+import { RoyalGoldSeal } from '@/components/RoyalGoldSeal';
+import { TempleRevealDecor } from '@/components/TempleRevealDecor';
 import { SITE_CONTENT } from '@/data/content';
 
 const SESSION_KEY = 'ro-wedding-envelope-opened';
 
 const LAYER_URLS = [
-  '/images/envelope/back.png',
-  '/images/envelope/liner.png',
-  '/images/envelope/flap.png',
-  '/images/envelope/left.png',
-  '/images/envelope/right.png',
-  '/images/envelope/bottom.png',
-  '/images/envelope/seal.png',
-  '/images/envelope/card.png',
+  '/images/envelope/pocket-hinged.webp',
+  '/images/envelope/flap-hinged.webp',
+  '/images/envelope/flap-liner.webp',
+  '/images/art/gopuram.webp',
+  '/images/art/mandapam.webp',
+  '/images/art/leaves.webp',
+  '/images/art/lamp-kolam.webp',
+  '/images/art/flourish-1.webp',
+  '/images/illustrations/hero-temple.webp',
 ] as const;
 
 const hasOpenedInSession = (): boolean => {
@@ -49,20 +52,24 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
 
   const overlayRef = useRef<HTMLDivElement | null>(null);
   const fieldRef = useRef<HTMLDivElement | null>(null);
+  const embroideryRef = useRef<HTMLDivElement | null>(null);
   const envelopeRef = useRef<HTMLDivElement | null>(null);
-  const backRef = useRef<HTMLImageElement | null>(null);
   const flapRef = useRef<HTMLDivElement | null>(null);
-  const linerRef = useRef<HTMLImageElement | null>(null);
-  const leftRef = useRef<HTMLImageElement | null>(null);
-  const rightRef = useRef<HTMLImageElement | null>(null);
-  const bottomRef = useRef<HTMLImageElement | null>(null);
-  const sealRef = useRef<HTMLImageElement | null>(null);
-  const cardRef = useRef<HTMLImageElement | null>(null);
+  const cardRef = useRef<HTMLDivElement | null>(null);
+  const heroPaperRef = useRef<HTMLDivElement | null>(null);
+  const decorRef = useRef<HTMLDivElement | null>(null);
+  const eyebrowRef = useRef<HTMLParagraphElement | null>(null);
+  const rahulRef = useRef<HTMLSpanElement | null>(null);
+  const wedsWrapRef = useRef<HTMLDivElement | null>(null);
+  const wedsRef = useRef<HTMLSpanElement | null>(null);
+  const wedsRuleLeftRef = useRef<HTMLSpanElement | null>(null);
+  const wedsRuleRightRef = useRef<HTMLSpanElement | null>(null);
+  const oviyaRef = useRef<HTMLSpanElement | null>(null);
+  const metaRef = useRef<HTMLDivElement | null>(null);
+  const sealRef = useRef<HTMLDivElement | null>(null);
+  const sealGlowRef = useRef<HTMLDivElement | null>(null);
+  const sealBurstRef = useRef<HTMLSpanElement | null>(null);
   const hintRef = useRef<HTMLParagraphElement | null>(null);
-  const glowRef = useRef<HTMLDivElement | null>(null);
-  const templeRevealRef = useRef<HTMLDivElement | null>(null);
-  const templeCopyRef = useRef<HTMLDivElement | null>(null);
-  const templeMetaRef = useRef<HTMLDivElement | null>(null);
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
 
   useEffect(() => {
@@ -74,7 +81,7 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
       img.src = src;
     });
 
-    const skipTimer = window.setTimeout(() => setShowSkip(true), 1500);
+    const skipTimer = window.setTimeout(() => setShowSkip(true), 1200);
     return () => {
       window.clearTimeout(skipTimer);
       timelineRef.current?.kill();
@@ -98,9 +105,10 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
       return;
     }
 
+    document.dispatchEvent(new CustomEvent('ro-wedding-hero-reveal'));
     gsap.to(overlay, {
       opacity: 0,
-      duration: 0.5,
+      duration: 0.45,
       ease: 'power2.out',
       onComplete: finishIntro,
     });
@@ -112,44 +120,53 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
 
     const overlay = overlayRef.current;
     const field = fieldRef.current;
+    const embroidery = embroideryRef.current;
     const envelope = envelopeRef.current;
-    const back = backRef.current;
     const flap = flapRef.current;
-    const liner = linerRef.current;
-    const left = leftRef.current;
-    const right = rightRef.current;
-    const bottom = bottomRef.current;
-    const seal = sealRef.current;
     const card = cardRef.current;
+    const heroPaper = heroPaperRef.current;
+    const decor = decorRef.current;
+    const eyebrow = eyebrowRef.current;
+    const rahul = rahulRef.current;
+    const wedsWrap = wedsWrapRef.current;
+    const weds = wedsRef.current;
+    const wedsRuleLeft = wedsRuleLeftRef.current;
+    const wedsRuleRight = wedsRuleRightRef.current;
+    const oviya = oviyaRef.current;
+    const meta = metaRef.current;
+    const seal = sealRef.current;
+    const sealGlow = sealGlowRef.current;
+    const sealBurst = sealBurstRef.current;
     const hint = hintRef.current;
-    const glow = glowRef.current;
-    const templeReveal = templeRevealRef.current;
-    const templeCopy = templeCopyRef.current;
-    const templeMeta = templeMetaRef.current;
 
     if (
       prefersReducedMotion ||
       layerError ||
       !overlay ||
       !field ||
+      !embroidery ||
       !envelope ||
-      !back ||
       !flap ||
-      !liner ||
-      !left ||
-      !right ||
-      !bottom ||
-      !seal ||
       !card ||
-      !glow ||
-      !templeReveal ||
-      !templeCopy ||
-      !templeMeta
+      !heroPaper ||
+      !decor ||
+      !eyebrow ||
+      !rahul ||
+      !wedsWrap ||
+      !weds ||
+      !wedsRuleLeft ||
+      !wedsRuleRight ||
+      !oviya ||
+      !meta ||
+      !seal ||
+      !sealGlow ||
+      !sealBurst
     ) {
+      document.dispatchEvent(new CustomEvent('ro-wedding-hero-reveal'));
       if (overlay) {
         gsap.to(overlay, {
           opacity: 0,
-          duration: 0.6,
+          duration: 0.5,
           ease: 'power2.out',
           onComplete: finishIntro,
         });
@@ -162,21 +179,162 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
     const tl = gsap.timeline({ onComplete: finishIntro });
     timelineRef.current = tl;
 
-    // Full-page temple reveal: the envelope dissolves into a sacred wedding scene instead of exposing the small printed card.
-    tl.to(hint, { opacity: 0, y: 10, duration: 0.28, ease: 'power2.out' }, 0)
-      .to(seal, { scale: 1.12, duration: 0.34, ease: 'sine.inOut' }, 0.06)
-      .to(seal, { scale: 0.78, opacity: 0, duration: 0.32, ease: 'power2.in' }, 0.4)
-      .to(glow, { opacity: 0.95, scale: 1.35, duration: 0.58, ease: 'power3.out' }, 0.34)
-      .to(glow, { opacity: 0, scale: 2.2, duration: 0.72, ease: 'power2.in' }, 0.92)
-      .to([back, liner, left, right, bottom, flap, seal, card], { opacity: 0, duration: 0.42, ease: 'power2.inOut' }, 0.72)
-      .fromTo(templeReveal, { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.7, ease: 'power3.out' }, 0.82)
-      .fromTo(templeCopy, { opacity: 0, y: 28, scale: 0.88 }, { opacity: 1, y: 0, scale: 1, duration: 0.95, ease: 'back.out(1.25)' }, 1.08)
-      .fromTo(templeMeta, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.72, ease: 'power2.out' }, 1.48)
-      .call(() => document.dispatchEvent(new CustomEvent('ro-wedding-hero-reveal')), [], 2.68)
-      .to(templeReveal, { opacity: 0, scale: 1.02, duration: 0.72, ease: 'power2.inOut' }, 3.02)
-      .to(envelope, { scale: 1.02, duration: 0.72, ease: 'power2.out' }, 3.02)
-      .to(field, { opacity: 0, duration: 0.72, ease: 'power2.out' }, 3.02)
-      .to(overlay, { opacity: 0, duration: 0.72, ease: 'power2.out' }, 3.18);
+    // Step 1 — 0.00s -> 0.20s: Crisp tactile press on the shiny gold initials & hint fades
+    tl.to(hint, { opacity: 0, y: 8, duration: 0.2, ease: 'power2.out' }, 0)
+      .to(seal, { scale: 0.94, duration: 0.1, ease: 'power2.in' }, 0)
+      .to(seal, { scale: 1, duration: 0.1, ease: 'power2.out' }, 0.1)
+
+      // Step 2 — 0.20s -> 0.60s: Radiant gold aura blooms & bright foil shine sweeps across R&O
+      .to(
+        sealGlow,
+        { opacity: 0.95, scale: 1.38, duration: 0.32, ease: 'power2.out' },
+        0.2,
+      )
+      .fromTo(
+        sealBurst,
+        { backgroundPosition: '150% 50%', opacity: 0 },
+        { backgroundPosition: '-50% 50%', opacity: 1, duration: 0.4, ease: 'power2.inOut' },
+        0.2,
+      )
+      .to(sealGlow, { opacity: 0.45, duration: 0.2, ease: 'power2.inOut' }, 0.46)
+
+      // Step 3 — 0.60s -> 0.90s: Gold initials dissolve gracefully (no shrink, no explode)
+      .to(seal, { opacity: 0, duration: 0.3, ease: 'power2.inOut' }, 0.6)
+
+      // Step 4 — 0.90s -> 1.70s: Upper temple flap hinges open 0° -> -165° on top edge
+      // Midpoint -90° (1.30s) drops zIndex cleanly behind the emerging card.
+      .to(
+        flap,
+        {
+          rotationX: -165,
+          duration: 0.8,
+          ease: 'power2.inOut',
+        },
+        0.9,
+      )
+      .set(card, { visibility: 'visible' }, 1.05)
+      .set(flap, { zIndex: 15 }, 1.3)
+
+      // Step 5 — 1.90s -> 3.10s (0.2s pause after flap opens):
+      // Invitation slides naturally upward 110% out of the pocket while envelope remains steady.
+      .to(
+        card,
+        {
+          yPercent: -110,
+          duration: 1.2,
+          ease: 'power4.out',
+        },
+        1.9,
+      )
+
+      // Step 6 — 3.08s: Pixel-exact handoff to viewport-level decorated reveal sheet
+      // so the envelope can independently move downward 80px and fade to opacity 0.2.
+      .call(
+        () => {
+          const rect = card.getBoundingClientRect();
+          gsap.set(heroPaper, {
+            display: 'block',
+            left: rect.left,
+            top: rect.top,
+            width: rect.width,
+            height: rect.height,
+            borderRadius: 6,
+            opacity: 1,
+          });
+          gsap.set(card, { opacity: 0 });
+        },
+        [],
+        3.08,
+      )
+
+      // Step 7 — 3.10s -> 3.65s: Envelope drifts downward +80px & fades to 0.2;
+      // background shifts deep maroon -> warm ivory; decorated temple reveal sheet fills viewport.
+      .to(
+        envelope,
+        {
+          y: 80,
+          opacity: 0.2,
+          duration: 0.5,
+          ease: 'power2.inOut',
+        },
+        3.1,
+      )
+      .to(embroidery, { opacity: 0, duration: 0.5, ease: 'power2.inOut' }, 3.1)
+      .to(
+        field,
+        {
+          backgroundColor: '#FBF4E4',
+          backgroundImage: 'none',
+          duration: 0.5,
+          ease: 'power2.inOut',
+        },
+        3.1,
+      )
+      .to(
+        heroPaper,
+        {
+          left: 0,
+          top: 0,
+          width: () => window.innerWidth,
+          height: () => window.innerHeight,
+          borderRadius: 0,
+          duration: 0.55,
+          ease: 'power3.inOut',
+        },
+        3.1,
+      )
+      // Fade in the rich temple side borders, gopurams, jasmine garlands, and brass lamps
+      .fromTo(
+        decor,
+        { opacity: 0, scale: 1.03 },
+        { opacity: 1, scale: 1, duration: 0.72, ease: 'power2.out' },
+        3.35,
+      )
+
+      // Step 8 — Big cursive handwriting write-on animation: "Rahul Weds Oviya"
+      .fromTo(
+        eyebrow,
+        { opacity: 0, y: 10 },
+        { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' },
+        3.62,
+      )
+      .fromTo(
+        rahul,
+        { clipPath: 'inset(-18% 100% -24% -6%)', opacity: 0.92 },
+        { clipPath: 'inset(-18% -8% -24% -6%)', opacity: 1, duration: 0.78, ease: 'power1.inOut' },
+        3.78,
+      )
+      .set(wedsWrap, { opacity: 1 }, 4.5)
+      .fromTo(
+        [wedsRuleLeft, wedsRuleRight],
+        { scaleX: 0, opacity: 0 },
+        { scaleX: 1, opacity: 1, duration: 0.45, ease: 'power2.out' },
+        4.52,
+      )
+      .fromTo(
+        weds,
+        { clipPath: 'inset(-18% 100% -24% -8%)', opacity: 0.92 },
+        { clipPath: 'inset(-18% -10% -24% -8%)', opacity: 1, duration: 0.52, ease: 'power1.inOut' },
+        4.54,
+      )
+      .fromTo(
+        oviya,
+        { clipPath: 'inset(-18% 100% -24% -6%)', opacity: 0.92 },
+        { clipPath: 'inset(-18% -8% -24% -6%)', opacity: 1, duration: 0.78, ease: 'power1.inOut' },
+        5.06,
+      )
+      .fromTo(
+        meta,
+        { opacity: 0, y: 12 },
+        { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' },
+        5.78,
+      )
+
+      // Step 9 — Brief savor hold, then seamless handoff straight into HeroSection
+      .call(() => document.dispatchEvent(new CustomEvent('ro-wedding-hero-reveal')), [], 6.6)
+      .to(envelope, { opacity: 0, duration: 0.25, ease: 'power2.out' }, 6.5)
+      .to(heroPaper, { opacity: 0, duration: 0.65, ease: 'power2.inOut' }, 6.68)
+      .to(overlay, { opacity: 0, duration: 0.65, ease: 'power2.inOut' }, 6.72);
   }, [finishIntro, isAnimating, layerError, prefersReducedMotion]);
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
@@ -194,12 +352,14 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
       className="fixed inset-0 overflow-hidden select-none"
       style={{ zIndex: 'var(--z-modal)' }}
     >
+      {/* Deep maroon velvet backdrop that shifts smoothly to warm ivory */}
       <div
         ref={fieldRef}
         aria-hidden="true"
         className="envelope-intro-field pointer-events-none absolute inset-0"
       />
       <div
+        ref={embroideryRef}
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-12"
         style={{
@@ -209,10 +369,7 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
           backgroundRepeat: 'repeat',
         }}
       />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[#1D080E]/20"
-      />
+
       {layerError ? (
         <button
           type="button"
@@ -225,110 +382,194 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
         <div
           role="button"
           tabIndex={0}
-          aria-label="Open invitation"
+          aria-label="Open wedding invitation"
           onClick={handleOpen}
           onKeyDown={handleKeyDown}
-          className="envelope-artwork cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-6 focus-visible:outline-[#C7AA73]"
+          className="envelope-hinged-stage cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-6 focus-visible:outline-[#FFD86A]"
         >
-          <div ref={envelopeRef} className="relative z-30 h-full w-full will-change-transform">
-            <img
-              ref={backRef}
-              src="/images/envelope/back.png"
-              alt=""
-              onError={() => setLayerError(true)}
-              className="envelope-layer pointer-events-none absolute inset-0 z-0 h-full w-full"
-            />
-            <img
+          <div ref={envelopeRef} className="relative h-full w-full will-change-[transform,opacity]">
+            {/* 1. Deep velvet envelope interior cavity (revealed when top flap lifts) */}
+            <div
+              aria-hidden="true"
+              className="envelope-interior pointer-events-none absolute inset-x-0 top-0 z-10 h-[32%] overflow-hidden"
+            >
+              <div className="envelope-interior-liner absolute inset-[2px] border border-[#C7AA73]/30" />
+            </div>
+
+            {/* 2. Decorated warm ivory cotton invitation card tucked inside the pocket */}
+            <div
               ref={cardRef}
-              src="/images/envelope/card.png"
+              aria-hidden="true"
+              className="envelope-invitation-card pointer-events-none invisible absolute right-[4.5%] left-[4.5%] top-[21.5%] z-20 h-[72%] overflow-hidden will-change-transform"
+            >
+              <div
+                className="pointer-events-none absolute inset-0 opacity-[0.18]"
+                style={{
+                  backgroundImage: 'url(/images/art/embroidery-pattern.svg)',
+                  backgroundSize: '180px 180px',
+                  backgroundPosition: 'center',
+                }}
+              />
+              <div className="absolute inset-[8px] border border-[#C7AA73]/55 sm:inset-[10px]" />
+              <div className="absolute inset-[13px] border border-[#9A7137]/28 sm:inset-[15px]" />
+              {/* Subtle hanging garland & top temple motif glimpsed as the card glides out */}
+              <img
+                src="/images/art/leaves.webp"
+                alt=""
+                draggable={false}
+                className="absolute top-0 left-[-6%] w-[46%] object-contain opacity-75"
+              />
+              <img
+                src="/images/art/leaves.webp"
+                alt=""
+                draggable={false}
+                className="absolute top-0 right-[-6%] w-[46%] -scale-x-100 object-contain opacity-75"
+              />
+              <div className="relative z-10 flex flex-col items-center pt-5 sm:pt-7">
+                <div className="flex items-center gap-2 text-[#9A7137]/85">
+                  <span className="h-px w-6 bg-gradient-to-r from-transparent to-[#9A7137]/65 sm:w-9" />
+                  <svg width="16" height="10" viewBox="0 0 24 14" fill="none">
+                    <path d="M2 7L5 4L8 7L5 10Z" stroke="currentColor" strokeWidth="1" />
+                    <path
+                      d="M12 1.5C13.8 4 13.8 6.5 12 8.5C10.2 6.5 10.2 4 12 1.5Z"
+                      stroke="currentColor"
+                      strokeWidth="1"
+                    />
+                    <path d="M16 7L19 4L22 7L19 10Z" stroke="currentColor" strokeWidth="1" />
+                  </svg>
+                  <span className="h-px w-6 bg-gradient-to-l from-transparent to-[#9A7137]/65 sm:w-9" />
+                </div>
+              </div>
+            </div>
+
+            {/* 3. Intact lower envelope pocket wall (original embroidery, kolam, borders, paper texture) */}
+            <img
+              src="/images/envelope/pocket-hinged.webp"
               alt=""
               onError={() => setLayerError(true)}
-              className="envelope-layer pointer-events-none absolute inset-0 z-10 h-full w-full drop-shadow-[0_12px_18px_rgba(20,5,9,0.55)] will-change-transform"
+              draggable={false}
+              className="pointer-events-none absolute inset-0 z-30 h-full w-full object-fill drop-shadow-[0_26px_48px_rgba(12,3,6,0.65)]"
             />
-            <img
-              ref={linerRef}
-              src="/images/envelope/liner.png"
-              alt=""
-              className="envelope-layer pointer-events-none absolute inset-0 z-20 h-full w-full opacity-0"
-            />
-            <img
-              ref={leftRef}
-              src="/images/envelope/left.png"
-              alt=""
-              className="envelope-layer pointer-events-none absolute inset-0 z-30 h-full w-full will-change-transform"
-              style={{ transformOrigin: 'left center', transformStyle: 'preserve-3d' }}
-            />
-            <img
-              ref={rightRef}
-              src="/images/envelope/right.png"
-              alt=""
-              className="envelope-layer pointer-events-none absolute inset-0 z-30 h-full w-full will-change-transform"
-              style={{ transformOrigin: 'right center', transformStyle: 'preserve-3d' }}
-            />
-            <img
-              ref={bottomRef}
-              src="/images/envelope/bottom.png"
-              alt=""
-              className="envelope-layer pointer-events-none absolute inset-0 z-40 h-full w-full will-change-transform"
-              style={{ transformOrigin: 'bottom center', transformStyle: 'preserve-3d' }}
-            />
+
+            {/* 4. Hinged top temple flap (rotates 0° -> -165° on top edge, ivory silk liner on back face) */}
             <div
               ref={flapRef}
-              className="pointer-events-none absolute inset-0 z-50 origin-top will-change-transform"
-              style={{ transformStyle: 'preserve-3d' }}
+              className="envelope-hinged-flap pointer-events-none absolute inset-x-0 top-0 z-40 h-[23.479%] will-change-transform"
             >
               <img
-                src="/images/envelope/flap.png"
+                src="/images/envelope/flap-hinged.webp"
                 alt=""
-                className="envelope-layer h-full w-full"
+                onError={() => setLayerError(true)}
+                draggable={false}
+                className="envelope-flap-face absolute inset-0 h-full w-full object-fill drop-shadow-[0_10px_16px_rgba(10,2,5,0.45)]"
+              />
+              <img
+                src="/images/envelope/flap-liner.webp"
+                alt=""
+                draggable={false}
+                className="envelope-flap-back absolute inset-0 h-full w-full object-fill"
               />
             </div>
-            <img
+
+            {/* 5. Floating shiny Royal Gold cursive initials ("R & O") — NO circle */}
+            <RoyalGoldSeal
               ref={sealRef}
-              src="/images/envelope/seal.png"
-              alt=""
-              className="envelope-layer envelope-seal pointer-events-none absolute inset-0 z-[60] h-full w-full will-change-transform"
+              glowRef={sealGlowRef}
+              burstShineRef={sealBurstRef}
             />
           </div>
         </div>
       )}
 
-      <div ref={glowRef} aria-hidden="true" className="envelope-reveal-glow pointer-events-none absolute inset-0 z-20" />
-
-      <div ref={templeRevealRef} aria-hidden="true" className="temple-wedding-reveal pointer-events-none absolute inset-0 z-[70]">
-        <img
-          src="/images/illustrations/hero-temple.webp"
-          alt=""
-          className="temple-wedding-reveal-art absolute inset-1/2 -translate-x-1/2 -translate-y-1/2"
-        />
-        <div ref={templeCopyRef} className="temple-wedding-reveal-copy absolute inset-x-0 top-[43%] flex -translate-y-1/2 flex-col items-center text-center">
-          <p className="mb-1 font-sans text-[9px] font-medium tracking-[0.4em] text-[#8F6526] uppercase sm:text-xs">A sacred beginning</p>
-          <h1 className="font-script text-[clamp(4.4rem,18vw,10rem)] leading-[0.72] text-[#4A121D] drop-shadow-[0_2px_10px_rgba(255,248,236,0.92)]">
-            <span className="block">{SITE_CONTENT.couple.groomShort}</span>
-            <span className="my-3 block font-display text-[clamp(1.15rem,4vw,2rem)] italic leading-none text-[#9A7137]">{SITE_CONTENT.hero.scriptWord}</span>
-            <span className="block">{SITE_CONTENT.couple.brideShort}</span>
-          </h1>
+      {/* Viewport-level temple-framed invitation sheet with cursive handwriting animation */}
+      <div
+        ref={heroPaperRef}
+        aria-hidden="true"
+        className="envelope-hero-paper pointer-events-none fixed hidden z-[55] overflow-hidden will-change-[left,top,width,height,border-radius,opacity]"
+      >
+        <div ref={decorRef} className="absolute inset-0 opacity-0 will-change-[transform,opacity]">
+          <TempleRevealDecor />
         </div>
-        <div ref={templeMetaRef} className="temple-wedding-reveal-meta absolute inset-x-0 bottom-[9%] flex flex-col items-center text-center">
-          <span className="mb-2 h-px w-16 bg-[#B99A66]/70" />
-          <p className="font-sans text-[10px] font-medium tracking-[0.32em] text-[#4A121D] uppercase sm:text-xs">18 February 2027</p>
-          <p className="mt-1 font-display text-sm italic text-[#8F6526] sm:text-base">With the blessings of our families</p>
+
+        {/* Centered big cursive calligraphy: "Rahul Weds Oviya" written left-to-right */}
+        <div className="relative z-10 flex h-full w-full flex-col items-center justify-center px-8 text-center">
+          <p
+            ref={eyebrowRef}
+            className="mb-4 font-sans text-[10px] font-medium tracking-[0.34em] text-[#8F6526] uppercase opacity-0 sm:mb-5 sm:text-xs"
+          >
+            {SITE_CONTENT.families.eyebrow} Our Families
+          </p>
+
+          <div className="flex flex-col items-center">
+            <span
+              ref={rahulRef}
+              className="calligraphy-write block px-5 pb-1 font-script text-[clamp(4.2rem,15.5vw,7.4rem)] leading-[0.98] text-[#4A121D] opacity-0 [text-shadow:0_2px_16px_rgba(255,250,236,0.92)]"
+            >
+              {SITE_CONTENT.couple.groomShort}
+            </span>
+
+            <div
+              ref={wedsWrapRef}
+              className="my-2 flex items-center justify-center gap-3 opacity-0 sm:my-3 sm:gap-5"
+            >
+              <span
+                ref={wedsRuleLeftRef}
+                className="h-px w-9 origin-right bg-gradient-to-l from-[#9A7137]/80 to-transparent sm:w-16"
+              />
+              <span
+                ref={wedsRef}
+                className="calligraphy-write block px-3 font-script text-[clamp(2.3rem,7.2vw,3.6rem)] leading-[1.08] text-[#9A7137] [text-shadow:0_1px_12px_rgba(255,250,236,0.92)]"
+              >
+                {SITE_CONTENT.hero.scriptWord}
+              </span>
+              <span
+                ref={wedsRuleRightRef}
+                className="h-px w-9 origin-left bg-gradient-to-r from-[#9A7137]/80 to-transparent sm:w-16"
+              />
+            </div>
+
+            <span
+              ref={oviyaRef}
+              className="calligraphy-write block px-5 pb-1 font-script text-[clamp(4.2rem,15.5vw,7.4rem)] leading-[0.98] text-[#4A121D] opacity-0 [text-shadow:0_2px_16px_rgba(255,250,236,0.92)]"
+            >
+              {SITE_CONTENT.couple.brideShort}
+            </span>
+          </div>
+
+          <div
+            ref={metaRef}
+            className="mt-5 flex flex-col items-center opacity-0 sm:mt-7"
+          >
+            <img
+              src="/images/art/flourish-1.webp"
+              alt=""
+              draggable={false}
+              className="h-7 w-auto object-contain opacity-90 sm:h-8"
+            />
+            <p className="mt-2 font-sans text-[11px] font-semibold tracking-[0.28em] text-[#4A121D] uppercase sm:text-xs">
+              {SITE_CONTENT.venue.weddingDate}
+            </p>
+            <p className="mt-1 font-display text-sm italic tracking-[0.06em] text-[#765523] sm:text-base">
+              {SITE_CONTENT.opening.subtitle}
+            </p>
+          </div>
         </div>
       </div>
 
+      {/* Tap hint positioned cleanly below the envelope frame */}
       <p
         ref={hintRef}
-        className="fixed bottom-20 left-1/2 z-40 -translate-x-1/2 animate-pulse whitespace-nowrap font-sans text-[10px] font-light tracking-[0.28em] text-[#FBF4E4]/85 uppercase motion-reduce:animate-none"
+        className="envelope-tap-hint fixed left-1/2 z-40 -translate-x-1/2 animate-pulse whitespace-nowrap font-sans text-[10px] font-light tracking-[0.3em] text-[#FBF4E4]/85 uppercase motion-reduce:animate-none"
       >
-        Tap to open
+        Tap the initials to open
       </p>
 
-      {/* Skip link after 1.5s */}
+      {/* Skip link after 1.2s */}
       {showSkip && !isAnimating && (
         <button
           type="button"
           onClick={handleSkip}
-          className="fixed bottom-5 left-1/2 z-50 -translate-x-1/2 cursor-pointer px-4 py-2 font-sans text-[10px] tracking-[0.24em] text-[#FBF4E4]/75 uppercase transition-colors hover:text-[#D8C297] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C7AA73]"
+          className="fixed bottom-4 left-1/2 z-[60] -translate-x-1/2 cursor-pointer px-4 py-2 font-sans text-[10px] tracking-[0.26em] text-[#E4D1A8]/80 uppercase transition-colors hover:text-[#FFF5C6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFD86A]"
         >
           Skip
         </button>

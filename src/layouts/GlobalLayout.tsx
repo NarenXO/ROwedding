@@ -4,9 +4,10 @@ import { AmbientBackground, ScrollProgressHairline } from '@/components';
 export interface GlobalLayoutProps {
   children: ReactNode;
   loadingScreen?: ReactNode;
+  envelopeIntro?: ReactNode;
 }
 
-export function GlobalLayout({ children, loadingScreen }: GlobalLayoutProps) {
+export function GlobalLayout({ children, loadingScreen, envelopeIntro }: GlobalLayoutProps) {
   return (
     <div className="relative min-h-dvh w-full bg-transparent text-text-primary antialiased">
       <AmbientBackground />
@@ -19,10 +20,11 @@ export function GlobalLayout({ children, loadingScreen }: GlobalLayoutProps) {
           Skip to main content
         </a>
       </header>
-      {loadingScreen}
       <div className="relative" style={{ zIndex: 'var(--z-content)' }}>
         {children}
       </div>
+      {envelopeIntro}
+      {loadingScreen}
     </div>
   );
 }
