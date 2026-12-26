@@ -16,7 +16,8 @@ export interface EventDetails {
 export interface VenueEventDetails {
   title: string;
   date: string;
-  time: string;
+  time?: string;
+  timings?: readonly EventTimingItem[];
 }
 
 export interface VenueDetails {
@@ -268,7 +269,14 @@ export const SITE_CONTENT = {
           'https://www.google.com/maps/dir/?api=1&destination=Sam+Mahal%2C+Ambattur%2C+Chennai',
         embedUrl: 'https://www.google.com/maps?q=Sam+Mahal%2C+Ambattur%2C+Chennai&output=embed',
         events: [
-          { title: 'Engagement / Reception', date: '17 February 2027', time: '4:00 PM onwards' },
+          {
+            title: 'Engagement / Reception',
+            date: '17 February 2027',
+            timings: [
+              { label: 'Engagement', time: '4:00 PM onwards' },
+              { label: 'Reception', time: '6:30 PM onwards' },
+            ],
+          },
           { title: 'Wedding', date: '18 February 2027', time: '9:00 AM – 10:00 AM' },
         ],
       },
