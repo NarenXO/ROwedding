@@ -280,12 +280,333 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .royal-initials-sheen {
+  .royal-initials-sheen,
+  .garland-sway-left,
+  .garland-sway-right,
+  .temple-petal,
+  .murugan-halo-pulse,
+  .homam-fire-glow,
+  .homam-mote,
+  .sky-sun-pulse,
+  .sky-sunbeams,
+  .sky-cloud-drift,
+  .sky-bird-glide,
+  .sky-bird-flap,
+  .temple-palm-sway-left,
+  .temple-palm-sway-right,
+  .temple-bell-swing,
+  .temple-lamp-glow,
+  .temple-flame-tongue {
     animation: none;
   }
 
   .calligraphy-write {
     clip-path: none;
+  }
+}
+
+/* ── Constant Flowing Temple Morning Sky & Courtyard Animations ──────── */
+.sky-sun-pulse {
+  animation: sun-breathe 6.5s ease-in-out infinite;
+}
+
+@keyframes sun-breathe {
+  0%,
+  100% {
+    transform: scale(0.95);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+.sky-sunbeams {
+  animation: sunbeams-rotate 90s linear infinite;
+}
+
+@keyframes sunbeams-rotate {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.sky-cloud-drift {
+  animation: cloud-drift var(--cloud-duration, 62s) linear infinite;
+  animation-delay: var(--cloud-delay, 0s);
+}
+
+@keyframes cloud-drift {
+  0% {
+    transform: translate3d(-26vw, 0, 0);
+  }
+  100% {
+    transform: translate3d(126vw, 0, 0);
+  }
+}
+
+.sky-bird-glide {
+  animation: bird-glide var(--bird-duration, 28s) linear infinite;
+  animation-delay: var(--bird-delay, 0s);
+}
+
+@keyframes bird-glide {
+  0% {
+    transform: translate3d(-12vw, 0, 0);
+    opacity: 0;
+  }
+  8%,
+  92% {
+    opacity: 0.62;
+  }
+  50% {
+    transform: translate3d(52vw, -14px, 0);
+  }
+  100% {
+    transform: translate3d(114vw, 6px, 0);
+    opacity: 0;
+  }
+}
+
+.sky-bird-flap {
+  transform-origin: center;
+  animation: bird-flap 1.15s ease-in-out infinite;
+}
+
+@keyframes bird-flap {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.35);
+  }
+}
+
+.temple-palm-sway-left {
+  transform-origin: 50% 92%;
+  animation: palm-sway-l 8.4s ease-in-out infinite;
+}
+
+.temple-palm-sway-right {
+  transform-origin: 50% 92%;
+  animation: palm-sway-r 9.2s ease-in-out infinite;
+}
+
+@keyframes palm-sway-l {
+  0%,
+  100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(2.1deg);
+  }
+}
+
+@keyframes palm-sway-r {
+  0%,
+  100% {
+    transform: scaleX(-1) rotate(-1.8deg);
+  }
+  50% {
+    transform: scaleX(-1) rotate(1.9deg);
+  }
+}
+
+.temple-bell-swing {
+  transform-origin: 50% 0%;
+  animation: bell-swing var(--bell-duration, 5.2s) ease-in-out infinite;
+  animation-delay: var(--bell-delay, 0s);
+}
+
+@keyframes bell-swing {
+  0%,
+  100% {
+    transform: rotate(-3.5deg);
+  }
+  50% {
+    transform: rotate(3.5deg);
+  }
+}
+
+.temple-lamp-glow {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 214, 118, 0.72) 0%,
+    rgba(242, 152, 52, 0.28) 44%,
+    transparent 74%
+  );
+  animation: lamp-flicker var(--lamp-duration, 2.4s) ease-in-out infinite;
+  animation-delay: var(--lamp-delay, 0s);
+}
+
+@keyframes lamp-flicker {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(0.92);
+    opacity: 0.6;
+  }
+  28% {
+    transform: translate(-50%, -50%) scale(1.1);
+    opacity: 0.92;
+  }
+  58% {
+    transform: translate(-50%, -50%) scale(0.98);
+    opacity: 0.72;
+  }
+  82% {
+    transform: translate(-50%, -50%) scale(1.06);
+    opacity: 0.86;
+  }
+}
+
+.temple-flame-tongue {
+  transform-origin: 50% 90%;
+  animation: flame-dance 1.9s ease-in-out infinite;
+}
+
+@keyframes flame-dance {
+  0%,
+  100% {
+    transform: scale(1, 1) skewX(0deg);
+  }
+  25% {
+    transform: scale(0.94, 1.09) skewX(3deg);
+  }
+  55% {
+    transform: scale(1.05, 0.94) skewX(-2.5deg);
+  }
+  80% {
+    transform: scale(0.96, 1.06) skewX(1.5deg);
+  }
+}
+
+/* ── Constant Flowing Temple Breeze & Sacred Glow Animations ──────────── */
+.garland-sway-left {
+  transform-origin: 45% 0%;
+  animation: garland-sway-l 6.4s ease-in-out infinite;
+}
+
+.garland-sway-right {
+  transform-origin: 55% 0%;
+  animation: garland-sway-r 7.2s ease-in-out infinite;
+}
+
+@keyframes garland-sway-l {
+  0%,
+  100% {
+    transform: rotate(-1.8deg);
+  }
+  50% {
+    transform: rotate(2.4deg);
+  }
+}
+
+@keyframes garland-sway-r {
+  0%,
+  100% {
+    transform: scaleX(-1) rotate(-2.1deg);
+  }
+  50% {
+    transform: scaleX(-1) rotate(2.2deg);
+  }
+}
+
+.temple-petal {
+  opacity: 0;
+  animation: petal-drift 14s linear infinite;
+}
+
+@keyframes petal-drift {
+  0% {
+    transform: translate3d(0, -4vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.62;
+  }
+  55% {
+    transform: translate3d(var(--petal-drift, 30px), 52vh, 0) rotate(var(--petal-rot, 120deg));
+    opacity: 0.55;
+  }
+  92% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(calc(var(--petal-drift, 30px) * -0.4), 104vh, 0)
+      rotate(calc(var(--petal-rot, 120deg) * 1.8));
+    opacity: 0;
+  }
+}
+
+.murugan-halo-pulse {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 232, 152, 0.58) 0%,
+    rgba(232, 188, 92, 0.24) 44%,
+    transparent 72%
+  );
+  animation: murugan-breathe 5.5s ease-in-out infinite;
+}
+
+@keyframes murugan-breathe {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(0.95);
+    opacity: 0.48;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.1);
+    opacity: 0.85;
+  }
+}
+
+.homam-fire-glow {
+  background: radial-gradient(
+    circle at 50% 55%,
+    rgba(255, 200, 92, 0.42) 0%,
+    rgba(240, 132, 42, 0.2) 45%,
+    transparent 75%
+  );
+  animation: homam-flicker 2.8s ease-in-out infinite;
+}
+
+@keyframes homam-flicker {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(0.95);
+    opacity: 0.52;
+  }
+  33% {
+    transform: translate(-50%, -50%) scale(1.08);
+    opacity: 0.84;
+  }
+  66% {
+    transform: translate(-50%, -50%) scale(1.01);
+    opacity: 0.64;
+  }
+}
+
+.homam-mote {
+  opacity: 0;
+  animation: mote-rise 5s ease-out infinite;
+}
+
+@keyframes mote-rise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.7);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.82;
+  }
+  100% {
+    transform: translate3d(4px, -78px, 0) scale(0.35);
+    opacity: 0;
   }
 }
 
@@ -405,7 +726,7 @@
   position: relative;
 }
 
-#main-content > section::after,
+#main-content > section:not(#hero)::after,
 #main-content > footer::after {
   position: absolute;
   z-index: 5;

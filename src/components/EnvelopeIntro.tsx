@@ -16,7 +16,9 @@ const LAYER_URLS = [
   '/images/art/leaves.webp',
   '/images/art/lamp-kolam.webp',
   '/images/art/flourish-1.webp',
-  '/images/illustrations/hero-temple.webp',
+  '/images/art/palms.webp',
+  '/images/art/hero-arch-cutout.webp',
+  '/images/art/murugar-sketch.webp',
 ] as const;
 
 const hasOpenedInSession = (): boolean => {
@@ -179,56 +181,56 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
     const tl = gsap.timeline({ onComplete: finishIntro });
     timelineRef.current = tl;
 
-    // Step 1 — 0.00s -> 0.20s: Crisp tactile press on the shiny gold initials & hint fades
-    tl.to(hint, { opacity: 0, y: 8, duration: 0.2, ease: 'power2.out' }, 0)
-      .to(seal, { scale: 0.94, duration: 0.1, ease: 'power2.in' }, 0)
-      .to(seal, { scale: 1, duration: 0.1, ease: 'power2.out' }, 0.1)
+    // Step 1 — 0.00s -> 0.28s: Gentle tactile press on the shiny gold initials & hint fades
+    tl.to(hint, { opacity: 0, y: 8, duration: 0.28, ease: 'power2.out' }, 0)
+      .to(seal, { scale: 0.94, duration: 0.14, ease: 'power2.in' }, 0)
+      .to(seal, { scale: 1, duration: 0.14, ease: 'power2.out' }, 0.14)
 
-      // Step 2 — 0.20s -> 0.60s: Radiant gold aura blooms & bright foil shine sweeps across R&O
+      // Step 2 — 0.28s -> 0.85s: Radiant gold aura blooms & glossy shine sweeps across R&O
       .to(
         sealGlow,
-        { opacity: 0.95, scale: 1.38, duration: 0.32, ease: 'power2.out' },
-        0.2,
+        { opacity: 0.95, scale: 1.38, duration: 0.42, ease: 'power2.out' },
+        0.28,
       )
       .fromTo(
         sealBurst,
         { backgroundPosition: '150% 50%', opacity: 0 },
-        { backgroundPosition: '-50% 50%', opacity: 1, duration: 0.4, ease: 'power2.inOut' },
-        0.2,
+        { backgroundPosition: '-50% 50%', opacity: 1, duration: 0.56, ease: 'power2.inOut' },
+        0.28,
       )
-      .to(sealGlow, { opacity: 0.45, duration: 0.2, ease: 'power2.inOut' }, 0.46)
+      .to(sealGlow, { opacity: 0.45, duration: 0.28, ease: 'power2.inOut' }, 0.65)
 
-      // Step 3 — 0.60s -> 0.90s: Gold initials dissolve gracefully (no shrink, no explode)
-      .to(seal, { opacity: 0, duration: 0.3, ease: 'power2.inOut' }, 0.6)
+      // Step 3 — 0.85s -> 1.30s: Gold initials dissolve gracefully (no shrink, no explode)
+      .to(seal, { opacity: 0, duration: 0.45, ease: 'power2.inOut' }, 0.85)
 
-      // Step 4 — 0.90s -> 1.70s: Upper temple flap hinges open 0° -> -165° on top edge
-      // Midpoint -90° (1.30s) drops zIndex cleanly behind the emerging card.
+      // Step 4 — 1.30s -> 2.45s: Upper temple flap hinges open 0° -> -165° on top edge
+      // Midpoint -90° (1.875s) drops zIndex cleanly behind the emerging card.
       .to(
         flap,
         {
           rotationX: -165,
-          duration: 0.8,
+          duration: 1.15,
           ease: 'power2.inOut',
         },
-        0.9,
+        1.3,
       )
-      .set(card, { visibility: 'visible' }, 1.05)
-      .set(flap, { zIndex: 15 }, 1.3)
+      .set(card, { visibility: 'visible' }, 1.5)
+      .set(flap, { zIndex: 15 }, 1.88)
 
-      // Step 5 — 1.90s -> 3.10s (0.2s pause after flap opens):
-      // Invitation slides naturally upward 110% out of the pocket while envelope remains steady.
+      // Step 5 — 2.80s -> 4.35s (0.35s calm pause after flap opens):
+      // Invitation slides smoothly upward 110% out of the pocket while envelope stays grounded.
       .to(
         card,
         {
           yPercent: -110,
-          duration: 1.2,
+          duration: 1.55,
           ease: 'power4.out',
         },
-        1.9,
+        2.8,
       )
 
-      // Step 6 — 3.08s: Pixel-exact handoff to viewport-level decorated reveal sheet
-      // so the envelope can independently move downward 80px and fade to opacity 0.2.
+      // Step 6 — 4.33s: Pixel-exact handoff to viewport-level decorated reveal sheet
+      // so the envelope can independently drift downward 80px and fade to opacity 0.2.
       .call(
         () => {
           const rect = card.getBoundingClientRect();
@@ -244,31 +246,31 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
           gsap.set(card, { opacity: 0 });
         },
         [],
-        3.08,
+        4.33,
       )
 
-      // Step 7 — 3.10s -> 3.65s: Envelope drifts downward +80px & fades to 0.2;
+      // Step 7 — 4.35s -> 5.20s: Envelope settles down +80px & fades to 0.2;
       // background shifts deep maroon -> warm ivory; decorated temple reveal sheet fills viewport.
       .to(
         envelope,
         {
           y: 80,
           opacity: 0.2,
-          duration: 0.5,
+          duration: 0.85,
           ease: 'power2.inOut',
         },
-        3.1,
+        4.35,
       )
-      .to(embroidery, { opacity: 0, duration: 0.5, ease: 'power2.inOut' }, 3.1)
+      .to(embroidery, { opacity: 0, duration: 0.85, ease: 'power2.inOut' }, 4.35)
       .to(
         field,
         {
           backgroundColor: '#FBF4E4',
           backgroundImage: 'none',
-          duration: 0.5,
+          duration: 0.85,
           ease: 'power2.inOut',
         },
-        3.1,
+        4.35,
       )
       .to(
         heroPaper,
@@ -278,63 +280,63 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
           width: () => window.innerWidth,
           height: () => window.innerHeight,
           borderRadius: 0,
-          duration: 0.55,
+          duration: 0.85,
           ease: 'power3.inOut',
         },
-        3.1,
+        4.35,
       )
-      // Fade in the rich temple side borders, gopurams, jasmine garlands, and brass lamps
+      // Fade in the rich temple side borders, mandapam, gopurams, garlands, and brass lamps
       .fromTo(
         decor,
         { opacity: 0, scale: 1.03 },
-        { opacity: 1, scale: 1, duration: 0.72, ease: 'power2.out' },
-        3.35,
+        { opacity: 1, scale: 1, duration: 1.05, ease: 'power2.out' },
+        4.7,
       )
 
-      // Step 8 — Big cursive handwriting write-on animation: "Rahul Weds Oviya"
+      // Step 8 — Unhurried cursive handwriting write-on animation: "Rahul Weds Oviya"
       .fromTo(
         eyebrow,
         { opacity: 0, y: 10 },
-        { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' },
-        3.62,
+        { opacity: 1, y: 0, duration: 0.75, ease: 'power2.out' },
+        5.15,
       )
       .fromTo(
         rahul,
         { clipPath: 'inset(-18% 100% -24% -6%)', opacity: 0.92 },
-        { clipPath: 'inset(-18% -8% -24% -6%)', opacity: 1, duration: 0.78, ease: 'power1.inOut' },
-        3.78,
+        { clipPath: 'inset(-18% -8% -24% -6%)', opacity: 1, duration: 1.1, ease: 'power1.inOut' },
+        5.45,
       )
-      .set(wedsWrap, { opacity: 1 }, 4.5)
+      .set(wedsWrap, { opacity: 1 }, 6.62)
       .fromTo(
         [wedsRuleLeft, wedsRuleRight],
         { scaleX: 0, opacity: 0 },
-        { scaleX: 1, opacity: 1, duration: 0.45, ease: 'power2.out' },
-        4.52,
+        { scaleX: 1, opacity: 1, duration: 0.65, ease: 'power2.out' },
+        6.64,
       )
       .fromTo(
         weds,
         { clipPath: 'inset(-18% 100% -24% -8%)', opacity: 0.92 },
-        { clipPath: 'inset(-18% -10% -24% -8%)', opacity: 1, duration: 0.52, ease: 'power1.inOut' },
-        4.54,
+        { clipPath: 'inset(-18% -10% -24% -8%)', opacity: 1, duration: 0.7, ease: 'power1.inOut' },
+        6.65,
       )
       .fromTo(
         oviya,
         { clipPath: 'inset(-18% 100% -24% -6%)', opacity: 0.92 },
-        { clipPath: 'inset(-18% -8% -24% -6%)', opacity: 1, duration: 0.78, ease: 'power1.inOut' },
-        5.06,
+        { clipPath: 'inset(-18% -8% -24% -6%)', opacity: 1, duration: 1.1, ease: 'power1.inOut' },
+        7.45,
       )
       .fromTo(
         meta,
         { opacity: 0, y: 12 },
-        { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' },
-        5.78,
+        { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out' },
+        8.55,
       )
 
-      // Step 9 — Brief savor hold, then seamless handoff straight into HeroSection
-      .call(() => document.dispatchEvent(new CustomEvent('ro-wedding-hero-reveal')), [], 6.6)
-      .to(envelope, { opacity: 0, duration: 0.25, ease: 'power2.out' }, 6.5)
-      .to(heroPaper, { opacity: 0, duration: 0.65, ease: 'power2.inOut' }, 6.68)
-      .to(overlay, { opacity: 0, duration: 0.65, ease: 'power2.inOut' }, 6.72);
+      // Step 9 — Generous calm reading hold (1.4s), then unhurried crossfade into HeroSection
+      .call(() => document.dispatchEvent(new CustomEvent('ro-wedding-hero-reveal')), [], 10.65)
+      .to(envelope, { opacity: 0, duration: 0.35, ease: 'power2.out' }, 10.45)
+      .to(heroPaper, { opacity: 0, duration: 1.0, ease: 'power2.inOut' }, 10.68)
+      .to(overlay, { opacity: 0, duration: 1.0, ease: 'power2.inOut' }, 10.72);
   }, [finishIntro, isAnimating, layerError, prefersReducedMotion]);
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {

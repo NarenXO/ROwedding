@@ -144,24 +144,24 @@ export function TempleRevealDecor() {
         className="absolute right-[-12%] bottom-[3%] w-[48vw] max-w-[345px] -scale-x-100 object-contain opacity-[0.34] sm:right-[-3%] sm:bottom-[3%] sm:w-[33vw] sm:opacity-[0.4] md:right-[2%]"
       />
 
-      {/* Banana leaf & hanging jasmine garlands draping across top-left, top-center, and top-right */}
+      {/* Banana leaf & hanging jasmine garlands draping across top-left, top-center, and top-right with soft wind sway */}
       <img
         src="/images/art/leaves.webp"
         alt=""
         draggable={false}
-        className="absolute top-[-1%] left-[-4%] w-[44vw] max-w-[290px] object-contain opacity-[0.82] sm:left-0 sm:w-[27vw]"
+        className="garland-sway-left absolute top-[-1%] left-[-4%] w-[44vw] max-w-[290px] object-contain opacity-[0.82] will-change-transform sm:left-0 sm:w-[27vw]"
       />
       <img
         src="/images/art/leaves.webp"
         alt=""
         draggable={false}
-        className="absolute top-[-3%] left-1/2 hidden w-[26vw] max-w-[260px] -translate-x-1/2 object-contain opacity-[0.45] md:block"
+        className="garland-sway-left absolute top-[-3%] left-1/2 hidden w-[26vw] max-w-[260px] -translate-x-1/2 object-contain opacity-[0.45] will-change-transform md:block"
       />
       <img
         src="/images/art/leaves.webp"
         alt=""
         draggable={false}
-        className="absolute top-[-1%] right-[-4%] w-[44vw] max-w-[290px] -scale-x-100 object-contain opacity-[0.82] sm:right-0 sm:w-[27vw]"
+        className="garland-sway-right absolute top-[-1%] right-[-4%] w-[44vw] max-w-[290px] -scale-x-100 object-contain opacity-[0.82] will-change-transform sm:right-0 sm:w-[27vw]"
       />
 
       {/* Traditional antique-gold brass kuthuvilakku temple lamps grounding both bottom corners */}
