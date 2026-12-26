@@ -1,8 +1,14 @@
+export interface EventTimingItem {
+  label?: string;
+  time: string;
+}
+
 export interface EventDetails {
   id: string;
   title: string;
   date: string;
   time?: string;
+  timings?: readonly EventTimingItem[];
   venueLines: readonly string[];
   hasDividerAfter?: boolean;
 }
@@ -195,7 +201,10 @@ export const SITE_CONTENT = {
         id: 'engagement',
         title: 'Engagement / Reception',
         date: '17 February 2027',
-        time: '4:00 PM onwards',
+        timings: [
+          { label: 'Engagement', time: '4:00 PM onwards' },
+          { label: 'Reception', time: '6:30 PM onwards' },
+        ],
         venueLines: ['Sam Mahal', 'Ambattur', 'Chennai'],
         hasDividerAfter: true,
       },

@@ -78,13 +78,13 @@
 
 .envelope-hinged-stage {
   position: absolute;
-  top: 52%;
+  top: 50%;
   left: 50%;
   z-index: 20;
-  width: min(84vw, calc(70svh * 1080 / 1874));
-  height: min(70svh, calc(84vw * 1874 / 1080));
-  max-width: 420px;
-  max-height: 728px;
+  width: min(72vw, calc(60svh * 1080 / 1874));
+  height: min(60svh, calc(72vw * 1874 / 1080));
+  max-width: 380px;
+  max-height: 660px;
   aspect-ratio: 1080 / 1874;
   perspective: 1400px;
   transform-style: preserve-3d;
@@ -134,10 +134,9 @@
 }
 
 .envelope-intro-field {
-  background-color: #2f1014;
+  background-color: #f3e6cd;
   background-image:
-    radial-gradient(ellipse 68% 54% at 50% 50%, rgba(252, 212, 151, 0.22) 0%, rgba(154, 102, 48, 0.12) 34%, rgba(80, 35, 37, 0.08) 58%, transparent 78%),
-    radial-gradient(ellipse 96% 88% at 50% 50%, #562326 0%, #3a1518 54%, #1e080b 100%);
+    radial-gradient(ellipse 76% 62% at 50% 48%, #fcf6ea 0%, #f3e6cd 52%, #e3cea9 100%);
 }
 
 /* Zero-filter soft radial aura so blooming during envelope open runs at silky 60fps */
@@ -180,20 +179,20 @@
   0%,
   100% {
     transform: translate3d(0, 8px, 0) scale(0.8);
-    opacity: 0.2;
+    opacity: 0.28;
   }
   50% {
     transform: translate3d(0, -14px, 0) scale(1.15);
-    opacity: 0.82;
+    opacity: 0.78;
   }
 }
 
 .envelope-ground-shadow {
   background: radial-gradient(
-    ellipse 56% 52% at 50% 52%,
-    rgba(10, 2, 4, 0.68) 0%,
-    rgba(10, 2, 4, 0.34) 48%,
-    transparent 78%
+    ellipse 56% 52% at 50% 54%,
+    rgba(64, 24, 24, 0.36) 0%,
+    rgba(80, 35, 37, 0.18) 46%,
+    transparent 76%
   );
 }
 
@@ -348,7 +347,7 @@
 }
 
 .envelope-tap-hint {
-  top: calc(52% + min(70svh, calc(84vw * 1874 / 1080), 728px) / 2 + 22px);
+  top: calc(50% + min(60svh, calc(72vw * 1874 / 1080), 660px) / 2 + 22px);
 }
 
 @media (prefers-reduced-motion: reduce) {
