@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import { useAnimationContext, useSmoothScroll } from '@/providers';
 
 const SESSION_KEY = 'ro-wedding-envelope-opened';
-const LETTER_HOLD_MS = 5000;
+const AUTO_ADVANCE_MS = 5000;
 
 const PRELOAD_URLS = [
   '/images/gatefold/petal-left.webp',
@@ -11,7 +11,6 @@ const PRELOAD_URLS = [
   '/images/gatefold/babys-breath-left.webp',
   '/images/gatefold/babys-breath-right.webp',
   '/images/gatefold/wax-seal-ro.webp',
-  '/images/gatefold/hero-letter.webp',
 ] as const;
 
 const hasOpenedInSession = (): boolean => {
@@ -40,8 +39,6 @@ const emitHeroReveal = (): void => {
 export interface EnvelopeIntroProps {
   onComplete?: () => void;
 }
-
-type IntroStage = 'closed' | 'opening' | 'letter' | 'exiting';
 
 /**
  * Intricate scalloped cream-gold eyelet lace band peeking across the top curved arch opening.
@@ -92,21 +89,21 @@ function TopEyeletLaceTrim() {
 /**
  * Full-screen sculptural double-arched burgundy velvet gatefold envelope:
  * - Exact sweeping parabolic petal door silhouette matching the user's reference (top lace V-arch & bottom deep velvet pocket)
- * - Exact #502325 woven cotton paper colour & texture from back.png with bespoke NON-REPEATING organic gold-foil botanical vines
+ * - Exact #572A2C woven cotton paper colour & texture from back.png with bespoke NON-REPEATING organic gold-foil botanical vines
  * - NO bow tie, NO rope — only the sculpted ivory RO wax seal stamp with delicate baby's breath tucked behind it
  * - Tap ANYWHERE on screen to open
- * - Real-world 3D hinged outward door swing reveals the cream-ivory Hero Letter ("Rahul R / Weds / Oviya S") rising from the pocket
- * - Holds the Hero Letter for 5 full seconds (or tap to continue early), then transitions straight into the 1st page (HeroSection)
+ * - Real-world 3D hinged outward door swing reveals the REAL, LIVE latest HeroSection directly beneath (no old plain card image, no timer bar, no "Tap to continue")
+ * - Silently holds HeroSection for 5 seconds, then smoothly glides down to #open-card (unless user interacts first)
  */
 export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
   const { prefersReducedMotion } = useAnimationContext();
-  const { stop, start } = useSmoothScroll();
+  const { stop, start, scrollTo } = useSmoothScroll();
 
   const [isVisible, setIsVisible] = useState(() => !hasOpenedInSession());
-  const [stage, setStage] = useState<IntroStage>('closed');
+  const [isOpening, setIsOpening] = useState(false);
 
   const overlayRef = useRef<HTMLDivElement | null>(null);
-  const innerBackdropRef = useRef<HTMLDivElement | null>(null);
+  const backGroundRef = useRef<HTMLDivElement | null>(null);
   const leftDoorRef = useRef<HTMLDivElement | null>(null);
   const rightDoorRef = useRef<HTMLDivElement | null>(null);
   const leftShadeRef = useRef<HTMLDivElement | null>(null);
@@ -116,27 +113,53 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
   const sealGlowRef = useRef<HTMLSpanElement | null>(null);
   const hintRef = useRef<HTMLParagraphElement | null>(null);
 
-  // Hero Letter reveal refs ("Rahul R / Weds / Oviya S" card rising out of the envelope pocket)
-  const letterStageRef = useRef<HTMLDivElement | null>(null);
-  const letterCardRef = useRef<HTMLDivElement | null>(null);
-  const letterMetaRef = useRef<HTMLDivElement | null>(null);
-  const progressBarRef = useRef<HTMLDivElement | null>(null);
-
   const openTlRef = useRef<gsap.core.Timeline | null>(null);
-  const exitTlRef = useRef<gsap.core.Timeline | null>(null);
-  const holdTimerRef = useRef<number | null>(null);
-  const stageRef = useRef<IntroStage>('closed');
+  const advanceTimerRef = useRef<number | null>(null);
+  const listenerGuardRef = useRef<number | null>(null);
 
-  useEffect(() => {
-    stageRef.current = stage;
-  }, [stage]);
-
-  const clearTimers = useCallback(() => {
-    if (holdTimerRef.current !== null) {
-      window.clearTimeout(holdTimerRef.current);
-      holdTimerRef.current = null;
+  const clearAutoAdvance = useCallback(() => {
+    if (advanceTimerRef.current !== null) {
+      window.clearTimeout(advanceTimerRef.current);
+      advanceTimerRef.current = null;
+    }
+    if (listenerGuardRef.current !== null) {
+      window.clearTimeout(listenerGuardRef.current);
+      listenerGuardRef.current = null;
     }
   }, []);
+
+  const scheduleAutoAdvance = useCallback(() => {
+    clearAutoAdvance();
+
+    const cancelOnInteract = () => {
+      clearAutoAdvance();
+      window.removeEventListener('wheel', cancelOnInteract);
+      window.removeEventListener('touchmove', cancelOnInteract);
+      window.removeEventListener('keydown', cancelOnInteract);
+      window.removeEventListener('pointerdown', cancelOnInteract);
+    };
+
+    // Short grace period so the tail end of the opening tap never prematurely cancels auto-scroll
+    listenerGuardRef.current = window.setTimeout(() => {
+      listenerGuardRef.current = null;
+      window.addEventListener('wheel', cancelOnInteract, { passive: true, once: true });
+      window.addEventListener('touchmove', cancelOnInteract, { passive: true, once: true });
+      window.addEventListener('keydown', cancelOnInteract, { once: true });
+      window.addEventListener('pointerdown', cancelOnInteract, { passive: true, once: true });
+    }, 350);
+
+    advanceTimerRef.current = window.setTimeout(() => {
+      window.removeEventListener('wheel', cancelOnInteract);
+      window.removeEventListener('touchmove', cancelOnInteract);
+      window.removeEventListener('keydown', cancelOnInteract);
+      window.removeEventListener('pointerdown', cancelOnInteract);
+      advanceTimerRef.current = null;
+      const next = document.getElementById('open-card');
+      if (next) {
+        scrollTo(next, { duration: 1.6, offset: 0 });
+      }
+    }, AUTO_ADVANCE_MS);
+  }, [clearAutoAdvance, scrollTo]);
 
   useEffect(() => {
     if (!isVisible || typeof window === 'undefined') return;
@@ -162,70 +185,26 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
   useEffect(() => {
     return () => {
       openTlRef.current?.kill();
-      exitTlRef.current?.kill();
-      clearTimers();
+      clearAutoAdvance();
     };
-  }, [clearTimers]);
+  }, [clearAutoAdvance]);
 
-  const finishAll = useCallback(() => {
-    clearTimers();
+  const finishOpening = useCallback(() => {
     markOpenedInSession();
     emitHeroReveal();
     start();
     setIsVisible(false);
-    setStage('closed');
+    setIsOpening(false);
     onComplete?.();
-  }, [clearTimers, onComplete, start]);
-
-  const transitionToHeroPage = useCallback(() => {
-    if (stageRef.current === 'exiting' || !isVisible) return;
-    clearTimers();
-    setStage('exiting');
-
-    // Wake up the 1st page (HeroSection) right beneath so the dissolve lands seamlessly onto live content!
-    emitHeroReveal();
-
-    if (prefersReducedMotion || !overlayRef.current) {
-      finishAll();
-      return;
-    }
-
-    const tl = gsap.timeline({
-      onComplete: finishAll,
-    });
-    exitTlRef.current = tl;
-
-    if (letterMetaRef.current) {
-      tl.to(letterMetaRef.current, { opacity: 0, y: 8, duration: 0.3, ease: 'power2.out' }, 0);
-    }
-    if (letterCardRef.current) {
-      tl.to(
-        letterCardRef.current,
-        { y: -28, scale: 1.04, opacity: 0, duration: 0.72, ease: 'power2.inOut' },
-        0.04,
-      );
-    }
-    tl.to(
-      overlayRef.current,
-      { opacity: 0, duration: 0.78, ease: 'power2.inOut' },
-      0.16,
-    );
-  }, [clearTimers, finishAll, isVisible, prefersReducedMotion]);
+    scheduleAutoAdvance();
+  }, [onComplete, scheduleAutoAdvance, start]);
 
   const handleOpen = useCallback(() => {
-    if (!isVisible) return;
-
-    // If the Hero Letter is currently displayed, tapping lets the user skip right to the 1st page
-    if (stageRef.current === 'letter') {
-      transitionToHeroPage();
-      return;
-    }
-
-    if (stageRef.current !== 'closed') return;
-    setStage('opening');
+    if (isOpening || !isVisible) return;
+    setIsOpening(true);
 
     if (prefersReducedMotion) {
-      finishAll();
+      finishOpening();
       return;
     }
 
@@ -235,26 +214,12 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
     const overlay = overlayRef.current;
 
     if (!leftDoor || !rightDoor || !sealBtn || !overlay) {
-      finishAll();
+      finishOpening();
       return;
     }
 
     const tl = gsap.timeline({
-      onComplete: () => {
-        setStage('letter');
-        // Animate the subtle 5-second antique-gold progress hairline
-        if (progressBarRef.current) {
-          gsap.fromTo(
-            progressBarRef.current,
-            { scaleX: 0 },
-            { scaleX: 1, duration: LETTER_HOLD_MS / 1000, ease: 'none' },
-          );
-        }
-        // Hold the Hero Letter for 5 full seconds, then transition smoothly to the 1st page (HeroSection)
-        holdTimerRef.current = window.setTimeout(() => {
-          transitionToHeroPage();
-        }, LETTER_HOLD_MS);
-      },
+      onComplete: finishOpening,
     });
     openTlRef.current = tl;
 
@@ -274,7 +239,18 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
       .to(sealBtn, { scale: 1.06, y: -10, duration: 0.24, ease: 'power2.out' }, 0.13)
       .to(sealBtn, { opacity: 0, scale: 1.14, y: -24, duration: 0.36, ease: 'power2.in' }, 0.34);
 
-    // ── Beat 2 (0.45–2.25s): Real-world 3D hinged petal doors swing outward toward the viewer ──
+    // ── Beat 2 (0.42s): Wake up the REAL, LIVE latest HeroSection right behind the doors! ──
+    tl.call(emitHeroReveal, [], 0.42);
+
+    // Dissolve the solid top-cream/bottom-pocket envelope backing as the doors crack open so the live HeroSection shows cleanly!
+    if (backGroundRef.current) {
+      tl.to(backGroundRef.current, { opacity: 0, duration: 0.65, ease: 'power2.out' }, 0.42);
+    }
+    if (laceWrapRef.current) {
+      tl.to(laceWrapRef.current, { opacity: 0, y: -16, duration: 0.65, ease: 'power2.out' }, 0.48);
+    }
+
+    // ── Beat 3 (0.45–2.30s): Real-world 3D hinged petal doors swing outward directly onto HeroSection ──
     tl.to(
       leftDoor,
       {
@@ -299,34 +275,9 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
     if (rightShadeRef.current) {
       tl.to(rightShadeRef.current, { opacity: 0.56, duration: 1.5, ease: 'power2.in' }, 0.5);
     }
-    if (laceWrapRef.current) {
-      tl.to(laceWrapRef.current, { opacity: 0, y: -14, duration: 0.65, ease: 'power2.out' }, 0.9);
-    }
 
-    // ── Beat 3 (0.68–2.18s): The cream-ivory Hero Letter rises gracefully out of the envelope pocket! ──
-    if (letterStageRef.current) {
-      tl.to(letterStageRef.current, { opacity: 1, duration: 0.4, ease: 'power2.out' }, 0.6);
-    }
-    if (innerBackdropRef.current) {
-      tl.to(innerBackdropRef.current, { opacity: 1, duration: 1.1, ease: 'power2.out' }, 0.75);
-    }
-    if (letterCardRef.current) {
-      tl.fromTo(
-        letterCardRef.current,
-        { y: 120, scale: 0.78, opacity: 0.92 },
-        { y: 0, scale: 1, opacity: 1, duration: 1.48, ease: 'power3.out' },
-        0.72,
-      );
-    }
-    if (letterMetaRef.current) {
-      tl.fromTo(
-        letterMetaRef.current,
-        { opacity: 0, y: 10 },
-        { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' },
-        1.85,
-      );
-    }
-  }, [finishAll, isVisible, prefersReducedMotion, transitionToHeroPage]);
+    tl.to(overlay, { opacity: 0, duration: 0.28, ease: 'power1.out' }, 2.08);
+  }, [finishOpening, isOpening, isVisible, prefersReducedMotion]);
 
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent<HTMLDivElement>) => {
@@ -355,71 +306,20 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
         perspectiveOrigin: '50% 50%',
       }}
     >
-      {/* ── Base Layer: Top cream-ivory inner liner + deep burgundy inner velvet pocket ── */}
+      {/* ── Envelope Interior Backing (fades away as doors open to reveal live HeroSection!) ── */}
       <div
+        ref={backGroundRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0"
+        className="pointer-events-none absolute inset-0 z-0 will-change-[opacity]"
         style={{
           background:
             'linear-gradient(180deg, #FBF4E4 0%, #FBF4E4 36%, #3D171A 36%, #2F1013 78%, #43191D 100%)',
         }}
       />
 
-      {/* Rich burgundy velvet stage behind the rising Hero Letter card */}
-      <div
-        ref={innerBackdropRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[1] opacity-0 will-change-[opacity]"
-        style={{
-          background:
-            'radial-gradient(ellipse 80% 68% at 50% 48%, #5D2629 0%, #44191C 55%, #2B0D10 100%)',
-        }}
-      />
-
       {/* Intricate scalloped cream-gold eyelet lace peeking across the top curved arch opening */}
-      <div ref={laceWrapRef} className="pointer-events-none absolute inset-x-0 top-0 z-[2]">
+      <div ref={laceWrapRef} className="pointer-events-none absolute inset-x-0 top-0 z-[2] will-change-[transform,opacity]">
         <TopEyeletLaceTrim />
-      </div>
-
-      {/* ── Rising Hero Letter Card ("Rahul R / Weds / Oviya S") — held 5s after doors swing open ── */}
-      <div
-        ref={letterStageRef}
-        className="pointer-events-none fixed inset-0 z-[5] flex flex-col items-center justify-center px-6 opacity-0 will-change-[opacity]"
-      >
-        <div
-          ref={letterCardRef}
-          className="relative w-full max-w-[min(82vw,372px)] overflow-hidden rounded-[8px] shadow-[0_28px_72px_rgba(14,3,5,0.62)] will-change-[transform,opacity]"
-        >
-          <picture className="block w-full">
-            <source type="image/avif" srcSet="/images/gatefold/hero-letter.avif" />
-            <img
-              src="/images/gatefold/hero-letter.webp"
-              alt="Rahul R Weds Oviya S"
-              width={944}
-              height={1644}
-              decoding="sync"
-              draggable={false}
-              className="block max-h-[76dvh] w-full object-contain"
-            />
-          </picture>
-        </div>
-
-        {/* Subtle 5-second antique-gold progress hairline + tap-to-continue cue */}
-        <div
-          ref={letterMetaRef}
-          className="mt-5 flex w-full max-w-[180px] flex-col items-center gap-2 opacity-0"
-        >
-          <div className="h-[1.5px] w-full overflow-hidden rounded-full bg-[#FCD497]/22">
-            <div
-              ref={progressBarRef}
-              className="h-full w-full origin-left bg-gradient-to-r from-[#D4A761] via-[#FCD497] to-[#D4A761]"
-              style={{ transform: 'scaleX(0)' }}
-            />
-          </div>
-          <p className="font-sans text-[10px] font-medium tracking-[0.26em] text-[#FCD497]/82 uppercase">
-            Tap to continue
-          </p>
-        </div>
       </div>
 
       {/* ════════════════════════════════════════════════════════════════════════ */}
