@@ -11,6 +11,7 @@ const LAYER_URLS = [
   '/images/envelope/pocket-hinged.webp',
   '/images/envelope/flap-hinged.webp',
   '/images/envelope/flap-liner.webp',
+  '/images/art/envelope-halo.webp',
   '/images/art/gopuram.webp',
   '/images/art/mandapam.webp',
   '/images/art/leaves.webp',
@@ -21,6 +22,17 @@ const LAYER_URLS = [
   '/images/art/bell-garland.webp',
   '/images/art/murugan-bust.webp',
   '/images/art/hero-arch-cutout.webp',
+] as const;
+
+const GOLDEN_MOTES = [
+  { top: '16%', left: '14%', size: 4, delay: '0s', duration: '7.2s' },
+  { top: '24%', left: '82%', size: 3, delay: '1.1s', duration: '8.4s' },
+  { top: '38%', left: '10%', size: 3, delay: '2.3s', duration: '6.8s' },
+  { top: '48%', left: '89%', size: 4, delay: '0.6s', duration: '8.0s' },
+  { top: '66%', left: '13%', size: 3, delay: '1.8s', duration: '7.6s' },
+  { top: '72%', left: '85%', size: 3, delay: '3.0s', duration: '8.8s' },
+  { top: '82%', left: '22%', size: 4, delay: '1.4s', duration: '7.4s' },
+  { top: '19%', left: '66%', size: 2.5, delay: '2.6s', duration: '9.0s' },
 ] as const;
 
 const hasOpenedInSession = (): boolean => {
@@ -56,10 +68,11 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
 
   const overlayRef = useRef<HTMLDivElement | null>(null);
   const fieldRef = useRef<HTMLDivElement | null>(null);
-  const embroideryRef = useRef<HTMLDivElement | null>(null);
+  const sanctuaryRef = useRef<HTMLDivElement | null>(null);
   const envelopeRef = useRef<HTMLDivElement | null>(null);
   const flapRef = useRef<HTMLDivElement | null>(null);
   const cardRef = useRef<HTMLDivElement | null>(null);
+  const expandSheetRef = useRef<HTMLDivElement | null>(null);
   const heroPaperRef = useRef<HTMLDivElement | null>(null);
   const decorRef = useRef<HTMLDivElement | null>(null);
   const eyebrowRef = useRef<HTMLParagraphElement | null>(null);
@@ -80,9 +93,14 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
     if (!isVisible) return;
     stop();
 
+    // Decode all images off the main thread before interaction so opening has zero decode jank
     LAYER_URLS.forEach((src) => {
       const img = new Image();
+      img.decoding = 'async';
       img.src = src;
+      if (typeof img.decode === 'function') {
+        img.decode().catch(() => {});
+      }
     });
 
     const skipTimer = window.setTimeout(() => setShowSkip(true), 1200);
@@ -124,10 +142,11 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
 
     const overlay = overlayRef.current;
     const field = fieldRef.current;
-    const embroidery = embroideryRef.current;
+    const sanctuary = sanctuaryRef.current;
     const envelope = envelopeRef.current;
     const flap = flapRef.current;
     const card = cardRef.current;
+    const expandSheet = expandSheetRef.current;
     const heroPaper = heroPaperRef.current;
     const decor = decorRef.current;
     const eyebrow = eyebrowRef.current;
@@ -148,10 +167,11 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
       layerError ||
       !overlay ||
       !field ||
-      !embroidery ||
+      !sanctuary ||
       !envelope ||
       !flap ||
       !card ||
+      !expandSheet ||
       !heroPaper ||
       !decor ||
       !eyebrow ||
@@ -183,15 +203,15 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
     const tl = gsap.timeline({ onComplete: finishIntro });
     timelineRef.current = tl;
 
-    // Step 1 — 0.00s -> 0.28s: Gentle tactile press on the shiny gold initials & hint fades
+    // Step 1 — Gentle tactile press on the shiny gold initials & hint fades
     tl.to(hint, { opacity: 0, y: 8, duration: 0.28, ease: 'power2.out' }, 0)
       .to(seal, { scale: 0.94, duration: 0.14, ease: 'power2.in' }, 0)
       .to(seal, { scale: 1, duration: 0.14, ease: 'power2.out' }, 0.14)
 
-      // Step 2 — 0.28s -> 0.85s: Radiant gold aura blooms & glossy shine sweeps across R&O
+      // Step 2 — Radiant gold aura blooms (zero blur-filter repaint) & shine sweeps across R&O
       .to(
         sealGlow,
-        { opacity: 0.95, scale: 1.38, duration: 0.42, ease: 'power2.out' },
+        { opacity: 0.92, scale: 1.32, duration: 0.42, ease: 'power2.out' },
         0.28,
       )
       .fromTo(
@@ -200,99 +220,90 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
         { backgroundPosition: '-50% 50%', opacity: 1, duration: 0.56, ease: 'power2.inOut' },
         0.28,
       )
-      .to(sealGlow, { opacity: 0.45, duration: 0.28, ease: 'power2.inOut' }, 0.65)
+      .to(sealGlow, { opacity: 0.42, duration: 0.28, ease: 'power2.inOut' }, 0.65)
 
-      // Step 3 — 0.85s -> 1.30s: Gold initials dissolve gracefully (no shrink, no explode)
-      .to(seal, { opacity: 0, duration: 0.45, ease: 'power2.inOut' }, 0.85)
+      // Step 3 — Gold initials dissolve gracefully
+      .to(seal, { opacity: 0, duration: 0.42, ease: 'power2.inOut' }, 0.85)
 
-      // Step 4 — 1.30s -> 2.45s: Upper temple flap hinges open 0° -> -165° on top edge
-      // Midpoint -90° (1.875s) drops zIndex cleanly behind the emerging card.
+      // Step 4 — Upper temple flap hinges smoothly 0° -> -165° on GPU 3D layer (no drop-shadow filter!)
       .to(
         flap,
         {
           rotationX: -165,
-          duration: 1.15,
+          duration: 1.1,
           ease: 'power2.inOut',
         },
-        1.3,
+        1.25,
       )
-      .set(card, { visibility: 'visible' }, 1.5)
-      .set(flap, { zIndex: 15 }, 1.88)
+      .set(card, { visibility: 'visible' }, 1.45)
+      .set(flap, { zIndex: 15 }, 1.8)
 
-      // Step 5 — 2.80s -> 4.35s (0.35s calm pause after flap opens):
-      // Invitation slides smoothly upward 110% out of the pocket while envelope stays grounded.
+      // Step 5 — Invitation card glides upward smoothly out of the pocket
       .to(
         card,
         {
           yPercent: -110,
-          duration: 1.55,
+          duration: 1.5,
           ease: 'power4.out',
         },
-        2.8,
+        2.65,
       )
 
-      // Step 6 — 4.33s: Pixel-exact handoff to viewport-level decorated reveal sheet
-      // so the envelope can independently drift downward 80px and fade to opacity 0.2.
+      // Step 6 — Pure GPU-transform handoff to expanding full-screen ivory sheet
+      // ZERO left/top/width/height layout thrashing!
       .call(
         () => {
           const rect = card.getBoundingClientRect();
-          gsap.set(heroPaper, {
+          const vw = window.innerWidth;
+          const vh = window.innerHeight;
+          gsap.set(expandSheet, {
             display: 'block',
-            left: rect.left,
-            top: rect.top,
-            width: rect.width,
-            height: rect.height,
-            borderRadius: 6,
+            transformOrigin: '0 0',
+            x: rect.left,
+            y: rect.top,
+            scaleX: rect.width / Math.max(1, vw),
+            scaleY: rect.height / Math.max(1, vh),
             opacity: 1,
           });
           gsap.set(card, { opacity: 0 });
         },
         [],
-        4.33,
+        4.12,
       )
 
-      // Step 7 — 4.35s -> 5.20s: Envelope settles down +80px & fades to 0.2;
-      // background shifts deep maroon -> warm ivory; decorated temple reveal sheet fills viewport.
+      // Step 7 — GPU-only scale expansion + opacity crossfade of dark velvet sanctuary over static ivory base
       .to(
         envelope,
         {
-          y: 80,
-          opacity: 0.2,
-          duration: 0.85,
+          y: 72,
+          opacity: 0.16,
+          duration: 0.82,
           ease: 'power2.inOut',
         },
-        4.35,
+        4.14,
       )
-      .to(embroidery, { opacity: 0, duration: 0.85, ease: 'power2.inOut' }, 4.35)
+      .to(sanctuary, { opacity: 0, duration: 0.78, ease: 'power2.inOut' }, 4.14)
+      .to(field, { opacity: 0, duration: 0.82, ease: 'power2.inOut' }, 4.14)
       .to(
-        field,
+        expandSheet,
         {
-          backgroundColor: '#FBF4E4',
-          backgroundImage: 'none',
-          duration: 0.85,
-          ease: 'power2.inOut',
-        },
-        4.35,
-      )
-      .to(
-        heroPaper,
-        {
-          left: 0,
-          top: 0,
-          width: () => window.innerWidth,
-          height: () => window.innerHeight,
-          borderRadius: 0,
-          duration: 0.85,
+          x: 0,
+          y: 0,
+          scaleX: 1,
+          scaleY: 1,
+          duration: 0.82,
           ease: 'power3.inOut',
         },
-        4.35,
+        4.14,
       )
-      // Fade in the rich temple side borders, mandapam, gopurams, garlands, and brass lamps
+      .set(heroPaper, { display: 'block', opacity: 1 }, 4.52)
+      .to(expandSheet, { opacity: 0, duration: 0.3, ease: 'power2.out' }, 4.65)
+      // Fade in pre-decoded temple side borders, mandapam, gopurams, garlands, and brass lamps
       .fromTo(
         decor,
-        { opacity: 0, scale: 1.03 },
-        { opacity: 1, scale: 1, duration: 1.05, ease: 'power2.out' },
-        4.7,
+        { opacity: 0, scale: 1.025 },
+        { opacity: 1, scale: 1, duration: 1.0, ease: 'power2.out' },
+        4.55,
       )
 
       // Step 8 — Unhurried cursive handwriting write-on animation: "Rahul Weds Oviya"
@@ -300,45 +311,45 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
         eyebrow,
         { opacity: 0, y: 10 },
         { opacity: 1, y: 0, duration: 0.75, ease: 'power2.out' },
-        5.15,
+        5.0,
       )
       .fromTo(
         rahul,
         { clipPath: 'inset(-18% 100% -24% -6%)', opacity: 0.92 },
         { clipPath: 'inset(-18% -8% -24% -6%)', opacity: 1, duration: 1.1, ease: 'power1.inOut' },
-        5.45,
+        5.3,
       )
-      .set(wedsWrap, { opacity: 1 }, 6.62)
+      .set(wedsWrap, { opacity: 1 }, 6.47)
       .fromTo(
         [wedsRuleLeft, wedsRuleRight],
         { scaleX: 0, opacity: 0 },
         { scaleX: 1, opacity: 1, duration: 0.65, ease: 'power2.out' },
-        6.64,
+        6.49,
       )
       .fromTo(
         weds,
         { clipPath: 'inset(-18% 100% -24% -8%)', opacity: 0.92 },
         { clipPath: 'inset(-18% -10% -24% -8%)', opacity: 1, duration: 0.7, ease: 'power1.inOut' },
-        6.65,
+        6.5,
       )
       .fromTo(
         oviya,
         { clipPath: 'inset(-18% 100% -24% -6%)', opacity: 0.92 },
         { clipPath: 'inset(-18% -8% -24% -6%)', opacity: 1, duration: 1.1, ease: 'power1.inOut' },
-        7.45,
+        7.3,
       )
       .fromTo(
         meta,
         { opacity: 0, y: 12 },
         { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out' },
-        8.55,
+        8.4,
       )
 
-      // Step 9 — Generous calm reading hold (1.4s), then unhurried crossfade into HeroSection
-      .call(() => document.dispatchEvent(new CustomEvent('ro-wedding-hero-reveal')), [], 10.65)
-      .to(envelope, { opacity: 0, duration: 0.35, ease: 'power2.out' }, 10.45)
-      .to(heroPaper, { opacity: 0, duration: 1.0, ease: 'power2.inOut' }, 10.68)
-      .to(overlay, { opacity: 0, duration: 1.0, ease: 'power2.inOut' }, 10.72);
+      // Step 9 — Generous calm reading hold, then unhurried crossfade into HeroSection
+      .call(() => document.dispatchEvent(new CustomEvent('ro-wedding-hero-reveal')), [], 10.45)
+      .to(envelope, { opacity: 0, duration: 0.35, ease: 'power2.out' }, 10.25)
+      .to(heroPaper, { opacity: 0, duration: 0.95, ease: 'power2.inOut' }, 10.48)
+      .to(overlay, { opacity: 0, duration: 0.95, ease: 'power2.inOut' }, 10.52);
   }, [finishIntro, isAnimating, layerError, prefersReducedMotion]);
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
@@ -353,26 +364,117 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
   return (
     <div
       ref={overlayRef}
-      className="fixed inset-0 overflow-hidden select-none"
+      className="fixed inset-0 overflow-hidden bg-[#FBF4E4] select-none"
       style={{ zIndex: 'var(--z-modal)' }}
     >
-      {/* Deep maroon velvet backdrop that shifts smoothly to warm ivory */}
+      {/* Pure GPU-opacity velvet spotlight field sitting over static warm ivory base */}
       <div
         ref={fieldRef}
         aria-hidden="true"
-        className="envelope-intro-field pointer-events-none absolute inset-0"
+        className="envelope-intro-field pointer-events-none absolute inset-0 will-change-[opacity]"
       />
+
+      {/* Rich royal sanctuary backdrop highlighting the floating envelope (fades cleanly on GPU opacity) */}
       <div
-        ref={embroideryRef}
+        ref={sanctuaryRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-12"
-        style={{
-          backgroundImage: 'url(/images/art/embroidery-pattern.svg)',
-          backgroundSize: 'min(100vw, 780px) auto',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'repeat',
-        }}
-      />
+        className="pointer-events-none absolute inset-0 overflow-hidden will-change-[opacity]"
+      >
+        {/* Soft woven embroidery watermark */}
+        <div
+          className="absolute inset-0 opacity-[0.09]"
+          style={{
+            backgroundImage: 'url(/images/art/embroidery-pattern.svg)',
+            backgroundSize: 'min(100vw, 720px) auto',
+            backgroundPosition: 'center',
+            backgroundRepeat: 'repeat',
+          }}
+        />
+
+        {/* Subtle fine gold frame around the viewport */}
+        <div className="absolute inset-3 border border-[#F9CE8A]/22 sm:inset-5" />
+        <div className="absolute inset-4.5 border border-[#F9CE8A]/10 sm:inset-7" />
+
+        {/* Corner antique-gold flourishes framing the envelope sanctuary */}
+        <picture className="absolute top-2 left-2 block w-[68px] opacity-[0.34] sm:top-4 sm:left-4 sm:w-[116px]">
+          <source type="image/avif" srcSet="/images/art/families-paisley-corner.avif" />
+          <img
+            src="/images/art/families-paisley-corner.webp"
+            alt=""
+            width={560}
+            height={600}
+            decoding="async"
+            className="h-auto w-full object-contain"
+          />
+        </picture>
+        <picture className="absolute top-2 right-2 block w-[68px] -scale-x-100 opacity-[0.34] sm:top-4 sm:right-4 sm:w-[116px]">
+          <source type="image/avif" srcSet="/images/art/families-paisley-corner.avif" />
+          <img
+            src="/images/art/families-paisley-corner.webp"
+            alt=""
+            width={560}
+            height={600}
+            decoding="async"
+            className="h-auto w-full object-contain"
+          />
+        </picture>
+        <picture className="absolute bottom-2 left-2 block w-[68px] -scale-y-100 opacity-[0.34] sm:bottom-4 sm:left-4 sm:w-[116px]">
+          <source type="image/avif" srcSet="/images/art/families-paisley-corner.avif" />
+          <img
+            src="/images/art/families-paisley-corner.webp"
+            alt=""
+            width={560}
+            height={600}
+            decoding="async"
+            className="h-auto w-full object-contain"
+          />
+        </picture>
+        <picture className="absolute right-2 bottom-2 block w-[68px] -scale-x-100 -scale-y-100 opacity-[0.34] sm:right-4 sm:bottom-4 sm:w-[116px]">
+          <source type="image/avif" srcSet="/images/art/families-paisley-corner.avif" />
+          <img
+            src="/images/art/families-paisley-corner.webp"
+            alt=""
+            width={560}
+            height={600}
+            decoding="async"
+            className="h-auto w-full object-contain"
+          />
+        </picture>
+
+        {/* Grand radiant lotus-paisley starburst halo encircling the floating envelope */}
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div className="relative h-[min(96vw,780px)] w-[min(96vw,780px)] opacity-[0.28] sm:h-[min(86svh,840px)] sm:w-[min(86svh,840px)]">
+            <picture className="envelope-halo-ring block h-full w-full">
+              <source type="image/avif" srcSet="/images/art/envelope-halo.avif" />
+              <img
+                src="/images/art/envelope-halo.webp"
+                alt=""
+                width={720}
+                height={721}
+                decoding="async"
+                draggable={false}
+                className="h-full w-full object-contain"
+              />
+            </picture>
+          </div>
+        </div>
+
+        {/* Soft floating golden dust motes around the sanctum */}
+        {GOLDEN_MOTES.map((mote, idx) => (
+          <span
+            key={idx}
+            className="envelope-mote absolute rounded-full bg-[#FCD497]"
+            style={{
+              top: mote.top,
+              left: mote.left,
+              width: mote.size,
+              height: mote.size,
+              animationDelay: mote.delay,
+              animationDuration: mote.duration,
+            }}
+          />
+        ))}
+      </div>
 
       {layerError ? (
         <button
@@ -392,7 +494,13 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
           className="envelope-hinged-stage cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-6 focus-visible:outline-[#FFD86A]"
         >
           <div ref={envelopeRef} className="relative h-full w-full will-change-[transform,opacity]">
-            {/* 1. Deep velvet envelope interior cavity (revealed when top flap lifts) */}
+            {/* Static soft ground halo behind envelope (zero drop-shadow filter repaint!) */}
+            <div
+              aria-hidden="true"
+              className="envelope-ground-shadow pointer-events-none absolute -inset-x-[12%] -inset-y-[7%] z-0"
+            />
+
+            {/* 1. Deep velvet envelope interior cavity */}
             <div
               aria-hidden="true"
               className="envelope-interior pointer-events-none absolute inset-x-0 top-0 z-10 h-[32%] overflow-hidden"
@@ -416,7 +524,6 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
               />
               <div className="absolute inset-[8px] border border-[#C7AA73]/55 sm:inset-[10px]" />
               <div className="absolute inset-[13px] border border-[#9A7137]/28 sm:inset-[15px]" />
-              {/* Subtle hanging garland & top temple motif glimpsed as the card glides out */}
               <img
                 src="/images/art/leaves.webp"
                 alt=""
@@ -446,16 +553,16 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
               </div>
             </div>
 
-            {/* 3. Intact lower envelope pocket wall (original embroidery, kolam, borders, paper texture) */}
+            {/* 3. Intact lower envelope pocket wall (zero filter:drop-shadow for silky 60fps!) */}
             <img
               src="/images/envelope/pocket-hinged.webp"
               alt=""
               onError={() => setLayerError(true)}
               draggable={false}
-              className="pointer-events-none absolute inset-0 z-30 h-full w-full object-fill drop-shadow-[0_26px_48px_rgba(12,3,6,0.65)]"
+              className="pointer-events-none absolute inset-0 z-30 h-full w-full object-fill"
             />
 
-            {/* 4. Hinged top temple flap (rotates 0° -> -165° on top edge, ivory silk liner on back face) */}
+            {/* 4. Hinged top temple flap (smooth GPU 3D rotateX, zero filter repaint!) */}
             <div
               ref={flapRef}
               className="envelope-hinged-flap pointer-events-none absolute inset-x-0 top-0 z-40 h-[23.479%] will-change-transform"
@@ -465,7 +572,7 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
                 alt=""
                 onError={() => setLayerError(true)}
                 draggable={false}
-                className="envelope-flap-face absolute inset-0 h-full w-full object-fill drop-shadow-[0_10px_16px_rgba(10,2,5,0.45)]"
+                className="envelope-flap-face absolute inset-0 h-full w-full object-fill"
               />
               <img
                 src="/images/envelope/flap-liner.webp"
@@ -485,11 +592,18 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
         </div>
       )}
 
-      {/* Viewport-level temple-framed invitation sheet with cursive handwriting animation */}
+      {/* GPU-transform-only expanding ivory card sheet (eliminates left/top/width/height reflow lag!) */}
+      <div
+        ref={expandSheetRef}
+        aria-hidden="true"
+        className="envelope-hero-paper pointer-events-none fixed inset-0 hidden z-[54] will-change-[transform,opacity]"
+      />
+
+      {/* Full-viewport temple-framed invitation sheet (static inset-0 — zero layout passes!) */}
       <div
         ref={heroPaperRef}
         aria-hidden="true"
-        className="envelope-hero-paper pointer-events-none fixed hidden z-[55] overflow-hidden will-change-[left,top,width,height,border-radius,opacity]"
+        className="envelope-hero-paper pointer-events-none fixed inset-0 hidden z-[55] overflow-hidden will-change-[opacity]"
       >
         <div ref={decorRef} className="absolute inset-0 opacity-0 will-change-[transform,opacity]">
           <TempleRevealDecor />
@@ -563,7 +677,7 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
       {/* Tap hint positioned cleanly below the envelope frame */}
       <p
         ref={hintRef}
-        className="envelope-tap-hint fixed left-1/2 z-40 -translate-x-1/2 animate-pulse whitespace-nowrap font-sans text-[10px] font-light tracking-[0.3em] text-[#FBF4E4]/85 uppercase motion-reduce:animate-none"
+        className="envelope-tap-hint fixed left-1/2 z-40 -translate-x-1/2 animate-pulse whitespace-nowrap font-sans text-[10px] font-light tracking-[0.3em] text-[#FBF4E4]/90 uppercase motion-reduce:animate-none"
       >
         Tap the initials to open
       </p>
@@ -573,7 +687,7 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
         <button
           type="button"
           onClick={handleSkip}
-          className="fixed bottom-4 left-1/2 z-[60] -translate-x-1/2 cursor-pointer px-4 py-2 font-sans text-[10px] tracking-[0.26em] text-[#E4D1A8]/80 uppercase transition-colors hover:text-[#FFF5C6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFD86A]"
+          className="fixed bottom-4 left-1/2 z-[60] -translate-x-1/2 cursor-pointer px-4 py-2 font-sans text-[10px] tracking-[0.26em] text-[#E4D1A8]/85 uppercase transition-colors hover:text-[#FFF5C6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFD86A]"
         >
           Skip
         </button>
