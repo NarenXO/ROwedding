@@ -5,9 +5,10 @@ export interface GlobalLayoutProps {
   children: ReactNode;
   loadingScreen?: ReactNode;
   envelopeIntro?: ReactNode;
+  scrollCue?: ReactNode;
 }
 
-export function GlobalLayout({ children, loadingScreen, envelopeIntro }: GlobalLayoutProps) {
+export function GlobalLayout({ children, loadingScreen, envelopeIntro, scrollCue }: GlobalLayoutProps) {
   return (
     <div className="relative min-h-dvh w-full bg-transparent text-text-primary antialiased">
       <AmbientBackground />
@@ -23,6 +24,7 @@ export function GlobalLayout({ children, loadingScreen, envelopeIntro }: GlobalL
       <div className="relative" style={{ zIndex: 'var(--z-content)' }}>
         {children}
       </div>
+      {scrollCue}
       {envelopeIntro}
       {loadingScreen}
     </div>

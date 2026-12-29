@@ -116,7 +116,7 @@ export const SITE_CONTENT = {
     timeOnwards: '6:30 PM onwards',
     venueLabel: 'VENUE',
     venueName: 'Sri Rama Kalyana Mandapam',
-    venueAddress: 'Coimbatore',
+    venueAddress: 'Sai Baba Colony, Coimbatore',
     ctaLabel: 'Get Directions',
   },
 
@@ -181,7 +181,7 @@ export const SITE_CONTENT = {
         title: 'Reception',
         date: '21 February 2027',
         time: '6:30 PM onwards',
-        venueLines: ['Sri Rama Kalyana Mandapam', 'Coimbatore'],
+        venueLines: ['Sri Rama Kalyana Mandapam', 'Sai Baba Colony', 'Coimbatore'],
       },
     ] satisfies readonly EventDetails[],
   },
@@ -222,7 +222,7 @@ export const SITE_CONTENT = {
         title: 'Reception',
         date: '21 February 2027',
         time: '6:30 PM onwards',
-        venueLines: ['Sri Rama Kalyana Mandapam', 'Coimbatore'],
+        venueLines: ['Sri Rama Kalyana Mandapam', 'Sai Baba Colony', 'Coimbatore'],
         hasDividerAfter: false,
       },
     ] satisfies readonly EventDetails[],
@@ -283,7 +283,7 @@ export const SITE_CONTENT = {
       {
         id: 'sri-rama-kalyana-mandapam',
         name: 'Sri Rama Kalyana Mandapam',
-        location: 'Coimbatore',
+        location: 'Sai Baba Colony, Coimbatore',
         mapsUrl: 'https://maps.app.goo.gl/YaPLPSHsffMfQt947?g_st=iw',
         embedUrl:
           'https://www.google.com/maps?q=Royal+Palms+Rama+Kalyanamandapam+Kuppakonam+Pudur+Coimbatore+Tamil+Nadu+641043&output=embed',
