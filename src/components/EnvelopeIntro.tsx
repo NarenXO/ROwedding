@@ -40,6 +40,12 @@ const emitHeroReveal = (): void => {
   document.dispatchEvent(new CustomEvent('ro-wedding-hero-reveal'));
 };
 
+// Fired once the gatefold overlay has fully dissolved so the floating "Scroll" cue can appear
+const emitIntroComplete = (): void => {
+  if (typeof document === 'undefined') return;
+  document.dispatchEvent(new CustomEvent('ro-wedding-intro-complete'));
+};
+
 export interface EnvelopeIntroProps {
   onComplete?: () => void;
 }
@@ -205,6 +211,7 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
     start();
     setIsVisible(false);
     setStage('closed');
+    emitIntroComplete();
     onComplete?.();
   }, [clearTimers, onComplete, start]);
 
@@ -671,14 +678,30 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
         </button>
       </div>
 
-      {/* Crisp royal-burgundy 2-line tap hint centered cleanly inside the bottom ivory triangle; unmounts cleanly on open */}
+      {/* Highlighted royal-burgundy "TAP THE SEAL / TO OPEN" pill button, centered in the bottom ivory triangle; unmounts cleanly on open */}
       {stage === 'closed' && (
-        <div className="pointer-events-none fixed inset-x-0 bottom-[2.2%] z-30 flex justify-center sm:bottom-[3%]">
-          <p className="animate-pulse text-center font-sans text-[8.5px] leading-[1.35] font-semibold tracking-[0.18em] text-[#4A121D] uppercase motion-reduce:animate-none sm:text-[9.5px]">
-            Tap the seal
-            <br />
-            to open
-          </p>
+        <div className="pointer-events-none fixed inset-x-0 bottom-[max(2.2%,calc(env(safe-area-inset-bottom)+0.75rem))] z-30 flex justify-center px-4 sm:bottom-[max(3%,calc(env(safe-area-inset-bottom)+1rem))]">
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              handleOpen();
+            }}
+            aria-label="Tap the seal to open the wedding invitation"
+            className="pointer-events-auto relative flex cursor-pointer flex-col items-center rounded-full border border-[#D8AE66]/85 bg-[#4A121D]/95 px-6 py-2.5 text-[#F8E9CC] shadow-[0_8px_22px_rgba(52,12,20,0.38)] transition-colors duration-300 hover:border-[#F0CE8C] hover:bg-[#5A1723] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E3BE78] sm:px-7 sm:py-3"
+          >
+            {/* Soft breathing champagne-gold halo drawing the eye to the tap hint */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 animate-pulse rounded-full border border-[#E3BE78]/70 motion-reduce:animate-none"
+            />
+            <span className="font-sans text-[11px] leading-[1.35] font-semibold tracking-[0.2em] text-[#F8E9CC] uppercase sm:text-[12.5px] sm:tracking-[0.22em]">
+              Tap the seal
+            </span>
+            <span className="font-sans text-[11px] leading-[1.35] font-semibold tracking-[0.2em] text-[#F3D6A2] uppercase sm:text-[12.5px] sm:tracking-[0.22em]">
+              to open
+            </span>
+          </button>
         </div>
       )}
     </div>

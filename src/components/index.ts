@@ -18,6 +18,7 @@ export { LuxuryImage } from './LuxuryImage';
 export type { LuxuryImageProps } from './LuxuryImage';
 export { CornerOrnament, SectionCorners, SectionEmbellishment } from './LuxuryOrnaments';
 export type { OrnamentCorner, SectionTheme } from './LuxuryOrnaments';
+export { ScrollCue } from './ScrollCue';
 export { ScrollProgressHairline } from './ScrollProgressHairline';
 export { RoyalGoldSeal } from './RoyalGoldSeal';
 export type { RoyalGoldSealProps } from './RoyalGoldSeal';

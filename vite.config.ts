@@ -65,13 +65,13 @@ function injectSeoMetadataPlugin(): Plugin {
         name: 'Sri Rama Kalyana Mandapam',
         address: {
           '@type': 'PostalAddress',
-          addressLocality: 'Coimbatore',
+          addressLocality: 'Sai Baba Colony, Coimbatore',
           addressRegion: 'TN',
           addressCountry: 'IN',
         },
       },
       image: [ogImageUrl],
-      description: 'Reception celebration at Sri Rama Kalyana Mandapam, Coimbatore.',
+      description: 'Reception celebration at Sri Rama Kalyana Mandapam, Sai Baba Colony, Coimbatore.',
     },
   ];
 
@@ -126,6 +126,14 @@ function injectSeoMetadataPlugin(): Plugin {
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), injectSeoMetadataPlugin()],
+  server: {
+    host: '0.0.0.0',
+    allowedHosts: true,
+  },
+  preview: {
+    host: '0.0.0.0',
+    allowedHosts: true,
+  },
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),

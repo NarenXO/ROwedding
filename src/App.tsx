@@ -1,7 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { AppProviders } from '@/providers';
 import { GlobalLayout, MainLayout } from '@/layouts';
-import { EnvelopeIntro, LoadingScreen } from '@/components';
+import { EnvelopeIntro, LoadingScreen, ScrollCue } from '@/components';
 
 const HeroSection = lazy(() => import('@/sections/HeroSection'));
 const OpenCardSection = lazy(() => import('@/sections/OpenCardSection'));
@@ -28,6 +28,7 @@ export function App() {
       <GlobalLayout
         loadingScreen={showHome ? <LoadingScreen /> : undefined}
         envelopeIntro={showHome ? <EnvelopeIntro /> : undefined}
+        scrollCue={showHome ? <ScrollCue /> : undefined}
       >
         <MainLayout>
           {showHome ? (
